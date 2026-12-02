@@ -96,7 +96,7 @@ export const AdminAnalytics = () => {
           <p className="text-sm text-foreground/50 max-w-2xl">{tx("an.sub")}</p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex border border-border/30" role="group" aria-label={tx("an.title")}>
+          <div className="flex border border-border/60" role="group" aria-label={tx("an.title")}>
             {RANGES.map((r) => (
               <button key={r} type="button" onClick={() => setDays(r)} data-testid={`admin-analytics-range-${r}`}
                 aria-pressed={days === r}
@@ -106,7 +106,7 @@ export const AdminAnalytics = () => {
             ))}
           </div>
           <button type="button" onClick={() => setRefreshKey((k) => k + 1)} data-testid="admin-analytics-refresh"
-            className="inline-flex items-center gap-2 border border-border/35 text-foreground text-xs uppercase tracking-widest px-3 py-2 hover:border-primary hover:text-primary">
+            className="inline-flex items-center gap-2 border border-border/70 text-foreground text-xs uppercase tracking-widest px-3 py-2 hover:border-primary hover:text-primary">
             <RefreshCw size={13} /> {tx("an.refresh")}
           </button>
         </div>
@@ -146,14 +146,14 @@ export const AdminAnalytics = () => {
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={summary.daily} margin={{ top: 4, right: 8, left: -18, bottom: 0 }}>
                     <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
-                    <XAxis dataKey="date" tickFormatter={fmtDate} tick={{ fill: "oklch(0.72 0.02 90)", fontSize: 10 }} interval="preserveStartEnd" />
-                    <YAxis tick={{ fill: "oklch(0.72 0.02 90)", fontSize: 10 }} allowDecimals={false} />
+                    <XAxis dataKey="date" tickFormatter={fmtDate} tick={{ fill: "oklch(0.73 0.02 90)", fontSize: 10 }} interval="preserveStartEnd" />
+                    <YAxis tick={{ fill: "oklch(0.73 0.02 90)", fontSize: 10 }} allowDecimals={false} />
                     <Tooltip
-                      contentStyle={{ background: "oklch(0.16 0.008 85)", border: "1px solid oklch(0.84 0.095 98/0.3)", borderRadius: 0, color: "oklch(0.95 0.012 95)" }}
+                      contentStyle={{ background: "oklch(0.145 0.008 85)", border: "1px solid oklch(0.83 0.125 90/0.3)", borderRadius: 0, color: "oklch(0.955 0.012 95)" }}
                       labelFormatter={fmtDate}
                       formatter={(value, name) => [value, name === "views" ? tx("an.kpi.views") : tx("an.chart.events")]}
                     />
-                    <Line type="monotone" dataKey="views" stroke="oklch(0.84 0.095 98)" strokeWidth={2} dot={false} />
+                    <Line type="monotone" dataKey="views" stroke="oklch(0.83 0.125 90)" strokeWidth={2} dot={false} />
                     <Line type="monotone" dataKey="events" stroke="#6b7280" strokeWidth={1} dot={false} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -215,14 +215,14 @@ export const AdminAnalytics = () => {
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={summary.topEvents.slice(0, 8)} layout="vertical" margin={{ top: 0, right: 12, left: 8, bottom: 0 }}>
                       <XAxis type="number" hide />
-                      <YAxis type="category" dataKey="name" width={130} tick={{ fill: "oklch(0.72 0.02 90)", fontSize: 10 }}
+                      <YAxis type="category" dataKey="name" width={130} tick={{ fill: "oklch(0.73 0.02 90)", fontSize: 10 }}
                         tickFormatter={(name) => EVENT_LABELS[name] || name} />
                       <Tooltip
-                        contentStyle={{ background: "oklch(0.16 0.008 85)", border: "1px solid oklch(0.84 0.095 98/0.3)", borderRadius: 0, color: "oklch(0.95 0.012 95)" }}
+                        contentStyle={{ background: "oklch(0.145 0.008 85)", border: "1px solid oklch(0.83 0.125 90/0.3)", borderRadius: 0, color: "oklch(0.955 0.012 95)" }}
                         formatter={(value) => [value, tx("an.table.count")]}
                         labelFormatter={(name) => EVENT_LABELS[name] || name}
                       />
-                      <Bar dataKey="count" fill="oklch(0.84 0.095 98)" />
+                      <Bar dataKey="count" fill="oklch(0.83 0.125 90)" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -231,21 +231,21 @@ export const AdminAnalytics = () => {
           </div>
 
           <div className="panel clip-blade-sm mt-6" data-testid="admin-analytics-event-table">
-            <div className="px-4 py-3 border-b border-border/25 flex items-center justify-between">
+            <div className="px-4 py-3 border-b border-border/50 flex items-center justify-between">
               <p className="eyebrow">{tx("an.plan.title")}</p>
               <p className="text-xs text-muted-foreground/60">{summary.totalEvents} {tx("an.table.count")}</p>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-xs uppercase tracking-widest text-muted-foreground border-b border-border/25">
+                  <tr className="text-left text-xs uppercase tracking-widest text-muted-foreground border-b border-border/50">
                     <th className="px-4 py-2">{tx("an.table.event")}</th>
                     <th className="px-4 py-2">{tx("an.table.count")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {Object.entries(ANALYTICS_EVENTS).map(([, name]) => (
-                    <tr key={name} className="border-b border-border/20">
+                    <tr key={name} className="border-b border-border/40">
                       <td className="px-4 py-2 text-foreground/80">
                         <span className="text-muted-foreground mr-2">{EVENT_LABELS[name] || name}</span>
                         <code className="text-[11px] text-primary/70">{name}</code>

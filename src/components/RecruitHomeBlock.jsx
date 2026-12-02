@@ -58,7 +58,7 @@ export const RecruitHomeBlock = () => {
   if (!loaded || positions.length === 0) return null;
 
   return (
-    <section className="border-y border-border/25 bg-card/40" data-testid="home-recruit" aria-labelledby="home-recruit-h2">
+    <section className="border-y border-border/50 bg-card/40" data-testid="home-recruit" aria-labelledby="home-recruit-h2">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12">
         <div className="flex items-center gap-4 mb-4 flex-wrap">
           <Briefcase className="text-primary" size={20} aria-hidden="true" />
@@ -93,7 +93,7 @@ export const RecruitHomeBlock = () => {
                 )}
               </div>
               {p.prerequisites && <p className="text-sm text-muted-foreground/70 line-clamp-3">{String(p.prerequisites).replace(/[#*_>`-]/g, " ").slice(0, 160)}</p>}
-              <p className="text-xs text-muted-foreground mt-auto pt-3 border-t border-border/25">{fmtDeadline(p.deadline)}</p>
+              <p className="text-xs text-muted-foreground mt-auto pt-3 border-t border-border/50">{fmtDeadline(p.deadline)}</p>
             </TiltCard>
           ))}
         </div>

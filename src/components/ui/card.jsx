@@ -5,7 +5,7 @@ const Card = React.forwardRef(({ className, interactive = false, ...props }, ref
   <div
     ref={ref}
     className={cn(
-      "rounded-none border border-border/25 panel text-foreground shadow-none",
+      "rounded-none border border-border/50 panel text-foreground shadow-none",
       interactive && "hover:border-primary/50 transition-colors cursor-pointer",
       className
     )}
@@ -49,7 +49,7 @@ CardContent.displayName = "CardContent";
 const CardFooter = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex items-center p-6 pt-0 border-t border-border/20", className)}
+    className={cn("flex items-center p-6 pt-0 border-t border-border/40", className)}
     {...props}
   />
 ));

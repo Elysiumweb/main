@@ -64,7 +64,7 @@ export const NotificationsBell = () => {
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 panel clip-blade-sm border border-primary/25 rounded-none p-0 text-foreground" data-testid="notifications-panel">
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border/25">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border/50">
           <p className="eyebrow">{t("notif.title")}</p>
           {unread.length > 0 && (
             <button onClick={markAllRead} className="text-xs uppercase tracking-widest text-foreground/50 hover:text-primary" data-testid="notifications-mark-read">
@@ -79,7 +79,7 @@ export const NotificationsBell = () => {
             const isUnread = !(n.readBy || []).includes(user.uid);
             return (
               <button key={n.id} onClick={() => open(n)} data-testid={`notification-${n.id}`}
-                className={`w-full text-left px-4 py-3 border-b border-border/20 hover:bg-primary/5 transition-colors ${isUnread ? "bg-primary/5" : ""}`}>
+                className={`w-full text-left px-4 py-3 border-b border-border/40 hover:bg-primary/5 transition-colors ${isUnread ? "bg-primary/5" : ""}`}>
                 <p className={`text-sm ${isUnread ? "text-foreground" : "text-foreground/50"}`}>
                   {isUnread && <span className="inline-block w-1.5 h-1.5 bg-gold mr-2 align-middle" />}
                   {t(`notif.${n.type}`)}{n.extra ? ` — ${n.extra}` : ""}

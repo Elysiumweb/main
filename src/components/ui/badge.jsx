@@ -12,9 +12,9 @@ const badgeVariants = cva(
         gold:
           "border-primary/40 text-primary bg-primary/10",
         outline:
-          "border-border/35 text-muted-foreground bg-transparent",
+          "border-border/70 text-muted-foreground bg-transparent",
         subtle:
-          "border-border/25 bg-primary/5 text-muted-foreground",
+          "border-border/50 bg-primary/5 text-muted-foreground",
         destructive:
           "border-red-400/50 text-red-300 bg-red-500/10",
         danger:

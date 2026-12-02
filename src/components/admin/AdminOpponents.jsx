@@ -7,7 +7,7 @@ import { useLang } from "../../lib/i18n";
 import { ImageUpload } from "../ImageUpload";
 import { isHttpUrl, isImageValue } from "../../lib/validation";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY = { name: "", slug: "", logo: "", country: "", website: "", twitter: "" };
 
 const slugify = (s) => String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80);
@@ -58,7 +58,7 @@ export const AdminOpponents = () => {
           <input value={form.website} onChange={set("website")} placeholder="Site officiel https://..." className={inputCls} data-testid="admin-opponent-website" />
         </div>
         <input value={form.twitter} onChange={set("twitter")} placeholder="Lien X/Twitter https://..." className={inputCls} data-testid="admin-opponent-twitter" />
-        <button type="submit" data-testid="admin-opponent-submit" className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">{t("notes.save")}</button>
+        <button type="submit" data-testid="admin-opponent-submit" className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">{t("notes.save")}</button>
         {editId && <button type="button" onClick={()=>{setEditId(null); setForm(EMPTY);}} className="text-foreground/50 text-xs uppercase tracking-widest px-3">{t("common.cancel")}</button>}
       </form>
       <div className="lg:col-span-7 space-y-2" data-testid="admin-opponents-list">

@@ -16,7 +16,7 @@ import { downloadICS, gcalUrl } from "../lib/calendar";
 import { PageBreadcrumb } from "../components/PageBreadcrumb";
 
 const TYPE_ICONS = { tournament: Trophy, training: Dumbbell, stream: Radio, community: PartyPopper };
-const TYPE_COLORS = { tournament: "oklch(0.84 0.095 98)", training: "#4FC3F7", stream: "#E53935", community: "#81C784" };
+const TYPE_COLORS = { tournament: "oklch(0.83 0.125 90)", training: "#4FC3F7", stream: "#E53935", community: "#81C784" };
 const TYPES = ["tournament", "training", "stream", "community"];
 
 /* Identifiant anonyme HISTORIQUE : conservé uniquement pour reconnaître les
@@ -78,16 +78,16 @@ const MonthGrid = ({ events, selectedDate, onSelect, t, lang }) => {
     <div data-testid="cal-month-view">
       <div className="flex items-center justify-between mb-4">
         <button onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))} aria-label={t("cal.month.prev")} data-testid="cal-month-prev"
-          className="border border-border/30 text-foreground/60 p-2 hover:border-primary hover:text-primary transition-colors">
+          className="border border-border/60 text-foreground/60 p-2 hover:border-primary hover:text-primary transition-colors">
           <ChevronLeft size={15} />
         </button>
         <p className="font-display uppercase tracking-[0.3em] text-foreground text-sm">{monthLabel}</p>
         <button onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))} aria-label={t("cal.month.next")} data-testid="cal-month-next"
-          className="border border-border/30 text-foreground/60 p-2 hover:border-primary hover:text-primary transition-colors">
+          className="border border-border/60 text-foreground/60 p-2 hover:border-primary hover:text-primary transition-colors">
           <ChevronRight size={15} />
         </button>
       </div>
-      <div className="grid grid-cols-7 gap-px bg-primary/10 border border-border/25" role="grid" aria-label={monthLabel}>
+      <div className="grid grid-cols-7 gap-px bg-primary/10 border border-border/50" role="grid" aria-label={monthLabel}>
         {(lang === "en" ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] : ["L", "M", "M", "J", "V", "S", "D"]).map((d, i) => (
           <div key={i} className="bg-background/70 text-center text-xs uppercase tracking-widest text-muted-foreground py-2">{d}</div>
         ))}
@@ -113,7 +113,7 @@ const MonthGrid = ({ events, selectedDate, onSelect, t, lang }) => {
               </span>
               <span className="flex flex-wrap gap-1">
                 {dayEvents.slice(0, 3).map((ev) => (
-                  <span key={ev.id} className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: TYPE_COLORS[ev.type] || "oklch(0.84 0.095 98)" }} title={ev.title} />
+                  <span key={ev.id} className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: TYPE_COLORS[ev.type] || "oklch(0.83 0.125 90)" }} title={ev.title} />
                 ))}
                 {dayEvents.length > 3 && <span className="text-[8px] text-muted-foreground">+{dayEvents.length - 3}</span>}
               </span>
@@ -199,7 +199,7 @@ const EventRow = ({ ev, dim, user, displayName }) => {
 
   return (
     <div className={`flex items-center gap-5 panel clip-blade-sm px-5 py-4 flex-wrap ${dim ? "opacity-50" : ""}`} data-testid={`cal-event-${ev.id}`}>
-      <div className="text-center shrink-0 w-16 border-r border-border/25 pr-4">
+      <div className="text-center shrink-0 w-16 border-r border-border/50 pr-4">
         <p className="font-display font-bold text-2xl text-primary">{d ? d.getDate() : "—"}</p>
         <p className="text-xs uppercase text-muted-foreground">{d ? d.toLocaleDateString(lang === "en" ? "en-US" : "fr-FR", { month: "short", year: "2-digit" }) : ""}</p>
       </div>
@@ -224,7 +224,7 @@ const EventRow = ({ ev, dim, user, displayName }) => {
               onChange={(e) => setAnonName(e.target.value)}
               placeholder={t("cal.rsvp.namePlaceholder")}
               onKeyDown={(e) => e.key === "Enter" && confirmAnon()}
-              className="bg-background border border-border/35 px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
+              className="bg-background border border-border/70 px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
             />
             <button onClick={confirmAnon} className="bg-gold text-primary-foreground text-xs font-bold uppercase tracking-widest px-3 py-1.5" data-testid={`cal-rsvp-confirm-${ev.id}`}>
               {t("cal.rsvp.confirm")}
@@ -240,7 +240,7 @@ const EventRow = ({ ev, dim, user, displayName }) => {
             aria-pressed={isIn}
             data-testid={`cal-rsvp-${ev.id}`}
             className={`text-xs uppercase tracking-widest border px-3 py-2 flex items-center gap-1.5 transition-colors disabled:opacity-50 ${
-              isIn ? "border-primary text-primary bg-primary/10" : "border-border/35 text-foreground/60 hover:border-primary hover:text-primary"
+              isIn ? "border-primary text-primary bg-primary/10" : "border-border/70 text-foreground/60 hover:border-primary hover:text-primary"
             }`}
           >
             {isIn ? <Check size={11} aria-hidden="true" /> : <UserPlus size={11} aria-hidden="true" />}
@@ -257,7 +257,7 @@ const EventRow = ({ ev, dim, user, displayName }) => {
             <button onClick={() => downloadICS([ev], "elysium-calendrier.ics")} title={t("cal.export")} data-testid={`cal-ics-${ev.id}`}
               className="text-foreground/50 hover:text-primary transition-colors"><Download size={15} /></button>
             <a href={gcalUrl(ev)} target="_blank" rel="noopener noreferrer" title={t("cal.gcal")} data-testid={`cal-gcal-${ev.id}`}
-              className="text-xs uppercase tracking-widest text-foreground/50 hover:text-primary border border-border/30 px-2 py-1 transition-colors">
+              className="text-xs uppercase tracking-widest text-foreground/50 hover:text-primary border border-border/60 px-2 py-1 transition-colors">
               GCal
             </a>
           </>
@@ -351,7 +351,7 @@ export default function CommunityCalendar() {
       </section>
 
       {/* Abonnement aux matchs officiels (flux iCal global) */}
-      <section className="border-b border-border/25 bg-background/70" data-testid="cal-subscribe">
+      <section className="border-b border-border/50 bg-background/70" data-testid="cal-subscribe">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 py-12">
           <div className="flex items-center gap-3 mb-2">
             <CalendarDays size={17} className="text-primary" aria-hidden="true" />
@@ -359,18 +359,18 @@ export default function CommunityCalendar() {
           </div>
           <p className="text-sm text-foreground/50 mb-6">{t("cal.subscribe.sub")}</p>
           <div className="flex items-center gap-3 flex-wrap">
-            <code className="text-xs text-primary bg-background border border-border/25 px-3 py-2.5 break-all" data-testid="cal-subscribe-url">{icsUrl}</code>
+            <code className="text-xs text-primary bg-background border border-border/50 px-3 py-2.5 break-all" data-testid="cal-subscribe-url">{icsUrl}</code>
             <button onClick={copyFeed} data-testid="cal-subscribe-copy"
               className="border border-primary/50 text-primary text-xs uppercase tracking-widest px-4 py-2.5 flex items-center gap-2 hover:bg-primary/10 transition-colors">
               {copied ? <Check size={13} aria-hidden="true" /> : <Link2 size={13} aria-hidden="true" />}
               {copied ? t("cal.subscribe.copied") : t("cal.subscribe.copy")}
             </button>
             <a href={gcalSubscribe} target="_blank" rel="noopener noreferrer" data-testid="cal-subscribe-gcal"
-              className="border border-border/35 text-foreground/70 text-xs uppercase tracking-widest px-4 py-2.5 hover:border-primary hover:text-primary transition-colors">
+              className="border border-border/70 text-foreground/70 text-xs uppercase tracking-widest px-4 py-2.5 hover:border-primary hover:text-primary transition-colors">
               {t("cal.subscribe.gcal")}
             </a>
             <button onClick={downloadAll} data-testid="cal-subscribe-download"
-              className="border border-border/35 text-foreground/70 text-xs uppercase tracking-widest px-4 py-2.5 flex items-center gap-2 hover:border-primary hover:text-primary transition-colors">
+              className="border border-border/70 text-foreground/70 text-xs uppercase tracking-widest px-4 py-2.5 flex items-center gap-2 hover:border-primary hover:text-primary transition-colors">
               <Download size={13} aria-hidden="true" /> {t("cal.subscribe.download")}
             </button>
           </div>
@@ -392,12 +392,12 @@ export default function CommunityCalendar() {
           <div className="flex flex-wrap gap-2" data-testid="cal-filters">
             {["all", ...TYPES].map((ty) => (
               <button key={ty} onClick={() => setTypeFilter(ty)} data-testid={`cal-filter-${ty}`}
-                className={`clip-blade-sm font-label text-[0.68rem] font-semibold uppercase tracking-[0.18em] border px-3 py-1.5 transition-colors ${typeFilter === ty ? "border-primary text-primary bg-primary/10" : "border-border/30 text-muted-foreground hover:text-foreground"}`}>
+                className={`clip-blade-sm font-label text-[0.68rem] font-semibold uppercase tracking-[0.18em] border px-3 py-1.5 transition-colors ${typeFilter === ty ? "border-primary text-primary bg-primary/10" : "border-border/60 text-muted-foreground hover:text-foreground"}`}>
                 {ty === "all" ? t("media.all") : t(`cal.type.${ty}`)}
               </button>
             ))}
           </div>
-          <div className="flex gap-1 border border-border/30 p-1" role="tablist" aria-label={t("cal.title")}>
+          <div className="flex gap-1 border border-border/60 p-1" role="tablist" aria-label={t("cal.title")}>
             <button onClick={() => setView("list")} data-testid="cal-view-list" role="tab" aria-selected={view === "list"}
               className={`px-3 py-1.5 text-xs uppercase tracking-widest flex items-center gap-1.5 transition-colors ${view === "list" ? "bg-gold text-primary-foreground font-bold" : "text-foreground/50 hover:text-foreground"}`}>
               <List size={12} aria-hidden="true" /> {t("cal.view.list")}

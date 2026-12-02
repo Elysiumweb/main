@@ -116,7 +116,7 @@ export default function Team() {
                     return (
                       <button key={r} onClick={()=> setSearchParams(active ? (gameFilter==="all"?{}:{game:g}) : {game:g,roster:r})} data-testid={`filter-roster-${r}`}
                         style={active ? { borderColor: color, color, backgroundColor: `${color}1A` } : undefined}
-                        className={`px-3 py-1.5 text-xs uppercase tracking-[0.2em] border transition-colors ${active ? "font-bold" : "border-border/30 text-muted-foreground hover:text-foreground/70"}`}>
+                        className={`px-3 py-1.5 text-xs uppercase tracking-[0.2em] border transition-colors ${active ? "font-bold" : "border-border/60 text-muted-foreground hover:text-foreground/70"}`}>
                         {r} ({count})
                       </button>
                     );
@@ -133,13 +133,13 @@ export default function Team() {
                     placeholder={t("team.search")}
                     aria-label={t("team.search")}
                     data-testid="team-search-input"
-                    className="w-full bg-card/70 border border-border/30 pl-8 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
+                    className="w-full bg-card/70 border border-border/60 pl-8 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
                   />
                 </div>
                 <div className="flex items-center gap-1.5">
                   <ArrowUpDown size={12} className="text-muted-foreground" aria-hidden="true" />
                   <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} aria-label={t("team.sort")} data-testid="team-sort-select"
-                    className="bg-card/70 border border-border/30 px-2 py-2 text-xs text-foreground focus:outline-none focus:border-primary">
+                    className="bg-card/70 border border-border/60 px-2 py-2 text-xs text-foreground focus:outline-none focus:border-primary">
                     <option value="pseudo">{t("team.sort.pseudo")}</option>
                     <option value="role">{t("team.sort.role")}</option>
                     <option value="status">{t("team.sort.status")}</option>
@@ -151,11 +151,11 @@ export default function Team() {
 
           {/* EVA & RL highlight */}
           <div className="mt-10 grid sm:grid-cols-2 gap-4 max-w-4xl">
-            <div className={`border p-4 flex items-center gap-4 ${gameFilter==="EVA"||gameFilter==="all" ? "border-primary/50 bg-primary/5" : "border-border/25 bg-card/50"}`}>
+            <div className={`border p-4 flex items-center gap-4 ${gameFilter==="EVA"||gameFilter==="all" ? "border-primary/50 bg-primary/5" : "border-border/50 bg-card/50"}`}>
               <p className="font-display font-black text-2xl text-primary">EVA</p>
               <p className="text-xs text-foreground/60">{t("team.evaSub")}</p>
             </div>
-            <div className={`border p-4 flex items-center gap-4 ${gameFilter==="Rocket League"||gameFilter==="all" ? "border-[#F4511E]/50 bg-[#F4511E]/5" : "border-border/25 bg-card/50"}`}>
+            <div className={`border p-4 flex items-center gap-4 ${gameFilter==="Rocket League"||gameFilter==="all" ? "border-[#F4511E]/50 bg-[#F4511E]/5" : "border-border/50 bg-card/50"}`}>
               <p className="font-display font-black text-2xl text-foreground">RL</p>
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-[#F4511E]">{t("team.newPole")}</p>
@@ -164,7 +164,7 @@ export default function Team() {
             </div>
           </div>
           {/* Groupe — composition par roster + photo de groupe — D-03 */}
-          <div className="mt-10 border border-border/25 bg-background/70 p-6" data-testid="team-group-photo">
+          <div className="mt-10 border border-border/50 bg-background/70 p-6" data-testid="team-group-photo">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 bg-gold rounded-full" />
               <p className="eyebrow">Compositions par roster — photos de groupe authentiques</p>
@@ -174,14 +174,14 @@ export default function Team() {
                 const count = byGame[g] || 0;
                 return (
                   <div key={g} className="panel clip-blade-sm p-4 flex flex-col" data-testid={`team-roster-${g}`}>
-                    <div className="h-40 bg-background border border-border/20 flex items-center justify-center overflow-hidden">
+                    <div className="h-40 bg-background border border-border/40 flex items-center justify-center overflow-hidden">
                       <img src={count>0 ? `/brand/logo-icon-${g==="EVA"?"gold":"white"}.png` : "/brand/pattern.png"} alt="" className="w-20 opacity-20 object-contain" />
                     </div>
                     <p className="font-display font-bold text-foreground mt-3 flex items-center gap-2"><span className="w-2 h-2 rounded-full" style={{backgroundColor:getGameColor(g)}} /> {g} · {count} joueurs</p>
                     <p className="text-xs text-muted-foreground mt-1">{count>0 ? "Roster au complet — portraits plus grands, même traitement visuel" : "En cours de composition"}</p>
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {(members||[]).filter(m=>m.game===g).slice(0,4).map(m=> (
-                        <span key={m.id} className="text-xs border border-border/25 bg-background px-2 py-1 text-muted-foreground">{m.pseudo}</span>
+                        <span key={m.id} className="text-xs border border-border/50 bg-background px-2 py-1 text-muted-foreground">{m.pseudo}</span>
                       ))}
                     </div>
                   </div>
@@ -200,7 +200,7 @@ export default function Team() {
           <div className="flex flex-wrap gap-2 mt-3" data-testid="team-active-filters">
             {gameFilter!=="all" && <button onClick={()=>setSearchParams({})} data-testid="team-badge-game" className="border border-primary/40 bg-primary/10 text-primary text-xs px-3 py-1.5">Jeu: {gameFilter} ✕</button>}
             {rosterFilter!=="all" && <button onClick={()=>setSearchParams(gameFilter!=="all"?{game:gameFilter}:{})} data-testid="team-badge-roster" className="border border-primary/40 bg-primary/10 text-primary text-xs px-3 py-1.5">Roster: {rosterFilter} ✕</button>}
-            {query && <button onClick={()=>setQuery("")} data-testid="team-badge-query" className="border border-border/35 bg-card text-muted-foreground text-xs px-3 py-1.5">Recherche: {query} ✕</button>}
+            {query && <button onClick={()=>setQuery("")} data-testid="team-badge-query" className="border border-border/70 bg-card text-muted-foreground text-xs px-3 py-1.5">Recherche: {query} ✕</button>}
           </div>
         )}
       </section>

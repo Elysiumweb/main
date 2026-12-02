@@ -62,7 +62,7 @@ export default function ArticleDetail() {
         <div className="text-foreground/85 leading-relaxed text-base sm:text-lg" data-testid="article-content">
           <Markdown source={article.content} />
         </div>
-        <div className="mt-12 pt-6 border-t border-border/25 flex items-center justify-between gap-4 flex-wrap" data-testid="article-share">
+        <div className="mt-12 pt-6 border-t border-border/50 flex items-center justify-between gap-4 flex-wrap" data-testid="article-share">
           <ShareButtons
             url={`${SITE_URL}/actus/${article.id}`}
             text={article.title}

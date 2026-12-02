@@ -7,7 +7,7 @@ import { useLang } from "../../lib/i18n";
 import { GAMES } from "../../lib/constants";
 import { ConfirmAction } from "../ConfirmAction";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY = { title: "", game: "EVA", prerequisites: "", availability: "", processText: "", deadline: "", open: "true" };
 
 export const AdminPositions = () => {
@@ -68,12 +68,12 @@ export const AdminPositions = () => {
         </div>
         <div className="flex gap-3">
           <button type="submit" data-testid="admin-position-submit"
-            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
             {t("notes.save")}
           </button>
           {editId && (
             <button type="button" onClick={() => { setEditId(null); setForm(EMPTY); }} data-testid="admin-position-cancel"
-              className="border border-border/40 text-foreground/70 text-xs uppercase tracking-widest px-5">{t("common.cancel")}</button>
+              className="border border-border/80 text-foreground/70 text-xs uppercase tracking-widest px-5">{t("common.cancel")}</button>
           )}
         </div>
       </form>
@@ -81,7 +81,7 @@ export const AdminPositions = () => {
         {positions.length === 0 && <p className="text-muted-foreground">{t("recruit.positions.empty")}</p>}
         {positions.map((p) => (
           <div key={p.id} className="flex items-center gap-4 panel clip-blade-sm px-4 py-3">
-            <span className={`text-xs uppercase tracking-widest border px-2 py-0.5 ${p.open !== false ? "text-emerald-300 border-emerald-300/40" : "text-muted-foreground border-border/35"}`}>
+            <span className={`text-xs uppercase tracking-widest border px-2 py-0.5 ${p.open !== false ? "text-emerald-300 border-emerald-300/40" : "text-muted-foreground border-border/70"}`}>
               {p.open !== false ? t("status.open") : t("status.closed")}
             </span>
             <div className="flex-1 min-w-0">

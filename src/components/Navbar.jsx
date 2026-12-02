@@ -1,12 +1,13 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
-import { Menu, X, Shield, LogOut, Gamepad2, Search, Heart, ChevronDown, User, Inbox } from "lucide-react";
+import { Menu, X, Shield, LogOut, Gamepad2, Search, Heart, ChevronDown, User, Inbox, ArrowRight } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useLang } from "../lib/i18n";
 import { NotificationsBell } from "./NotificationsBell";
 import { useInboxCounts } from "../hooks/useInboxCounts";
 import { ANALYTICS_EVENTS, trackEvent } from "../lib/analytics";
 import { cn } from "../lib/utils";
+import { useSceneControlOptional } from "../three/SceneContext";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
@@ -15,7 +16,7 @@ import {
 
 /** Bladed gold CTA — same look as the primary button of the design system. */
 const goldBtnCls =
-  "inline-flex items-center justify-center gap-2 clip-blade-sm bg-gold font-display text-xs font-bold uppercase tracking-widest text-primary-foreground px-4 min-h-[44px] transition-shadow duration-200 hover:shadow-[0_0_20px_oklch(0.84_0.095_98/0.45)]";
+  "inline-flex items-center justify-center gap-2 clip-blade-sm bg-gold font-display text-xs font-bold uppercase tracking-widest text-primary-foreground px-4 min-h-[44px] transition-shadow duration-200 hover:shadow-[0_0_20px_oklch(var(--primary)/0.45)]";
 
 /** Framed outline CTA. */
 const frameBtnCls =
@@ -30,12 +31,8 @@ const navLinkCls = ({ isActive }) =>
     isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
   );
 
-/** Gold hairline that fills on hover and stays full on the active route. */
-const navUnderlineCls = ({ isActive }) =>
-  cn(
-    "pointer-events-none absolute -bottom-0.5 left-0 h-px bg-primary transition-all duration-300",
-    isActive ? "w-full" : "w-0 group-hover:w-full"
-  );
+/** Gold hairline that fills on hover and stays full on the active route.
+    (Classe CSS : un `className` de fonction ne peut pas être passé à un <span>.) */
 
 const mobileLinkCls = ({ isActive }) =>
   cn(
@@ -80,6 +77,8 @@ export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
   const navigate = useNavigate();
+  // Contexte optionnel : la navbar est aussi rendue hors du provider (tests).
+  const scene = useSceneControlOptional();
 
   const photoUrl = profile?.photoURL || user?.photoURL || "";
 
@@ -145,36 +144,52 @@ export const Navbar = () => {
     };
   }, [open]);
 
+  const activeStationIndex = scene?.activeStationIndex ?? null;
+  const inspectMode = !!scene?.inspectMode;
+  const progress = activeStationIndex === null ? 0 : (activeStationIndex / 6) * 100;
+
   return (
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
-        scrolled ? "border-b border-border/30 bg-background/70 backdrop-blur-xl" : "border-b border-transparent"
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter,opacity] duration-400",
+        inspectMode ? "opacity-25 hover:opacity-100" : "opacity-100",
+        scrolled ? "border-b border-border/40 bg-background/70 backdrop-blur-xl" : "border-b border-border/40 bg-background/55 backdrop-blur-md"
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-        <Link to="/" data-testid="nav-logo-link" aria-label="Elysium — Accueil" className="flex items-center gap-3 shrink-0 min-h-[44px]">
-          <img src="/brand/logo-horizontal-white.png" alt="" aria-hidden="true" className="h-7 sm:h-8 hidden sm:block w-auto" />
-          <img src="/brand/logo-icon-gold.png" alt="" aria-hidden="true" className="h-8 sm:hidden w-auto" />
+        <Link
+          to="/"
+          data-testid="nav-logo-link"
+          aria-label="Elysium — Accueil"
+          className="flex items-center gap-3 shrink-0 min-h-[44px]"
+        >
+          <img src="/brand/logo-horizontal-white.png" alt="" aria-hidden="true" className="h-6 sm:h-7 hidden sm:block w-auto object-contain" />
+          <img src="/brand/logo-icon-gold.png" alt="" aria-hidden="true" className="h-8 sm:hidden w-auto object-contain" />
         </Link>
         {/* Desktop : visible dès lg (pas xl) pour éviter le saut mobile -> dense */}
         <nav className="hidden lg:flex items-center gap-6" aria-label="Navigation principale">
           {principalLinks.map((l) => (
-            <NavLink key={l.to} to={l.to} end={l.to === "/"} className={navLinkCls} data-testid={`nav-link-${l.to === "/" ? "home" : l.to.slice(1)}`}>
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.to === "/"}
+              className={navLinkCls}
+              data-testid={`nav-link-${l.to === "/" ? "home" : l.to.slice(1)}`}
+            >
               {l.label}
-              <span aria-hidden="true" className={navUnderlineCls} />
+              <span aria-hidden="true" className="nav-underline" />
             </NavLink>
           ))}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button className={cn(navLinkCls({ isActive: false }), "gap-1")} data-testid="nav-link-more">
-                Découvrir <ChevronDown size={12} aria-hidden="true" />
-                <span aria-hidden="true" className={navUnderlineCls} />
+                {t("nav.more")} <ChevronDown size={12} aria-hidden="true" />
+                <span aria-hidden="true" className="nav-underline" />
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="panel clip-blade-sm rounded-none p-1.5 text-foreground min-w-[230px]" data-testid="nav-more-menu">
-              <p className="eyebrow px-3 py-2 text-[0.62rem]">Découvrir</p>
+              <p className="eyebrow px-3 py-2 text-[0.62rem]">{t("nav.more")}</p>
               {discoverLinks.map((l) => (
                 <DropdownMenuItem key={l.to} asChild className="rounded-none focus:bg-primary/10 focus:text-primary cursor-pointer">
                   <NavLink to={l.to} className="text-xs uppercase tracking-[0.18em] px-3 py-2.5 font-label" data-testid={`nav-more-link-${l.to.slice(1)}`}>
@@ -196,13 +211,13 @@ export const Navbar = () => {
           {hasPlayerAccess && (
             <NavLink to="/espace-joueur" className={navLinkCls} data-testid="nav-link-player-space">
               <span className="inline-flex items-center gap-1.5"><Gamepad2 size={14} aria-hidden="true" />{t("nav.playerSpace")}</span>
-              <span aria-hidden="true" className={navUnderlineCls} />
+              <span aria-hidden="true" className="nav-underline" />
             </NavLink>
           )}
           {isOfficial && (
             <NavLink to="/admin" className={navLinkCls} data-testid="nav-link-admin">
               <span className="inline-flex items-center gap-1.5"><Shield size={14} aria-hidden="true" />{t("nav.admin")}</span>
-              <span aria-hidden="true" className={navUnderlineCls} />
+              <span aria-hidden="true" className="nav-underline" />
             </NavLink>
           )}
         </nav>
@@ -214,7 +229,7 @@ export const Navbar = () => {
             onClick={() => trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "navbar" })}
             className={cn(goldBtnCls, "hidden sm:inline-flex")}
           >
-            Rejoindre
+            {t("nav.recruitment")} <ArrowRight size={14} aria-hidden="true" />
           </Link>
           <Link
             to="/soutenir"
@@ -374,7 +389,7 @@ export const Navbar = () => {
               onClick={() => { setOpen(false); trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "mobile_navbar" }); }}
               data-testid="nav-mobile-link-recrutement"
             >
-              Rejoindre
+              {t("nav.recruitment")} <ArrowRight size={14} aria-hidden="true" />
             </NavLink>
             <NavLink
               to="/soutenir"
@@ -416,6 +431,13 @@ export const Navbar = () => {
           </div>
         </nav>
       )}
+      {/* Barre de progression du vol entre les stations (bas de la navbar). */}
+      <div className="pointer-events-none h-px w-full bg-border/30">
+        <div
+          className="h-full bg-primary transition-[width] duration-500"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
     </header>
   );
 };

@@ -140,7 +140,7 @@ export const TryoutList = ({ onBooked }) => {
               </p>
             )}
 
-            <div className="mt-auto pt-3 border-t border-border/25 flex items-center justify-between gap-3 flex-wrap">
+            <div className="mt-auto pt-3 border-t border-border/50 flex items-center justify-between gap-3 flex-wrap">
               <span className="text-xs text-muted-foreground flex items-center gap-1.5">
                 <Users size={12} aria-hidden="true" />
                 {bookable ? (remaining === null ? `${slot.capacity || "∞"} ${t("recruit.tryout.unlimited")}` : `${remaining} ${t("recruit.tryout.remaining")}`) : t("recruit.tryout.full")}
@@ -161,7 +161,7 @@ export const TryoutList = ({ onBooked }) => {
                   onClick={() => book(slot)}
                   disabled={!bookable || busyId === slot.id}
                   data-testid={`recruit-tryout-book-${slot.id}`}
-                  className="focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary bg-gold text-primary-foreground text-xs font-display font-bold uppercase tracking-widest px-4 py-2 disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-[0_0_12px_oklch(0.84 0.095 98/0.4)] transition-shadow"
+                  className="focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary bg-gold text-primary-foreground text-xs font-display font-bold uppercase tracking-widest px-4 py-2 disabled:opacity-40 disabled:cursor-not-allowed hover:shadow-[0_0_12px_oklch(0.83 0.125 90/0.4)] transition-shadow"
                 >
                   {bookable ? t("recruit.tryout.book") : t("recruit.tryout.full")}
                 </button>

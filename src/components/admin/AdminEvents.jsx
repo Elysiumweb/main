@@ -6,7 +6,7 @@ import { db } from "../../lib/firebase";
 import { useLang } from "../../lib/i18n";
 import { fmtDate } from "../../lib/formatters";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY = { title: "", type: "tournament", date: "", description: "", link: "" };
 const TYPES = ["tournament", "training", "stream", "community"];
 
@@ -52,7 +52,7 @@ export const AdminEvents = () => {
         <input value={form.link} onChange={set("link")} placeholder={t("admin.events.linkPlaceholder")} className={inputCls} data-testid="admin-event-link" />
         <textarea value={form.description} onChange={set("description")} placeholder={t("admin.events.descPlaceholder")} rows={3} className={inputCls} data-testid="admin-event-desc" />
         <button type="submit" data-testid="admin-event-submit"
-          className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+          className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
           {t("notes.save")}
         </button>
       </form>

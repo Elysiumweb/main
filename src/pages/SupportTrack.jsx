@@ -13,7 +13,7 @@ const STATUS_CLS = {
   open: "text-primary border-primary/40",
   in_progress: "text-sky-300 border-sky-300/40",
   resolved: "text-emerald-300 border-emerald-300/40",
-  closed: "text-muted-foreground border-border/35",
+  closed: "text-muted-foreground border-border/70",
 };
 
 const fmt = (iso, lang) =>
@@ -101,7 +101,7 @@ export default function SupportTrack() {
               onChange={(e) => setInput(e.target.value)}
               placeholder={t("support.track.tokenLabel")}
               data-testid="support-track-input"
-              className="clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary"
+              className="clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary"
             />
           </div>
           <Button type="submit" variant="gold" size="md" disabled={loading} data-testid="support-track-submit">
@@ -117,7 +117,7 @@ export default function SupportTrack() {
 
         {ticket && (
           <article className="mt-10 panel clip-blade-sm" data-testid="support-track-ticket">
-            <header className="px-5 py-4 border-b border-border/25 flex flex-wrap items-center gap-3">
+            <header className="px-5 py-4 border-b border-border/50 flex flex-wrap items-center gap-3">
               <div className="flex-1 min-w-0">
                 <p className="font-display text-primary uppercase tracking-wider text-sm truncate" data-testid="support-track-subject">
                   {ticket.subject}
@@ -133,7 +133,7 @@ export default function SupportTrack() {
               </span>
             </header>
 
-            <div className="px-5 py-4 border-b border-border/25 text-xs text-muted-foreground/70">
+            <div className="px-5 py-4 border-b border-border/50 text-xs text-muted-foreground/70">
               {t("support.track.lastUpdate")} : {fmt(lastUpdate, lang)}
               {ticket.status === "resolved" && <span className="block mt-1 text-emerald-300">{t("support.track.closed")}</span>}
             </div>
@@ -143,7 +143,7 @@ export default function SupportTrack() {
                 <MessageSquare size={13} aria-hidden="true" /> {t("support.track.messages")}
               </p>
               {(ticket.messages || []).map((m, i) => (
-                <div key={i} className={`max-w-[85%] border p-4 ${m.from === "staff" ? "border-primary/30 bg-card/70 ml-auto" : "border-border/25 bg-background"}`}>
+                <div key={i} className={`max-w-[85%] border p-4 ${m.from === "staff" ? "border-primary/30 bg-card/70 ml-auto" : "border-border/50 bg-background"}`}>
                   <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground/60 mb-1.5">
                     {m.from === "staff" ? t("support.track.staff") : t("support.track.you")} · {fmt(m.createdAt, lang)}
                   </p>

@@ -14,7 +14,7 @@ import { getEffectiveMatchStatus, getTodayIsoInTimezone, useNowMs } from "../lib
 import { PageBreadcrumb } from "../components/PageBreadcrumb";
 import { SITE_URL, useSEO } from "../lib/useSEO";
 
-const selectCls = "bg-card border border-border/35 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
+const selectCls = "bg-card border border-border/70 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
 const PAGE_SIZE = 9;
 
 const getPeriodDates = (preset) => {
@@ -212,7 +212,7 @@ export default function Results() {
         )}
 
         <div
-          className="flex gap-1 border-b border-border/25 mb-8"
+          className="flex gap-1 border-b border-border/50 mb-8"
           data-testid="results-tabs"
           role="tablist"
           aria-label={t("results.title")}
@@ -239,15 +239,15 @@ export default function Results() {
             {(game!=="all" || competition!=="all" || from || to) && (
               <button onClick={resetFilters} data-testid="results-filter-reset-all" className="text-xs uppercase tracking-widest text-primary hover:underline">Tout réinitialiser</button>
             )}
-            <button onClick={exportCsv} data-testid="results-export-csv" className="text-xs uppercase tracking-widest border border-border/30 px-3 py-1 text-muted-foreground hover:text-primary hover:border-primary/40 flex items-center gap-1"><Download size={12}/> CSV</button>
+            <button onClick={exportCsv} data-testid="results-export-csv" className="text-xs uppercase tracking-widest border border-border/60 px-3 py-1 text-muted-foreground hover:text-primary hover:border-primary/40 flex items-center gap-1"><Download size={12}/> CSV</button>
           </div>
         </div>
         {(game!=="all" || competition!=="all" || from || to) && (
           <div className="flex flex-wrap gap-2 mb-4" data-testid="results-active-filters">
             {game!=="all" && <button onClick={()=>setGame("all")} data-testid="results-badge-game" className="border border-primary/40 bg-primary/10 text-primary text-xs px-3 py-1.5 flex items-center gap-2">Jeu: {game} ✕</button>}
             {competition!=="all" && <button onClick={()=>setCompetition("all")} data-testid="results-badge-competition" className="border border-primary/40 bg-primary/10 text-primary text-xs px-3 py-1.5 flex items-center gap-2">Compétition: {competition} ✕</button>}
-            {from && <button onClick={()=>setFrom("")} data-testid="results-badge-from" className="border border-border/35 bg-card text-muted-foreground text-xs px-3 py-1.5">Du: {from} ✕</button>}
-            {to && <button onClick={()=>setTo("")} data-testid="results-badge-to" className="border border-border/35 bg-card text-muted-foreground text-xs px-3 py-1.5">Au: {to} ✕</button>}
+            {from && <button onClick={()=>setFrom("")} data-testid="results-badge-from" className="border border-border/70 bg-card text-muted-foreground text-xs px-3 py-1.5">Du: {from} ✕</button>}
+            {to && <button onClick={()=>setTo("")} data-testid="results-badge-to" className="border border-border/70 bg-card text-muted-foreground text-xs px-3 py-1.5">Au: {to} ✕</button>}
           </div>
         )}
 
@@ -261,7 +261,7 @@ export default function Results() {
             ["year","Année en cours"],
           ].map(([key,label])=>(
             <button key={key} onClick={()=> setPeriodPreset(key)} data-testid={`results-preset-${key}`}
-              className={`text-xs border px-3 py-1.5 uppercase tracking-widest ${preset===key ? "border-primary text-primary bg-primary/10" : "border-border/30 text-muted-foreground hover:text-foreground"}`}>{label}</button>
+              className={`text-xs border px-3 py-1.5 uppercase tracking-widest ${preset===key ? "border-primary text-primary bg-primary/10" : "border-border/60 text-muted-foreground hover:text-foreground"}`}>{label}</button>
           ))}
           {preset && <button onClick={()=> setPeriodPreset("")} className="text-xs text-primary hover:underline">Effacer preset ✕</button>}
         </div>
@@ -291,7 +291,7 @@ export default function Results() {
             <input id="filter-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} className={selectCls} data-testid="results-filter-to" />
           </div>
           <button onClick={resetFilters} data-testid="results-filter-reset"
-            className="border border-border/35 text-muted-foreground text-xs uppercase tracking-widest px-4 py-2.5 hover:border-primary hover:text-primary transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none">
+            className="border border-border/70 text-muted-foreground text-xs uppercase tracking-widest px-4 py-2.5 hover:border-primary hover:text-primary transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none">
             {t("results.filter.reset")}
           </button>
         </div>
@@ -328,7 +328,7 @@ export default function Results() {
               <p className="text-muted-foreground">Aucun résultat avec ces filtres.</p>
               <div className="flex gap-3">
                 <button onClick={resetFilters} data-testid="results-empty-reset" className="border border-primary/50 text-primary text-xs uppercase tracking-widest px-5 py-2.5 hover:bg-primary/10">Réinitialiser</button>
-                <Link to="/calendrier" className="border border-border/35 text-muted-foreground text-xs uppercase tracking-widest px-5 py-2.5 hover:border-primary">Voir le calendrier</Link>
+                <Link to="/calendrier" className="border border-border/70 text-muted-foreground text-xs uppercase tracking-widest px-5 py-2.5 hover:border-primary">Voir le calendrier</Link>
               </div>
             </div>
           )

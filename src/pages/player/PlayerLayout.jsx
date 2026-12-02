@@ -29,8 +29,8 @@ export default function PlayerLayout() {
   return (
     <div className="flex h-[calc(100vh-4rem)] sm:h-[calc(100vh-4rem)] bg-background/95 pb-16 sm:pb-0" data-testid="player-space">
       {/* Sidebar desktop — hidden on mobile (D-07) */}
-      <aside className="hidden sm:flex w-56 border-r border-border/25 bg-background/70 flex-col shrink-0" aria-label={t("nav.playerSpace")}>
-        <div className="p-4 border-b border-border/25">
+      <aside className="hidden sm:flex w-56 border-r border-border/50 bg-background/70 flex-col shrink-0" aria-label={t("nav.playerSpace")}>
+        <div className="p-4 border-b border-border/50">
           <p className="eyebrow text-[0.6rem]">{t("nav.playerSpace")}</p>
           <p className="text-sm font-display text-primary mt-1 uppercase" data-testid="player-game-badge">
             {isOfficial ? "OFFICIEL" : `${t(`admin.role.${role}`)}${game ? ` · ${game}` : ""}${roster ? ` · ${roster}` : ""}`}
@@ -56,7 +56,7 @@ export default function PlayerLayout() {
         </div>
       </main>
       {/* Bottom navigation mobile — D-07 : 44px touch targets, agenda par défaut */}
-      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-background/70 border-t border-border/25 flex items-center justify-around px-2 py-1" aria-label={`${t("nav.playerSpace")} — mobile`} data-testid="player-bottom-nav">
+      <nav className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-background/70 border-t border-border/50 flex items-center justify-around px-2 py-1" aria-label={`${t("nav.playerSpace")} — mobile`} data-testid="player-bottom-nav">
         {tabs.map(({ to, label, icon: Icon }) => (
           <NavLink key={to} to={to} data-testid={`player-bottom-tab-${to}`}
             className={({ isActive }) =>

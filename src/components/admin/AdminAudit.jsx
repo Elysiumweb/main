@@ -4,7 +4,7 @@ import { ScrollText } from "lucide-react";
 import { db } from "../../lib/firebase";
 import { useLang } from "../../lib/i18n";
 
-const inputCls = "bg-background border border-border/35 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
+const inputCls = "bg-background border border-border/70 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
 
 const ACTION_LABELS = {
   user_role_changed: "Changement de rôle",
@@ -70,7 +70,7 @@ export const AdminAudit = () => {
       <div className="panel clip-blade-sm overflow-x-auto bg-card">
         <table className="w-full text-sm" data-testid="admin-audit-table">
           <thead>
-            <tr className="border-b border-border/25 text-left text-xs uppercase tracking-widest text-muted-foreground">
+            <tr className="border-b border-border/50 text-left text-xs uppercase tracking-widest text-muted-foreground">
               <th className="px-4 py-3">{t("admin.table.date")}</th>
               <th className="px-4 py-3">{t("admin.table.action")}</th>
               <th className="px-4 py-3">{t("admin.table.target")}</th>
@@ -81,7 +81,7 @@ export const AdminAudit = () => {
             {filtered.length === 0 ? (
               <tr><td colSpan={4} className="px-4 py-8 text-muted-foreground text-center">{t("admin.audit.empty")}</td></tr>
             ) : filtered.slice(0, 250).map((l) => (
-              <tr key={l.id} className="border-b border-border/20 hover:bg-primary/5" data-testid={`admin-audit-row-${l.id}`}>
+              <tr key={l.id} className="border-b border-border/40 hover:bg-primary/5" data-testid={`admin-audit-row-${l.id}`}>
                 <td className="px-4 py-3 text-foreground/50 whitespace-nowrap">{fmtDate(l.createdAt)}</td>
                 <td className="px-4 py-3">
                   <span className="text-xs uppercase tracking-widest border border-primary/40 text-primary px-2 py-0.5">

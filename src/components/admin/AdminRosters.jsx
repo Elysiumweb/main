@@ -7,7 +7,7 @@ import { useLang } from "../../lib/i18n";
 import { GAMES, getGameColor } from "../../lib/constants";
 import { ConfirmAction } from "../ConfirmAction";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 
 /**
  * Gestion des rosters par le compte officiel : création / suppression.
@@ -104,7 +104,7 @@ export const AdminRosters = () => {
             </select>
           </div>
           <button type="submit" data-testid="admin-roster-create-btn"
-            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 flex items-center gap-2 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 flex items-center gap-2 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
             <Plus size={14} aria-hidden="true" /> {t("admin.rosters.create")}
           </button>
           <p className="text-xs text-muted-foreground leading-relaxed">{t("admin.rosters.hint")}</p>

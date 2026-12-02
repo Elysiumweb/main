@@ -13,7 +13,7 @@ const STATUS_ORDER = { ongoing: 0, upcoming: 1, finished: 2 };
 const STATUS_CLS = {
   ongoing: "border-emerald-300/50 text-emerald-300 bg-emerald-300/10",
   upcoming: "border-sky-300/50 text-sky-300 bg-sky-300/10",
-  finished: "border-border/35 text-foreground/50 bg-primary/5",
+  finished: "border-border/70 text-foreground/50 bg-primary/5",
 };
 
 export default function Competitions() {
@@ -79,7 +79,7 @@ export default function Competitions() {
         <div className="flex flex-wrap gap-2 mb-10" data-testid="competitions-filters">
           {["all", "ongoing", "upcoming", "finished"].map((s) => (
             <button key={s} onClick={() => setStatusFilter(s)} data-testid={`competitions-filter-${s}`}
-              className={`clip-blade-sm font-label text-[0.68rem] font-semibold uppercase tracking-[0.18em] border px-3 py-1.5 transition-colors ${statusFilter === s ? "border-primary text-primary bg-primary/10" : "border-border/30 text-muted-foreground hover:text-foreground"}`}>
+              className={`clip-blade-sm font-label text-[0.68rem] font-semibold uppercase tracking-[0.18em] border px-3 py-1.5 transition-colors ${statusFilter === s ? "border-primary text-primary bg-primary/10" : "border-border/60 text-muted-foreground hover:text-foreground"}`}>
               {s === "all" ? t("media.all") : t(`competitions.status.${s}`)}
             </button>
           ))}
@@ -93,7 +93,7 @@ export default function Competitions() {
         ) : (
           <>
             {/* Timeline */}
-            <div className="border border-border/25 bg-background/70 p-6 mb-8" data-testid="competitions-timeline">
+            <div className="border border-border/50 bg-background/70 p-6 mb-8" data-testid="competitions-timeline">
               <h2 className="eyebrow mb-4">Timeline des compétitions</h2>
               <div className="relative border-l border-primary/30 pl-6 space-y-4">
                 {(filtered.slice(0,4)).map((c)=> (
@@ -112,19 +112,19 @@ export default function Competitions() {
               {filtered.some(c=> Array.isArray(c.standings) && c.standings.length>0) ? (
                 <div className="space-y-8">
                   {filtered.filter(c=> Array.isArray(c.standings) && c.standings.length>0).map(c=>(
-                    <div key={c.id} className="clip-blade-sm border border-border/20 bg-background/40 p-4">
+                    <div key={c.id} className="clip-blade-sm border border-border/40 bg-background/40 p-4">
                       <div className="flex items-center justify-between mb-3">
                         <p className="font-display font-bold text-foreground">{c.name} {c.season && <span className="text-muted-foreground text-xs">· {c.season}</span>}</p>
                         <span className={`clip-blade-sm font-label text-[0.62rem] font-semibold uppercase tracking-[0.16em] border px-2 py-0.5 ${STATUS_CLS[c.status] || STATUS_CLS.finished}`}>{t(`competitions.status.${c.status}`)}</span>
                       </div>
                       <div className="overflow-x-auto">
                         <table className="w-full text-xs">
-                          <thead className="text-muted-foreground uppercase tracking-widest border-b border-border/25">
+                          <thead className="text-muted-foreground uppercase tracking-widest border-b border-border/50">
                             <tr><th className="text-left py-2">#</th><th className="text-left">Équipe</th><th className="text-center">J</th><th className="text-center">V</th><th className="text-center">N</th><th className="text-center">D</th><th className="text-center">+/-</th><th className="text-right">Pts</th></tr>
                           </thead>
                           <tbody>
                             {c.standings.map((row,i)=>(
-                              <tr key={i} className={`border-t border-border/20 ${String(row.team).toLowerCase().includes("elysium") ? "bg-primary/5" : ""}`}>
+                              <tr key={i} className={`border-t border-border/40 ${String(row.team).toLowerCase().includes("elysium") ? "bg-primary/5" : ""}`}>
                                 <td className="py-2 text-muted-foreground">{i+1}</td>
                                 <td className={`py-2 font-semibold ${String(row.team).toLowerCase().includes("elysium") ? "text-primary" : "text-foreground"}`}>{row.team}</td>
                                 <td className="text-center text-muted-foreground">{row.played ?? 0}</td>
@@ -152,7 +152,7 @@ export default function Competitions() {
                       </thead>
                       <tbody>
                         {filtered.map((c)=> (
-                          <tr key={c.id} className="border-t border-border/20">
+                          <tr key={c.id} className="border-t border-border/40">
                             <td className="py-2 text-foreground">{c.name}</td>
                             <td className="text-muted-foreground">{c.season || "—"}</td>
                             <td className="text-right font-bold text-primary">{c.position || "—"}</td>
@@ -196,7 +196,7 @@ export default function Competitions() {
                 )}
                 {c.notes && <p className="text-sm text-foreground/50 mt-3 line-clamp-2">{c.notes}</p>}
                 <div className="mt-auto pt-5 flex gap-3">
-                  <button onClick={()=> setSelectedCompetition(c.id)} className="inline-flex items-center gap-2 text-xs font-display uppercase tracking-widest text-foreground/70 hover:text-primary border border-border/30 px-3 py-1.5 hover:border-primary/40">Calendrier →</button>
+                  <button onClick={()=> setSelectedCompetition(c.id)} className="inline-flex items-center gap-2 text-xs font-display uppercase tracking-widest text-foreground/70 hover:text-primary border border-border/60 px-3 py-1.5 hover:border-primary/40">Calendrier →</button>
                   {c.officialUrl ? (
                     <a href={c.officialUrl} target="_blank" rel="noopener noreferrer" data-testid={`competition-link-${c.id}`}
                       className="inline-flex items-center gap-2 text-xs font-display uppercase tracking-widest text-primary hover:underline">

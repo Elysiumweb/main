@@ -179,7 +179,7 @@ export function StandingsCsvImport({ existingStandings = [], onApply, disabled =
             type="button"
             onClick={() => setPasteOpen((v) => !v)}
             aria-expanded={pasteOpen}
-            className="border border-border/35 text-foreground/80 text-xs uppercase tracking-widest px-3 py-2 flex items-center gap-2 hover:border-primary/40 hover:text-primary"
+            className="border border-border/70 text-foreground/80 text-xs uppercase tracking-widest px-3 py-2 flex items-center gap-2 hover:border-primary/40 hover:text-primary"
             data-testid="admin-standings-csv-paste-toggle"
           >
             <ClipboardPaste size={14} aria-hidden="true" /> {t("admin.standingsCsv.paste")}
@@ -187,7 +187,7 @@ export function StandingsCsvImport({ existingStandings = [], onApply, disabled =
           <button
             type="button"
             onClick={downloadTemplate}
-            className="border border-border/30 text-muted-foreground text-xs uppercase tracking-widest px-3 py-2 flex items-center gap-2 hover:text-primary hover:border-primary/40"
+            className="border border-border/60 text-muted-foreground text-xs uppercase tracking-widest px-3 py-2 flex items-center gap-2 hover:text-primary hover:border-primary/40"
             data-testid="admin-standings-csv-template"
           >
             <Download size={14} aria-hidden="true" /> {t("admin.standingsCsv.template")}
@@ -204,7 +204,7 @@ export function StandingsCsvImport({ existingStandings = [], onApply, disabled =
             onChange={(e) => setPasteValue(e.target.value)}
             rows={4}
             placeholder={t("admin.standingsCsv.pastePlaceholder")}
-            className="w-full bg-background border border-border/35 px-3 py-2 text-xs font-mono text-foreground focus:outline-none focus:border-primary"
+            className="w-full bg-background border border-border/70 px-3 py-2 text-xs font-mono text-foreground focus:outline-none focus:border-primary"
             data-testid="admin-standings-csv-paste-input"
           />
           <button
@@ -223,7 +223,7 @@ export function StandingsCsvImport({ existingStandings = [], onApply, disabled =
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
           onDrop={onDrop}
-          className={`mt-4 border border-dashed px-4 py-5 text-center transition-colors ${dragOver ? "border-primary bg-primary/10" : "border-border/35 bg-background/70"}`}
+          className={`mt-4 border border-dashed px-4 py-5 text-center transition-colors ${dragOver ? "border-primary bg-primary/10" : "border-border/70 bg-background/70"}`}
           data-testid="admin-standings-csv-dropzone"
         >
           <p className="text-xs text-muted-foreground">
@@ -267,7 +267,7 @@ export function StandingsCsvImport({ existingStandings = [], onApply, disabled =
             </p>
           )}
 
-          <div className="overflow-x-auto mt-3 border border-border/25">
+          <div className="overflow-x-auto mt-3 border border-border/50">
             <table className="w-full text-xs">
               <thead className="text-muted-foreground uppercase tracking-widest bg-card">
                 <tr>
@@ -283,7 +283,7 @@ export function StandingsCsvImport({ existingStandings = [], onApply, disabled =
               </thead>
               <tbody>
                 {previewRows.map((row, index) => (
-                  <tr key={`${row.team}-${index}`} className="border-t border-border/20" data-testid={`admin-standings-csv-row-${index}`}>
+                  <tr key={`${row.team}-${index}`} className="border-t border-border/40" data-testid={`admin-standings-csv-row-${index}`}>
                     <td className="py-1.5 px-2 text-muted-foreground">{index + 1}</td>
                     <td className="py-1.5 font-semibold text-foreground">{row.team}</td>
                     <td className="text-center text-muted-foreground">{row.played}</td>
@@ -311,7 +311,7 @@ export function StandingsCsvImport({ existingStandings = [], onApply, disabled =
               {["replace", "append"].map((value) => (
                 <label
                   key={value}
-                  className={`cursor-pointer border px-3 py-1.5 text-[11px] uppercase tracking-widest ${mode === value ? "border-primary text-primary bg-primary/10" : "border-border/30 text-muted-foreground hover:text-foreground"}`}
+                  className={`cursor-pointer border px-3 py-1.5 text-[11px] uppercase tracking-widest ${mode === value ? "border-primary text-primary bg-primary/10" : "border-border/60 text-muted-foreground hover:text-foreground"}`}
                   data-testid={`admin-standings-csv-mode-${value}`}
                 >
                   <input
@@ -338,7 +338,7 @@ export function StandingsCsvImport({ existingStandings = [], onApply, disabled =
             <button
               type="button"
               onClick={apply}
-              className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-xs px-5 py-2.5 flex items-center gap-2 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)]"
+              className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-xs px-5 py-2.5 flex items-center gap-2 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)]"
               data-testid="admin-standings-csv-apply"
             >
               <Check size={14} aria-hidden="true" /> {t("admin.standingsCsv.apply")}
@@ -346,7 +346,7 @@ export function StandingsCsvImport({ existingStandings = [], onApply, disabled =
             <button
               type="button"
               onClick={cancel}
-              className="border border-border/35 text-muted-foreground text-xs uppercase tracking-widest px-4 py-2.5 flex items-center gap-2 hover:text-foreground"
+              className="border border-border/70 text-muted-foreground text-xs uppercase tracking-widest px-4 py-2.5 flex items-center gap-2 hover:text-foreground"
               data-testid="admin-standings-csv-cancel"
             >
               <X size={14} aria-hidden="true" /> {t("admin.standingsCsv.cancel")}

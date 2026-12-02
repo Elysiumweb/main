@@ -145,8 +145,8 @@ export default function Notes() {
 
   return (
     <div className="flex h-full">
-      <div className="w-72 border-r border-border/25 bg-background/70 flex flex-col shrink-0">
-        <div className="flex border-b border-border/25 shrink-0">
+      <div className="w-72 border-r border-border/50 bg-background/70 flex flex-col shrink-0">
+        <div className="flex border-b border-border/50 shrink-0">
           {[[("collective"), Users, "notes.collective"], ["private", Lock, "notes.private"]].map(([k, Icon, label]) => (
             <button key={k} onClick={() => { setTab(k); setSelected(null); }} data-testid={`notes-tab-${k}`}
               className={`flex-1 flex items-center justify-center gap-2 py-3 text-xs uppercase tracking-wider border-b-2 transition-colors ${tab === k ? "border-primary text-primary" : "border-transparent text-foreground/50"}`}>
@@ -155,7 +155,7 @@ export default function Notes() {
           ))}
         </div>
         {/* Bascule actif / corbeille */}
-        <div className="flex border-b border-border/25 shrink-0">
+        <div className="flex border-b border-border/50 shrink-0">
           <button onClick={() => { setView("active"); setSelected(null); }} data-testid="notes-view-active"
             className={`flex-1 py-2 text-xs uppercase tracking-widest ${view === "active" ? "text-primary bg-primary/10" : "text-muted-foreground hover:text-foreground"}`}>
             {t("notes.all")}
@@ -177,12 +177,12 @@ export default function Notes() {
         <div className="mx-3 mb-2 relative shrink-0">
           <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t("notes.search")} data-testid="notes-search-input"
-            className="w-full bg-background border border-border/30 pl-8 pr-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary" />
+            className="w-full bg-background border border-border/60 pl-8 pr-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary" />
         </div>
         <div className="flex-1 overflow-y-auto" data-testid="notes-list">
           {visible.length === 0 && <p className="text-xs text-muted-foreground px-4 py-2" data-testid="notes-empty">{view === "trash" ? t("notes.trash.empty") : t("notes.empty")}</p>}
           {visible.map((n) => (
-            <div key={n.id} className={`group flex items-center border-b border-border/20 ${selected === n.id ? "bg-primary/10" : "hover:bg-primary/5"}`}>
+            <div key={n.id} className={`group flex items-center border-b border-border/40 ${selected === n.id ? "bg-primary/10" : "hover:bg-primary/5"}`}>
               <button onClick={() => { setSelected(n.id); setShowHistory(false); }} data-testid={`notes-item-${n.id}`} className="flex-1 text-left px-4 py-3 min-w-0">
                 <p className="text-sm text-foreground truncate">{n.title || "—"}</p>
                 <p className="text-xs text-muted-foreground uppercase tracking-wider">
@@ -207,19 +207,19 @@ export default function Notes() {
       <div className="flex-1 flex flex-col min-w-0">
         {selected && currentNote && !currentNote.deletedAt ? (
           <>
-            <div className="border-b border-border/25 p-3 flex gap-3 items-center shrink-0 bg-card/70">
+            <div className="border-b border-border/50 p-3 flex gap-3 items-center shrink-0 bg-card/70">
               <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("notes.title")} data-testid="notes-title-input"
                 className="flex-1 bg-transparent font-display text-lg text-foreground focus:outline-none" />
               <button onClick={() => setShowHistory((s) => !s)} title={t("notes.history")} data-testid="notes-history-btn"
-                className={`flex items-center gap-1.5 border px-3 py-2 text-xs uppercase tracking-widest ${showHistory ? "border-primary text-primary bg-primary/10" : "border-border/40 text-foreground/70 hover:border-primary hover:text-primary"}`}>
+                className={`flex items-center gap-1.5 border px-3 py-2 text-xs uppercase tracking-widest ${showHistory ? "border-primary text-primary bg-primary/10" : "border-border/80 text-foreground/70 hover:border-primary hover:text-primary"}`}>
                 <History size={13} /> {t("notes.history")} {versions.length > 0 && <span className="text-xs opacity-60">({versions.length})</span>}
               </button>
               <button onClick={() => save("draft")} data-testid="notes-draft-btn"
-                className="border border-border/40 text-foreground/70 text-xs uppercase tracking-widest px-4 py-2 hover:border-primary hover:text-primary transition-colors">
+                className="border border-border/80 text-foreground/70 text-xs uppercase tracking-widest px-4 py-2 hover:border-primary hover:text-primary transition-colors">
                 {t("notes.draft")}
               </button>
               <button onClick={() => save("saved")} data-testid="notes-save-btn"
-                className="bg-gold text-primary-foreground text-xs font-bold uppercase tracking-widest px-4 py-2 hover:shadow-[0_0_12px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+                className="bg-gold text-primary-foreground text-xs font-bold uppercase tracking-widest px-4 py-2 hover:shadow-[0_0_12px_oklch(0.83 0.125 90/0.4)] transition-shadow">
                 {t("notes.save")}
               </button>
             </div>
@@ -227,15 +227,15 @@ export default function Notes() {
               <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder={t("notes.content")} data-testid="notes-content-input"
                 className="flex-1 bg-background p-6 text-foreground/90 text-sm leading-relaxed resize-none focus:outline-none" />
               {showHistory && (
-                <aside className="w-72 border-l border-border/25 bg-background/70 overflow-y-auto shrink-0" data-testid="notes-history-panel">
-                  <div className="flex items-center justify-between px-4 py-3 border-b border-border/25">
+                <aside className="w-72 border-l border-border/50 bg-background/70 overflow-y-auto shrink-0" data-testid="notes-history-panel">
+                  <div className="flex items-center justify-between px-4 py-3 border-b border-border/50">
                     <p className="text-xs uppercase tracking-[0.25em] text-foreground/50">{t("notes.history")}</p>
                     <button onClick={() => setShowHistory(false)} className="text-muted-foreground hover:text-foreground"><X size={14} /></button>
                   </div>
                   {versions.length === 0 ? (
                     <p className="text-xs text-muted-foreground px-4 py-3" data-testid="notes-history-empty">{t("notes.history.empty")}</p>
                   ) : (
-                    <div className="divide-y divide-border/20">
+                    <div className="divide-y divide-border/40">
                       {versions.map((v) => (
                         <div key={v.id} className="px-4 py-3 hover:bg-primary/5" data-testid={`notes-version-${v.id}`}>
                           <p className="text-xs text-muted-foreground uppercase tracking-wider">
@@ -255,7 +255,7 @@ export default function Notes() {
                 </aside>
               )}
             </div>
-            <div className="border-t border-border/25 px-4 py-2 bg-card/70 shrink-0">
+            <div className="border-t border-border/50 px-4 py-2 bg-card/70 shrink-0">
               <input value={tagsInput} onChange={(e) => setTagsInput(e.target.value)} placeholder={t("notes.tags")} data-testid="notes-tags-input"
                 className="w-full bg-transparent text-xs text-primary focus:outline-none placeholder:text-foreground/25" />
             </div>

@@ -6,7 +6,11 @@ import { Analytics } from "@vercel/analytics/react";
 import { LanguageProvider } from "@/lib/i18n";
 import { AuthProvider } from "@/context/AuthContext";
 import { Navbar } from "@/components/Navbar";
-import { SceneBackground } from "@/components/site/SceneBackground";
+import { SceneControlProvider } from "@/three/SceneContext";
+import { useSanctumTrack } from "@/three/useSanctumTrack";
+import { SceneBackdrop } from "@/components/site/SceneBackdrop";
+import { SanctumRail } from "@/components/site/SanctumRail";
+import { SceneHudDock } from "@/components/site/SceneHudDock";
 import { Footer } from "@/components/Footer";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { PushConsent } from "@/components/PushConsent";
@@ -101,13 +105,26 @@ const PublicLayout = () => {
   const { pathname } = useLocation();
   return (
     <>
-      <SceneBackground />
+      <SceneBackdrop />
       <main id="main-content" tabIndex={-1} className="outline-none focus-visible:outline-none relative z-10">
         <RouteChunkBoundary routeKey={pathname}>
           <Outlet />
         </RouteChunkBoundary>
       </main>
       <Footer />
+    </>
+  );
+};
+
+/** Rail des salles 3D + dock 360° : uniquement pendant le sanctuaire de l'accueil. */
+const SanctumChrome = () => {
+  const { pathname } = useLocation();
+  const inSanctum = useSanctumTrack();
+  if (pathname !== "/" || !inSanctum) return null;
+  return (
+    <>
+      <SanctumRail />
+      <SceneHudDock />
     </>
   );
 };
@@ -126,66 +143,69 @@ function App() {
     <LanguageProvider>
       <AuthProvider>
         <BrowserRouter>
-          <SEOManager />
-          <RedirectGate />
-          <PageViewTracker />
-          <SkipLink />
-          <Navbar />
-          <AnnouncementBanner />
-          <VerifyEmailBanner />
-          <GlobalSearch />
-          <Routes>
-            <Route element={<PublicLayout />}>
-              <Route path="/" element={<Home />} />
-              <Route path="/resultats" element={<Results />} />
-              <Route path="/resultats/:id" element={<MatchDetail />} />
-              <Route path="/adversaires" element={<Opponents />} />
-              <Route path="/adversaires/:slug" element={<OpponentDetail />} />
-              <Route path="/equipe" element={<Team />} />
-              <Route path="/staff" element={<Staff />} />
-              <Route path="/equipe/:id" element={<PlayerDetail />} />
-              <Route path="/actus" element={<News />} />
-              <Route path="/actus/:id" element={<ArticleDetail />} />
-              <Route path="/medias" element={<MediaGallery />} />
-              <Route path="/calendrier" element={<CommunityCalendar />} />
-              <Route path="/competitions" element={<Competitions />} />
-              <Route path="/a-propos" element={<About />} />
-              <Route path="/presse" element={<Press />} />
-              <Route path="/support" element={<Support />} />
-              <Route path="/suivi-demande" element={<SupportTrack />} />
-              <Route path="/recrutement" element={<Recruitment />} />
-              <Route path="/statistiques" element={<Stats />} />
-              <Route path="/partenaires" element={<Partners />} />
-              <Route path="/partenaires/:slug" element={<PartnerDetail />} />
-              <Route path="/boutique" element={<Shop />} />
-              <Route path="/soutenir" element={<Donate />} />
-              <Route path="/newsletter" element={<NewsletterSignup />} />
-              <Route path="/newsletter/confirm/:token" element={<NewsletterConfirm />} />
-              <Route path="/connexion" element={<Login />} />
-              <Route path="/profil" element={<Profile />} />
-              <Route path="/admin" element={<Admin />} />
-              <Route path="/mentions-legales" element={<LegalPage kind="mentions" />} />
-              <Route path="/confidentialite" element={<LegalPage kind="privacy" />} />
-              <Route path="/cgu" element={<LegalPage kind="terms" />} />
-              <Route path="/offline" element={<Offline />} />
-            </Route>
-            <Route path="/espace-joueur" element={<LazyPlayerLayout />}>
-              <Route index element={<Navigate to="chat" replace />} />
-              <Route path="chat" element={<ChatSpace />} />
-              <Route path="planning" element={<Planning />} />
-              <Route path="notes" element={<Notes />} />
-              <Route path="tableau" element={<CanvasSpace />} />
-              <Route path="activite" element={<ActivityLog />} />
-            </Route>
-            <Route element={<PublicLayout />}>
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
-          <UpdatePrompt />
-          <PushConsent />
-          <CookieConsent />
-          <Toaster theme="dark" position="bottom-right" toastOptions={{ className: "panel clip-blade-sm text-foreground font-sans", style: { background: "oklch(0.16 0.008 85 / 96%)", border: "1px solid oklch(0.84 0.095 98 / 22%)", color: "oklch(0.95 0.012 95)", borderRadius: 0 } }} />
-          <Analytics />
+          <SceneControlProvider>
+            <SEOManager />
+            <RedirectGate />
+            <PageViewTracker />
+            <SkipLink />
+            <Navbar />
+            <AnnouncementBanner />
+            <VerifyEmailBanner />
+            <GlobalSearch />
+            <Routes>
+              <Route element={<PublicLayout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/resultats" element={<Results />} />
+                <Route path="/resultats/:id" element={<MatchDetail />} />
+                <Route path="/adversaires" element={<Opponents />} />
+                <Route path="/adversaires/:slug" element={<OpponentDetail />} />
+                <Route path="/equipe" element={<Team />} />
+                <Route path="/staff" element={<Staff />} />
+                <Route path="/equipe/:id" element={<PlayerDetail />} />
+                <Route path="/actus" element={<News />} />
+                <Route path="/actus/:id" element={<ArticleDetail />} />
+                <Route path="/medias" element={<MediaGallery />} />
+                <Route path="/calendrier" element={<CommunityCalendar />} />
+                <Route path="/competitions" element={<Competitions />} />
+                <Route path="/a-propos" element={<About />} />
+                <Route path="/presse" element={<Press />} />
+                <Route path="/support" element={<Support />} />
+                <Route path="/suivi-demande" element={<SupportTrack />} />
+                <Route path="/recrutement" element={<Recruitment />} />
+                <Route path="/statistiques" element={<Stats />} />
+                <Route path="/partenaires" element={<Partners />} />
+                <Route path="/partenaires/:slug" element={<PartnerDetail />} />
+                <Route path="/boutique" element={<Shop />} />
+                <Route path="/soutenir" element={<Donate />} />
+                <Route path="/newsletter" element={<NewsletterSignup />} />
+                <Route path="/newsletter/confirm/:token" element={<NewsletterConfirm />} />
+                <Route path="/connexion" element={<Login />} />
+                <Route path="/profil" element={<Profile />} />
+                <Route path="/admin" element={<Admin />} />
+                <Route path="/mentions-legales" element={<LegalPage kind="mentions" />} />
+                <Route path="/confidentialite" element={<LegalPage kind="privacy" />} />
+                <Route path="/cgu" element={<LegalPage kind="terms" />} />
+                <Route path="/offline" element={<Offline />} />
+              </Route>
+              <Route path="/espace-joueur" element={<LazyPlayerLayout />}>
+                <Route index element={<Navigate to="chat" replace />} />
+                <Route path="chat" element={<ChatSpace />} />
+                <Route path="planning" element={<Planning />} />
+                <Route path="notes" element={<Notes />} />
+                <Route path="tableau" element={<CanvasSpace />} />
+                <Route path="activite" element={<ActivityLog />} />
+              </Route>
+              <Route element={<PublicLayout />}>
+                <Route path="*" element={<NotFound />} />
+              </Route>
+            </Routes>
+            <SanctumChrome />
+            <UpdatePrompt />
+            <PushConsent />
+            <CookieConsent />
+            <Toaster theme="dark" position="bottom-left" toastOptions={{ className: "panel clip-blade-sm text-foreground font-sans", style: { background: "oklch(0.145 0.008 85 / 96%)", border: "1px solid oklch(0.83 0.125 90 / 24%)", color: "oklch(0.955 0.012 95)", borderRadius: 0 } }} />
+            <Analytics />
+          </SceneControlProvider>
         </BrowserRouter>
       </AuthProvider>
     </LanguageProvider>

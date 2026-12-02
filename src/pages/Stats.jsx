@@ -20,7 +20,7 @@ const STAT_HIGHLIGHT = {
   mvp: "text-[#F4511E]",
 };
 
-const selectCls = "bg-card border border-border/35 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
+const selectCls = "bg-card border border-border/70 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
 
 const getPeriodStart = (period) => {
   const now = new Date();
@@ -252,7 +252,7 @@ export default function Stats() {
         .slice(0, 3),
     })).filter((row) => row.top.length > 0)
     : [];
-  const chartTooltipStyle = { background: "oklch(0.16 0.008 85)", border: "1px solid oklch(0.84 0.095 98/0.35)", color: "oklch(0.95 0.012 95)" };
+  const chartTooltipStyle = { background: "oklch(0.145 0.008 85)", border: "1px solid oklch(0.83 0.125 90/0.35)", color: "oklch(0.955 0.012 95)" };
 
   return (
     <div className="min-h-[70vh] bg-transparent">
@@ -302,7 +302,7 @@ export default function Stats() {
             ["year","Année en cours"],
           ].map(([key,label])=>(
             <button key={key} onClick={()=> setPeriod(key)} data-testid={`stats-preset-${key}`}
-              className={`text-xs border px-3 py-1.5 uppercase tracking-widest ${period===key ? "border-primary text-primary bg-primary/10" : "border-border/30 text-muted-foreground hover:text-foreground"}`}>{label}</button>
+              className={`text-xs border px-3 py-1.5 uppercase tracking-widest ${period===key ? "border-primary text-primary bg-primary/10" : "border-border/60 text-muted-foreground hover:text-foreground"}`}>{label}</button>
           ))}
         </div>
 
@@ -361,7 +361,7 @@ export default function Stats() {
                     {stats.currentStreak} {stats.currentType === "W" ? t("stats.series.wins") : stats.currentType === "L" ? t("stats.series.losses") : t("stats.draws").toLowerCase()}
                   </span>
                 </p>
-                <div className="mt-4 pt-4 border-t border-border/25">
+                <div className="mt-4 pt-4 border-t border-border/50">
                   <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-1">{t("stats.bestStreak")}</p>
                   <p className="font-display font-bold text-xl text-primary">{stats.bestStreak} {t("stats.series.wins")}</p>
                 </div>
@@ -391,7 +391,7 @@ export default function Stats() {
                 <h3 className="font-display text-sm uppercase tracking-[0.25em] text-foreground mb-5">Évolution du win rate</h3>
                 <div className="h-72" aria-label="Graphique d'évolution du win rate">
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={stats.evolution} margin={{ left: -20, right: 12 }}><CartesianGrid stroke="rgba(255,255,255,.08)" strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fill: "oklch(0.72 0.02 90)", fontSize: 10 }} minTickGap={28} /><YAxis domain={[0, 100]} tick={{ fill: "oklch(0.72 0.02 90)", fontSize: 10 }} /><Tooltip contentStyle={chartTooltipStyle} formatter={(value) => [`${value}%`, "Win rate"]} /><Line type="monotone" dataKey="winRate" stroke="oklch(0.84 0.095 98)" strokeWidth={3} dot={{ fill: "oklch(0.84 0.095 98)", r: 3 }} activeDot={{ r: 6 }} /></LineChart>
+                    <LineChart data={stats.evolution} margin={{ left: -20, right: 12 }}><CartesianGrid stroke="rgba(255,255,255,.08)" strokeDasharray="3 3" /><XAxis dataKey="date" tick={{ fill: "oklch(0.73 0.02 90)", fontSize: 10 }} minTickGap={28} /><YAxis domain={[0, 100]} tick={{ fill: "oklch(0.73 0.02 90)", fontSize: 10 }} /><Tooltip contentStyle={chartTooltipStyle} formatter={(value) => [`${value}%`, "Win rate"]} /><Line type="monotone" dataKey="winRate" stroke="oklch(0.83 0.125 90)" strokeWidth={3} dot={{ fill: "oklch(0.83 0.125 90)", r: 3 }} activeDot={{ r: 6 }} /></LineChart>
                   </ResponsiveContainer>
                 </div>
               </div>
@@ -399,7 +399,7 @@ export default function Stats() {
                 <h3 className="font-display text-sm uppercase tracking-[0.25em] text-foreground mb-5">Répartition par compétition</h3>
                 <div className="h-72" aria-label="Graphique de répartition par compétition">
                   <ResponsiveContainer width="100%" height="100%">
-                    <PieChart><Pie data={stats.competitions} dataKey="value" nameKey="name" innerRadius={52} outerRadius={88} paddingAngle={2}>{stats.competitions.map((entry, index) => <Cell key={entry.name} fill={["oklch(0.84 0.095 98)", "#F4511E", "#67e8f9", "#a7f3d0", "#c4b5fd"][index % 5]} />)}</Pie><Tooltip contentStyle={chartTooltipStyle} /><Legend wrapperStyle={{ fontSize: 11, color: "oklch(0.72 0.02 90)" }} /></PieChart>
+                    <PieChart><Pie data={stats.competitions} dataKey="value" nameKey="name" innerRadius={52} outerRadius={88} paddingAngle={2}>{stats.competitions.map((entry, index) => <Cell key={entry.name} fill={["oklch(0.83 0.125 90)", "#F4511E", "#67e8f9", "#a7f3d0", "#c4b5fd"][index % 5]} />)}</Pie><Tooltip contentStyle={chartTooltipStyle} /><Legend wrapperStyle={{ fontSize: 11, color: "oklch(0.73 0.02 90)" }} /></PieChart>
                   </ResponsiveContainer>
                 </div>
               </div>
@@ -443,17 +443,17 @@ export default function Stats() {
                   {stats.perMap.map((map) => {
                     const rate = Number(map.winRate);
                     const background = rate >= 60 ? `rgba(110,231,183,${0.18 + rate / 180})` : rate < 40 ? `rgba(252,165,165,${0.18 + (100 - rate) / 180})` : "rgba(216,202,130,.22)";
-                    return <div key={map.name} style={{ background }} className="min-h-20 p-3 border border-border/25 flex flex-col justify-between" title={`${map.played} manches · ${map.winRate}%`}><span className="text-xs text-foreground truncate">{map.name}</span><span className="font-display font-black text-lg text-foreground">{map.winRate}%</span></div>;
+                    return <div key={map.name} style={{ background }} className="min-h-20 p-3 border border-border/50 flex flex-col justify-between" title={`${map.played} manches · ${map.winRate}%`}><span className="text-xs text-foreground truncate">{map.name}</span><span className="font-display font-black text-lg text-foreground">{map.winRate}%</span></div>;
                   })}
                 </div>
                 <div className="panel clip-blade-sm overflow-x-auto bg-card">
                   <table className="w-full text-xs">
-                    <thead className="text-muted-foreground uppercase tracking-widest border-b border-border/25">
+                    <thead className="text-muted-foreground uppercase tracking-widest border-b border-border/50">
                       <tr><th className="text-left py-2 px-4">Map</th><th className="text-center">Jouées</th><th className="text-center">V</th><th className="text-center">D</th><th className="text-right px-4">Win rate</th></tr>
                     </thead>
                     <tbody>
                       {stats.perMap.map(m=>(
-                        <tr key={m.name} className="border-t border-border/20">
+                        <tr key={m.name} className="border-t border-border/40">
                           <td className="py-2 px-4 text-foreground">{m.name}</td>
                           <td className="text-center text-muted-foreground">{m.played}</td>
                           <td className="text-center text-emerald-300">{m.wins}</td>
@@ -478,7 +478,7 @@ export default function Stats() {
                 <p className="text-xs text-muted-foreground/70 mb-3">{t("stats.replayNote")}</p>
                 <div className="panel clip-blade-sm overflow-x-auto bg-card">
                   <table className="w-full text-xs">
-                    <thead className="text-muted-foreground uppercase tracking-widest border-b border-border/25">
+                    <thead className="text-muted-foreground uppercase tracking-widest border-b border-border/50">
                       <tr>
                         <th className="text-left py-2 px-4">Joueur</th>
                         <th className="text-center">Matchs</th>
@@ -491,7 +491,7 @@ export default function Stats() {
                     </thead>
                     <tbody>
                       {stats.leaderboard.map((p,i)=>(
-                        <tr key={p.id||p.pseudo||i} className="border-t border-border/20">
+                        <tr key={p.id||p.pseudo||i} className="border-t border-border/40">
                           <td className="py-2 px-4 text-foreground"><span className="text-muted-foreground mr-2">{i+1}.</span>{p.id ? <Link to={`/equipe/${p.id}`} className="hover:text-primary hover:underline">{p.pseudo}</Link> : p.pseudo}</td>
                           <td className="text-center text-muted-foreground">{p.played}</td>
                           <td className="text-center"><span className="text-emerald-300">{p.wins}</span> / <span className="text-red-300">{p.losses ?? "—"}</span></td>
@@ -560,9 +560,9 @@ export default function Stats() {
                         </div>
                       ))}
                     </dl>
-                    {player.palmares && <div className="mt-4 pt-4 border-t border-border/25"><p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2">Palmarès</p><p className="text-xs text-foreground/80 whitespace-pre-line line-clamp-4">{player.palmares}</p></div>}
+                    {player.palmares && <div className="mt-4 pt-4 border-t border-border/50"><p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2">Palmarès</p><p className="text-xs text-foreground/80 whitespace-pre-line line-clamp-4">{player.palmares}</p></div>}
                   </div>)}
-                  <div className="h-72 lg:col-start-2 lg:row-start-1" aria-label="Radar de comparaison des joueurs"><ResponsiveContainer width="100%" height="100%"><RadarChart data={radarData}><PolarGrid stroke="rgba(255,255,255,.2)" /><PolarAngleAxis dataKey="metric" tick={{ fill: "oklch(0.72 0.02 90)", fontSize: 10 }} /><Radar name={firstCompared?.pseudo} dataKey="first" stroke="oklch(0.84 0.095 98)" fill="oklch(0.84 0.095 98)" fillOpacity={0.25} /><Radar name={secondCompared?.pseudo} dataKey="second" stroke="#F4511E" fill="#F4511E" fillOpacity={0.2} /><Legend wrapperStyle={{ fontSize: 11 }} /><Tooltip contentStyle={chartTooltipStyle} /></RadarChart></ResponsiveContainer></div>
+                  <div className="h-72 lg:col-start-2 lg:row-start-1" aria-label="Radar de comparaison des joueurs"><ResponsiveContainer width="100%" height="100%"><RadarChart data={radarData}><PolarGrid stroke="rgba(255,255,255,.2)" /><PolarAngleAxis dataKey="metric" tick={{ fill: "oklch(0.73 0.02 90)", fontSize: 10 }} /><Radar name={firstCompared?.pseudo} dataKey="first" stroke="oklch(0.83 0.125 90)" fill="oklch(0.83 0.125 90)" fillOpacity={0.25} /><Radar name={secondCompared?.pseudo} dataKey="second" stroke="#F4511E" fill="#F4511E" fillOpacity={0.2} /><Legend wrapperStyle={{ fontSize: 11 }} /><Tooltip contentStyle={chartTooltipStyle} /></RadarChart></ResponsiveContainer></div>
                 </div>
               </div>
             )}

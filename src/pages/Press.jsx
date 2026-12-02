@@ -130,8 +130,8 @@ export default function Press() {
           <p className="text-xs text-muted-foreground mb-4">La presse a les logos mais aussi désormais les données sportives : résultats complets avec VOD, MVP, score par manche.</p>
           <div className="flex flex-wrap gap-3">
             <button onClick={exportCsv} data-testid="press-export-results-csv" className="border border-primary/50 text-primary text-xs uppercase tracking-widest px-5 py-2.5 flex items-center gap-2 hover:bg-primary/10"><Download size={12}/> Export Résultats CSV ({matches.length})</button>
-            <button onClick={exportCompetitionsCsv} data-testid="press-export-competitions-csv" className="border border-border/35 text-muted-foreground text-xs uppercase tracking-widest px-5 py-2.5 flex items-center gap-2 hover:border-primary/40 hover:text-primary"><Table2 size={12}/> Export Compétitions CSV ({competitions.length})</button>
-            <button onClick={exportPdf} data-testid="press-export-results-pdf" className="border border-border/35 text-muted-foreground text-xs uppercase tracking-widest px-5 py-2.5 flex items-center gap-2 hover:border-primary/40 hover:text-primary"><FileText size={12}/> Export PDF (impression)</button>
+            <button onClick={exportCompetitionsCsv} data-testid="press-export-competitions-csv" className="border border-border/70 text-muted-foreground text-xs uppercase tracking-widest px-5 py-2.5 flex items-center gap-2 hover:border-primary/40 hover:text-primary"><Table2 size={12}/> Export Compétitions CSV ({competitions.length})</button>
+            <button onClick={exportPdf} data-testid="press-export-results-pdf" className="border border-border/70 text-muted-foreground text-xs uppercase tracking-widest px-5 py-2.5 flex items-center gap-2 hover:border-primary/40 hover:text-primary"><FileText size={12}/> Export PDF (impression)</button>
           </div>
           <p className="text-xs text-muted-foreground/60 mt-3">Inclut : date, jeu, roster, adversaire, score, compétition, statut, VOD, MVP, maps. Format compatible presse.</p>
         </div>
@@ -161,7 +161,7 @@ export default function Press() {
             <p className="text-xs text-muted-foreground mt-2 leading-relaxed">Couleurs officielles, zone de protection, taille minimale, fonds autorisés & usages interdits.</p>
             <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-primary"><Download size={12} /> Télécharger le PDF</span>
           </a>
-          <div className="border border-border/25 bg-background/70 p-6 flex flex-col" data-testid="press-key-figures">
+          <div className="border border-border/50 bg-background/70 p-6 flex flex-col" data-testid="press-key-figures">
             <Award className="text-primary mb-3" size={22} aria-hidden="true" />
             <p className="eyebrow">Chiffres-clés — au 20 août 2026</p>
             <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground leading-relaxed">
@@ -187,7 +187,7 @@ export default function Press() {
           </div>
         </div>
 
-        <div className="border border-border/25 bg-background/70 p-6 sm:p-8 mb-12" data-testid="press-guidelines">
+        <div className="border border-border/50 bg-background/70 p-6 sm:p-8 mb-12" data-testid="press-guidelines">
           <h2 className="eyebrow mb-6 flex items-center gap-2"><Ruler size={14} /> Charte d’usage — logos</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div>
@@ -220,7 +220,7 @@ export default function Press() {
           <p className="text-xs text-muted-foreground mb-4 leading-relaxed">Chaque contexte utilise son fichier natif, pas un PNG étiré en CSS.</p>
           <div className="grid sm:grid-cols-2 gap-3">
             {USAGE_EXPORTS.map((u) => (
-              <div key={u.file} className="border border-border/20 bg-background p-3">
+              <div key={u.file} className="border border-border/40 bg-background p-3">
                 <p className="text-xs font-semibold text-foreground">{u.label}</p>
                 <p className="text-xs text-muted-foreground mt-1\">{u.use}</p>
                 <p className="text-xs text-primary mt-1 font-mono\">{u.file}</p>
@@ -240,7 +240,7 @@ export default function Press() {
                 const webpFile = `optimized/${base}.webp`;
                 return (
                   <div key={item.file} className="panel clip-blade-sm p-4 flex flex-col" data-testid={`press-asset-${item.file.replace(/\./g, "-")}`}>
-                    <div className="h-32 bg-background/70 flex items-center justify-center p-4 mb-4 border border-border/20">
+                    <div className="h-32 bg-background/70 flex items-center justify-center p-4 mb-4 border border-border/40">
                       <img
                         src={`/brand/${item.file}`}
                         alt=""
@@ -267,7 +267,7 @@ export default function Press() {
                         href={`/brand/${svgFile}`}
                         download
                         data-testid={`press-download-svg-${item.file.replace(/\./g, "-")}`}
-                        className="inline-flex items-center justify-center gap-1 border border-border/30 text-muted-foreground text-xs uppercase tracking-widest px-2 py-2 hover:border-primary/40 hover:text-primary transition-colors"
+                        className="inline-flex items-center justify-center gap-1 border border-border/60 text-muted-foreground text-xs uppercase tracking-widest px-2 py-2 hover:border-primary/40 hover:text-primary transition-colors"
                       >
                         <Download size={11} aria-hidden="true" /> SVG
                       </a>
@@ -275,7 +275,7 @@ export default function Press() {
                         href={`/brand/${pdfFile}`}
                         download
                         data-testid={`press-download-pdf-${item.file.replace(/\./g, "-")}`}
-                        className="inline-flex items-center justify-center gap-1 border border-border/30 text-muted-foreground text-xs uppercase tracking-widest px-2 py-2 hover:border-primary/40 hover:text-primary transition-colors"
+                        className="inline-flex items-center justify-center gap-1 border border-border/60 text-muted-foreground text-xs uppercase tracking-widest px-2 py-2 hover:border-primary/40 hover:text-primary transition-colors"
                       >
                         <Download size={11} aria-hidden="true" /> PDF
                       </a>
@@ -296,8 +296,8 @@ export default function Press() {
               { title: "Portrait équipe — RL", file: "photo-equipe-rl.jpg", desc: "Roster Rocket League, même traitement" },
               { title: "Match EVA — LAN", file: "photo-match-eva.jpg", desc: "Ambiance arène EVA, droits maîtrisés" },
             ].map((p) => (
-              <div key={p.file} className="border border-border/20 bg-background p-3 flex flex-col">
-                <div className="h-36 bg-background/70 border border-border/20 flex items-center justify-center">
+              <div key={p.file} className="border border-border/40 bg-background p-3 flex flex-col">
+                <div className="h-36 bg-background/70 border border-border/40 flex items-center justify-center">
                   <FileImage size={24} className="text-muted-foreground" aria-hidden="true" />
                 </div>
                 <p className="text-xs font-semibold text-foreground mt-3">{p.title}</p>

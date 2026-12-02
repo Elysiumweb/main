@@ -75,7 +75,7 @@ export const ApplicationStepper = ({
                     ? "border-primary bg-gold text-primary-foreground"
                     : current
                       ? "border-primary text-primary"
-                      : "border-border/35 text-muted-foreground/40"
+                      : "border-border/70 text-muted-foreground/40"
                 }`}
               >
                 {done ? <Check size={13} /> : <span className="text-[10px] font-display">{i + 1}</span>}

@@ -119,9 +119,9 @@ export default function CanvasSpace() {
         </div>
         <form onSubmit={create} className="flex gap-3 mb-8" data-testid="canvas-create-form">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("canvas.name")} data-testid="canvas-name-input"
-            className="flex-1 bg-card border border-border/35 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary" />
+            className="flex-1 bg-card border border-border/70 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary" />
           <button type="submit" data-testid="canvas-create-btn"
-            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-xs px-5 flex items-center gap-2 hover:shadow-[0_0_12px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-xs px-5 flex items-center gap-2 hover:shadow-[0_0_12px_oklch(0.83 0.125 90/0.4)] transition-shadow">
             <Plus size={14} /> {t("canvas.new")}
           </button>
         </form>

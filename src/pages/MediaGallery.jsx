@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogTrigger } from "../components/ui/dialog";
 import { PageBreadcrumb } from "../components/PageBreadcrumb";
 import { ImageWithFallback } from "../components/ImageWithFallback";
 
-const selectCls = "bg-card border border-border/35 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
+const selectCls = "bg-card border border-border/70 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
 
 export const videoEmbedUrl = (url) => {
   try {
@@ -63,7 +63,7 @@ export default function MediaGallery() {
         </div>
       </section>
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12">
-        <div className="border border-border/25 bg-background/70 p-4 mb-8 flex items-center gap-3" data-testid="media-editorial-note">
+        <div className="border border-border/50 bg-background/70 p-4 mb-8 flex items-center gap-3" data-testid="media-editorial-note">
           <span className="text-primary">◆</span>
           <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Grille éditoriale — tailles variables, pas uniforme 3 colonnes</p>
           <span className="ml-auto text-xs text-muted-foreground">{filtered.length} médias</span>

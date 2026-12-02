@@ -8,7 +8,7 @@ import { GAMES, getGameColor } from "../../lib/constants";
 import { fmtTryoutStart } from "../../lib/recruitment";
 import { ConfirmAction } from "../ConfirmAction";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY = { title: "", game: "EVA", start: "", durationMin: 90, capacity: 8, location: "", instructions: "", open: true, createEvent: true };
 
 /** datetime-local → ISO (le planning stocke des ISO). */
@@ -204,12 +204,12 @@ export const AdminTryouts = () => {
         </label>
         <div className="flex gap-3 flex-wrap">
           <button type="submit" data-testid="admin-tryout-submit"
-            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
             {t("notes.save")}
           </button>
           {editId && (
             <button type="button" onClick={() => { setEditId(null); setForm(EMPTY); }} data-testid="admin-tryout-cancel"
-              className="border border-border/40 text-foreground/70 text-xs uppercase tracking-widest px-5">{t("common.cancel")}</button>
+              className="border border-border/80 text-foreground/70 text-xs uppercase tracking-widest px-5">{t("common.cancel")}</button>
           )}
         </div>
       </form>
@@ -220,7 +220,7 @@ export const AdminTryouts = () => {
           const list = bookings[s.id];
           return (
             <div key={s.id} className="panel clip-blade-sm px-4 py-3 flex items-start gap-4">
-              <span className={`text-[10px] uppercase tracking-widest border px-2 py-0.5 shrink-0 mt-0.5 ${s.open !== false ? "text-emerald-300 border-emerald-300/40" : "text-muted-foreground border-border/35"}`}>
+              <span className={`text-[10px] uppercase tracking-widest border px-2 py-0.5 shrink-0 mt-0.5 ${s.open !== false ? "text-emerald-300 border-emerald-300/40" : "text-muted-foreground border-border/70"}`}>
                 {s.open !== false ? t("status.open") : t("status.closed")}
               </span>
               <div className="flex-1 min-w-0">

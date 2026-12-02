@@ -68,7 +68,7 @@ export default function News() {
         <div className="flex flex-wrap gap-2 mb-10" data-testid="news-category-filters">
           {["all", ...CATEGORIES].map((c) => (
             <button key={c} onClick={() => setCat(c)} data-testid={`news-cat-${c}`}
-              className={`clip-blade-sm font-label text-[0.68rem] font-semibold uppercase tracking-[0.18em] border px-3 py-1.5 transition-colors ${cat === c ? "border-primary text-primary bg-primary/10" : "border-border/30 text-muted-foreground hover:text-foreground"}`}>
+              className={`clip-blade-sm font-label text-[0.68rem] font-semibold uppercase tracking-[0.18em] border px-3 py-1.5 transition-colors ${cat === c ? "border-primary text-primary bg-primary/10" : "border-border/60 text-muted-foreground hover:text-foreground"}`}>
               {c === "all" ? t("media.all") : t(`news.cat.${c}`)}
             </button>
           ))}

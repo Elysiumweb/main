@@ -37,7 +37,7 @@ const PartnerLogo = ({ src, name, className }) => {
       <div
         role="img"
         aria-label={`Logo du partenaire indisponible : ${safeName}`}
-        className={`${className} bg-background/70 flex items-center justify-center text-muted-foreground font-display tracking-widest text-sm uppercase border border-border/25`}
+        className={`${className} bg-background/70 flex items-center justify-center text-muted-foreground font-display tracking-widest text-sm uppercase border border-border/50`}
       >
         <span aria-hidden="true">{initials}</span>
       </div>
@@ -294,7 +294,7 @@ export default function Partners() {
       </section>
 
       {/* VALUES */}
-      <section className="border-b border-border/25 bg-background/70">
+      <section className="border-b border-border/50 bg-background/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16" data-testid="partners-values">
           <h2 className="eyebrow mb-10">{t("partners.values.title")}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -335,8 +335,8 @@ export default function Partners() {
                   <p className="text-foreground"><span className="text-muted-foreground">Renouvellement :</span> {g.renouvellement}</p>
                   <p className="text-foreground"><span className="text-muted-foreground">Résiliation :</span> {g.resiliation}</p>
                 </div>
-                <div className="border-t border-border/25 pt-4 mt-auto">
-                  <Button onClick={() => scrollToContact(key)} variant={key === "gold" ? "gold" : "outline"} size="md" className={`w-full ${key !== "gold" ? "border-border/35 text-foreground hover:border-primary hover:text-primary" : ""}`} data-testid={`partners-offer-cta-${key}`}>
+                <div className="border-t border-border/50 pt-4 mt-auto">
+                  <Button onClick={() => scrollToContact(key)} variant={key === "gold" ? "gold" : "outline"} size="md" className={`w-full ${key !== "gold" ? "border-border/70 text-foreground hover:border-primary hover:text-primary" : ""}`} data-testid={`partners-offer-cta-${key}`}>
                     Choisir {g.label}
                   </Button>
                 </div>
@@ -346,14 +346,14 @@ export default function Partners() {
         </div>
 
         {/* TABLEAU DETAILLE */}
-        <div className="border border-border/25 overflow-hidden">
-          <div className="bg-card p-4 border-b border-border/25">
+        <div className="border border-border/50 overflow-hidden">
+          <div className="bg-card p-4 border-b border-border/50">
             <h4 className="font-display text-sm uppercase tracking-[0.3em] text-foreground">Détail des offres par palier</h4>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-background/70 border-b border-border/25">
+                <tr className="bg-background/70 border-b border-border/50">
                   <th className="text-left p-3 font-display uppercase tracking-widest text-[11px] text-muted-foreground min-w-[280px]">Prestation / Condition</th>
                   <th className="text-center p-3 font-display uppercase tracking-widest text-xs text-[#CD7F32] min-w-[160px]">BRONZE<br /><span className="text-[10px] normal-case tracking-normal text-muted-foreground">196€ HT/mois</span></th>
                   <th className="text-center p-3 font-display uppercase tracking-widest text-xs text-[#C0C0C0] min-w-[160px]">ARGENT<br /><span className="text-[10px] normal-case tracking-normal text-muted-foreground">356€ HT/mois</span></th>
@@ -362,7 +362,7 @@ export default function Partners() {
               </thead>
               <tbody>
                 {rows.map((row, idx) => (
-                  <tr key={row.key} className={`${idx % 2 === 0 ? "bg-background" : "bg-card/50"} border-b border-border/20`}>
+                  <tr key={row.key} className={`${idx % 2 === 0 ? "bg-background" : "bg-card/50"} border-b border-border/40`}>
                     <td className="p-3 text-foreground/80 font-medium">{row.label}</td>
                     <td className="p-3 text-center text-foreground/70">{renderCell("bronze", row)}</td>
                     <td className="p-3 text-center text-foreground/70">{renderCell("argent", row)}</td>
@@ -375,7 +375,7 @@ export default function Partners() {
         </div>
 
         {/* CONDITIONS COMMUNES - sans mention de convention confidentielle */}
-        <div className="mt-8 border border-border/25 bg-background/70 p-6" data-testid="partners-conditions">
+        <div className="mt-8 border border-border/50 bg-background/70 p-6" data-testid="partners-conditions">
           <h4 className="font-display text-sm uppercase tracking-[0.3em] text-foreground mb-6">Conditions communes applicables aux trois paliers</h4>
           <ol className="space-y-4 text-sm text-muted-foreground leading-relaxed list-decimal list-inside">
             <li>Tarifs mensuels hors taxes, sans garantie de volume d'impressions, de clics, de visiteurs ni de remplissage des offres.</li>
@@ -393,7 +393,7 @@ export default function Partners() {
       </section>
 
       {/* PARTNER LOGOS */}
-      <section className="border-t border-border/25 bg-background/70">
+      <section className="border-t border-border/50 bg-background/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16" data-testid="partners-logos">
           <div className="flex items-center gap-4 mb-10">
             <Handshake className="text-primary" size={20} aria-hidden="true" />
@@ -443,7 +443,7 @@ export default function Partners() {
       </section>
 
       {/* DON */}
-      <section className="border-t border-border/25 bg-background/70" aria-labelledby="partners-donate-h2">
+      <section className="border-t border-border/50 bg-background/70" aria-labelledby="partners-donate-h2">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16" data-testid="partners-donate">
           <div className="flex items-center gap-4 mb-10">
             <Heart className="text-primary" size={20} aria-hidden="true" />
@@ -465,30 +465,30 @@ export default function Partners() {
             <div>
               <label htmlFor="partner-name" className="text-xs uppercase tracking-[0.25em] text-muted-foreground block mb-2">{t("partners.contact.name")}</label>
               <input id="partner-name" name="name" required data-testid="partner-form-name"
-                className="w-full bg-card border border-border/35 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary" />
+                className="w-full bg-card border border-border/70 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary" />
             </div>
             <div>
               <label htmlFor="partner-company" className="text-xs uppercase tracking-[0.25em] text-muted-foreground block mb-2">{t("partners.contact.company")}</label>
               <input id="partner-company" name="company" required data-testid="partner-form-company"
-                className="w-full bg-card border border-border/35 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary" />
+                className="w-full bg-card border border-border/70 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary" />
             </div>
           </div>
           <div className="grid sm:grid-cols-2 gap-6">
             <div>
               <label htmlFor="partner-email" className="text-xs uppercase tracking-[0.25em] text-muted-foreground block mb-2">{t("partners.contact.email")}</label>
               <input id="partner-email" name="email" type="email" required data-testid="partner-form-email"
-                className="w-full bg-card border border-border/35 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary" />
+                className="w-full bg-card border border-border/70 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary" />
             </div>
             <div>
               <label htmlFor="partner-budget" className="text-xs uppercase tracking-[0.25em] text-muted-foreground block mb-2">{t("partners.contact.budget")}</label>
               <input id="partner-budget" name="budget" value={prefilled.budget} onChange={(e) => setPrefilled((p) => ({ ...p, budget: e.target.value }))} placeholder={t("partners.contact.budget.placeholder")} data-testid="partner-form-budget"
-                className="w-full bg-card border border-border/35 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground" />
+                className="w-full bg-card border border-border/70 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground" />
             </div>
           </div>
           <div>
             <label htmlFor="partner-message" className="text-xs uppercase tracking-[0.25em] text-muted-foreground block mb-2">{t("partners.contact.message")}</label>
             <textarea id="partner-message" name="message" value={prefilled.message} onChange={(e) => setPrefilled((p) => ({ ...p, message: e.target.value }))} rows={6} required placeholder={t("partners.contact.message.placeholder")} data-testid="partner-form-message"
-              className="w-full bg-card border border-border/35 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground resize-none" />
+              className="w-full bg-card border border-border/70 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground resize-none" />
           </div>
           <Button type="submit" data-testid="partner-form-submit" variant="gold" size="lg" className="flex items-center gap-2">
             <Mail size={16} aria-hidden="true" /> {t("partners.contact.submit")}

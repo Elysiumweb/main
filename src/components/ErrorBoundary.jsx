@@ -23,7 +23,7 @@ export class ErrorBoundary extends React.Component {
             L'application a rencontré un problème. Vérifiez la console pour plus de détails.
             Si vous êtes sur Vercel, assurez-vous que les variables d'environnement Firebase sont configurées.
           </p>
-          <pre className="bg-card border border-border/25 p-4 text-xs text-red-300 max-w-2xl w-full overflow-auto">
+          <pre className="bg-card border border-border/50 p-4 text-xs text-red-300 max-w-2xl w-full overflow-auto">
             {this.state.error?.message || String(this.state.error)}
           </pre>
           <button onClick={() => window.location.reload()} className="mt-6 bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3">

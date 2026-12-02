@@ -74,7 +74,7 @@ export const ShareButtons = ({ url, text, title, testId = "share-buttons", compa
           title={n.label}
           data-testid={`${testId}-${n.key}`}
           onClick={() => trackEvent(ANALYTICS_EVENTS.SHARE, { channel: n.key })}
-          className={`border border-border/30 text-foreground/60 p-2 hover:bg-primary/5 transition-colors ${n.className} focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${compact ? "p-1.5" : ""}`}
+          className={`border border-border/60 text-foreground/60 p-2 hover:bg-primary/5 transition-colors ${n.className} focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${compact ? "p-1.5" : ""}`}
         >
           <BrandGlyph name={n.icon} size={compact ? 13 : 15} />
         </a>
@@ -84,7 +84,7 @@ export const ShareButtons = ({ url, text, title, testId = "share-buttons", compa
         aria-label={t("playerpage.share")}
         title={t("playerpage.share")}
         data-testid={`${testId}-copy`}
-        className={`border border-border/30 text-foreground/60 p-2 hover:bg-primary/5 hover:text-primary transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${compact ? "p-1.5" : ""}`}
+        className={`border border-border/60 text-foreground/60 p-2 hover:bg-primary/5 hover:text-primary transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${compact ? "p-1.5" : ""}`}
       >
         {copied ? <Check size={compact ? 13 : 15} className="text-emerald-300" aria-hidden="true" /> : <Link2 size={compact ? 13 : 15} aria-hidden="true" />}
       </button>

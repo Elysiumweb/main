@@ -101,7 +101,7 @@ export const HeadToHeadPanel = ({ matches, testId = "h2h-panel" }) => {
             {t("h2h.choose")}
           </label>
           <select id="h2h-opponent" value={selected} onChange={(e) => setSelected(e.target.value)} data-testid={`${testId}-select`}
-            className="bg-card border border-border/35 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary">
+            className="bg-card border border-border/70 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary">
             <option value="">{t("h2h.placeholder")}</option>
             {opponents.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
