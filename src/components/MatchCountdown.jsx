@@ -206,14 +206,14 @@ export const MatchCountdown = ({ match, testId = "match-countdown" }) => {
           className={`text-xs uppercase tracking-widest border px-2.5 py-1.5 flex items-center gap-1.5 transition-colors ${
             reminded
               ? "border-primary text-primary bg-primary/10"
-              : "border-border/35 text-foreground/60 hover:border-primary hover:text-primary"
+              : "border-border/70 text-foreground/60 hover:border-primary hover:text-primary"
           }`}
         >
           {reminded ? <BellRing size={11} aria-hidden="true" /> : <Bell size={11} aria-hidden="true" />}
           {reminded ? t("reminder.active") : t("reminder.set")}
         </button>
         {!user && pushSupported && (
-          <button onClick={handleAnonymousPush} data-testid={`${testId}-push-anon`} className={`text-xs uppercase tracking-widest border px-2.5 py-1.5 flex items-center gap-1.5 ${pushEnabled ? "border-primary text-primary bg-primary/10" : "border-border/30 text-muted-foreground hover:text-primary"}`}>
+          <button onClick={handleAnonymousPush} data-testid={`${testId}-push-anon`} className={`text-xs uppercase tracking-widest border px-2.5 py-1.5 flex items-center gap-1.5 ${pushEnabled ? "border-primary text-primary bg-primary/10" : "border-border/60 text-muted-foreground hover:text-primary"}`}>
             <Smartphone size={11}/> Push anonyme
           </button>
         )}
@@ -223,7 +223,7 @@ export const MatchCountdown = ({ match, testId = "match-countdown" }) => {
         <form onSubmit={handleEmailSubscribe} className="flex flex-wrap items-center gap-2 border border-primary/20 bg-primary/5 px-3 py-2" data-testid={`${testId}-email-form`}>
           <Mail size={12} className="text-primary"/>
           <span className="text-xs text-primary">Recevoir l'alerte par email (visiteur) :</span>
-          <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="votre@email.fr" required className="bg-background border border-border/35 px-2 py-1 text-xs text-foreground focus:outline-none focus:border-primary" data-testid={`${testId}-email-input`} />
+          <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="votre@email.fr" required className="bg-background border border-border/70 px-2 py-1 text-xs text-foreground focus:outline-none focus:border-primary" data-testid={`${testId}-email-input`} />
           <button type="submit" className="bg-gold text-primary-foreground text-xs uppercase tracking-widest px-3 py-1 font-bold">Activer</button>
           <button type="button" onClick={()=> setShowEmail(false)} className="text-xs text-muted-foreground hover:text-foreground">Fermer</button>
         </form>

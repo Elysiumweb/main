@@ -5,7 +5,7 @@ import { Trash2, Pencil, Target } from "lucide-react";
 import { db } from "../../lib/firebase";
 import { useLang } from "../../lib/i18n";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY = { title: "", goalAmount: "", currentAmount: "", active: true };
 
 /**
@@ -80,7 +80,7 @@ export const AdminCampaigns = () => {
         </label>
         <p className="text-xs text-muted-foreground leading-relaxed">{t("admin.campaigns.hint")}</p>
         <button type="submit" data-testid="admin-campaign-submit"
-          className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+          className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
           {t("notes.save")}
         </button>
         {editId && (
@@ -96,7 +96,7 @@ export const AdminCampaigns = () => {
             <div className="flex items-center gap-3">
               <Target size={15} className="text-primary shrink-0" aria-hidden="true" />
               <p className="font-display font-bold text-foreground flex-1 truncate">{c.title}</p>
-              <span className={`text-xs uppercase tracking-widest border px-1.5 py-0.5 ${c.active ? "border-emerald-300/40 text-emerald-300" : "border-border/35 text-muted-foreground"}`}>
+              <span className={`text-xs uppercase tracking-widest border px-1.5 py-0.5 ${c.active ? "border-emerald-300/40 text-emerald-300" : "border-border/70 text-muted-foreground"}`}>
                 {c.active ? t("admin.campaigns.active") : t("status.closed")}
               </span>
               <button onClick={() => toggleActive(c)} className="text-xs uppercase tracking-wider text-foreground/50 hover:text-primary">{c.active ? "Désactiver" : "Activer"}</button>

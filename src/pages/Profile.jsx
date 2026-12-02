@@ -19,7 +19,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "../components/ui/alert-dialog";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 
 export default function Profile() {
   const { user, profile, loading, role, game, roster, isOfficial } = useAuth();
@@ -201,7 +201,7 @@ export default function Profile() {
             )}
           </div>
           <button type="submit" disabled={busy} data-testid="profile-save-btn"
-            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 disabled:opacity-50 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow motion-reduce:transition-none">
+            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 disabled:opacity-50 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow motion-reduce:transition-none">
             {t("notes.save")}
           </button>
         </form>
@@ -212,7 +212,7 @@ export default function Profile() {
           <p className="font-display text-sm uppercase tracking-[0.3em] text-primary">Exporter mes données</p>
           <p className="text-xs text-muted-foreground leading-relaxed">Téléchargez une archive JSON complète générée côté serveur : profil, tickets support, candidatures, notes, messages, tableaux, disponibilités, absences, notifications et journaux liés à votre compte.</p>
           <button type="button" onClick={exportAccountData} disabled={exporting} data-testid="profile-export-data-btn"
-            className="border border-border/40 text-muted-foreground text-xs uppercase tracking-widest px-5 py-3 inline-flex items-center gap-2 hover:border-primary hover:text-primary transition-colors disabled:opacity-50">
+            className="border border-border/80 text-muted-foreground text-xs uppercase tracking-widest px-5 py-3 inline-flex items-center gap-2 hover:border-primary hover:text-primary transition-colors disabled:opacity-50">
             <Download size={14} aria-hidden="true" /> Exporter en JSON
           </button>
         </div>
@@ -241,7 +241,7 @@ export default function Profile() {
                   <KeyRound size={14} aria-hidden="true" /> Mettre à jour
                 </button>
                 <button type="button" onClick={resetPassword} data-testid="profile-reset-password-btn"
-                  className="border border-border/40 text-muted-foreground text-xs uppercase tracking-widest px-5 py-3 flex items-center gap-2 hover:border-primary hover:text-primary transition-colors motion-reduce:transition-none focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  className="border border-border/80 text-muted-foreground text-xs uppercase tracking-widest px-5 py-3 flex items-center gap-2 hover:border-primary hover:text-primary transition-colors motion-reduce:transition-none focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
                   Envoyer un lien de réinitialisation
                 </button>
               </div>
@@ -265,13 +265,13 @@ export default function Profile() {
                 <Trash2 size={14} aria-hidden="true" /> {t("profile.delete")}
               </button>
             </AlertDialogTrigger>
-            <AlertDialogContent className="bg-card border border-border/25 rounded-none" data-testid="profile-delete-dialog">
+            <AlertDialogContent className="bg-card border border-border/50 rounded-none" data-testid="profile-delete-dialog">
               <AlertDialogHeader>
                 <AlertDialogTitle className="font-display text-foreground">{t("profile.deleteTitle")}</AlertDialogTitle>
                 <AlertDialogDescription className="text-foreground/60">{t("profile.deleteText")}</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel className="rounded-none bg-transparent border-border/40 text-foreground" data-testid="profile-delete-cancel">{t("common.cancel")}</AlertDialogCancel>
+                <AlertDialogCancel className="rounded-none bg-transparent border-border/80 text-foreground" data-testid="profile-delete-cancel">{t("common.cancel")}</AlertDialogCancel>
                 <AlertDialogAction onClick={deleteAccount} className="rounded-none bg-red-500 hover:bg-red-600 text-foreground" data-testid="profile-delete-confirm">
                   {t("common.delete")}
                 </AlertDialogAction>

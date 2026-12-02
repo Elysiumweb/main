@@ -800,16 +800,16 @@ export default function Planning(){
     const present = entries.filter(([,v]) => v === "yes").map(([uid]) => uid);
     const absent = entries.filter(([,v]) => v === "no").map(([uid]) => uid);
     return (
-      <div className="border border-border/25 bg-background p-4" data-testid="attendance-block">
+      <div className="border border-border/50 bg-background p-4" data-testid="attendance-block">
         <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-1">{t("planning.attend.title")}</p>
         <p className="text-xs text-foreground/50 mb-3">{t("planning.attend.subtitle")}</p>
         <div className="flex items-center gap-2 flex-wrap">
           <button type="button" onClick={() => setAttendance("yes")} data-testid="attend-yes"
-            className={`flex items-center gap-1.5 text-xs uppercase tracking-widest px-4 py-2.5 border u-micro ${mine==="yes" ? "border-emerald-400 bg-emerald-500/15 text-emerald-200" : "border-border/30 text-foreground/60 hover:border-emerald-400/60 hover:text-emerald-200"}`}>
+            className={`flex items-center gap-1.5 text-xs uppercase tracking-widest px-4 py-2.5 border u-micro ${mine==="yes" ? "border-emerald-400 bg-emerald-500/15 text-emerald-200" : "border-border/60 text-foreground/60 hover:border-emerald-400/60 hover:text-emerald-200"}`}>
             <Check size={13} aria-hidden="true" /> {t("planning.attend.present")}
           </button>
           <button type="button" onClick={() => setAttendance("no")} data-testid="attend-no"
-            className={`flex items-center gap-1.5 text-xs uppercase tracking-widest px-4 py-2.5 border u-micro ${mine==="no" ? "border-red-400 bg-red-500/15 text-red-200" : "border-border/30 text-foreground/60 hover:border-red-400/60 hover:text-red-200"}`}>
+            className={`flex items-center gap-1.5 text-xs uppercase tracking-widest px-4 py-2.5 border u-micro ${mine==="no" ? "border-red-400 bg-red-500/15 text-red-200" : "border-border/60 text-foreground/60 hover:border-red-400/60 hover:text-red-200"}`}>
             <X size={13} aria-hidden="true" /> {t("planning.attend.absent")}
           </button>
           {mine && (
@@ -826,7 +826,7 @@ export default function Planning(){
         </div>
         {/* Détail nominatif (staff) */}
         {canManage && (present.length>0 || absent.length>0) && (
-          <div className="mt-3 pt-3 border-t border-border/25 space-y-1.5">
+          <div className="mt-3 pt-3 border-t border-border/50 space-y-1.5">
             {present.length>0 && (
               <p className="text-xs text-emerald-200/80 flex items-start gap-1.5">
                 <UserCheck size={11} className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -1124,7 +1124,7 @@ export default function Planning(){
   const renderDayStrip = (days, renderMeta, testId)=>{
     const selectedKey = toDateKey(currentDate);
     return (
-      <div className="grid grid-cols-7 border-b border-border/25 bg-card/70 shrink-0" data-testid={testId}>
+      <div className="grid grid-cols-7 border-b border-border/50 bg-card/70 shrink-0" data-testid={testId}>
         {days.map(d=>{
           const key = toDateKey(d);
           const selected = key===selectedKey;
@@ -1133,7 +1133,7 @@ export default function Planning(){
             <button key={key} type="button" onClick={()=> setCurrentDate(d)} aria-pressed={selected}
               aria-label={d.toLocaleDateString(locale,{weekday:"long", day:"numeric", month:"long"})}
               data-testid={`${testId}-${key}`}
-              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[60px] border-r border-border/20 last:border-0 u-micro touch-manipulation ${selected ? "bg-gold text-primary-foreground" : today ? "bg-primary/10 text-foreground" : "text-foreground/80"}`}>
+              className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[60px] border-r border-border/40 last:border-0 u-micro touch-manipulation ${selected ? "bg-gold text-primary-foreground" : today ? "bg-primary/10 text-foreground" : "text-foreground/80"}`}>
               <span className={`text-[10px] uppercase tracking-wider ${selected ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{d.toLocaleDateString(locale,{weekday:"short"})}</span>
               <span className="font-display font-bold text-sm">{d.getDate()}</span>
               <span className="h-3 flex items-center justify-center text-[10px] leading-none">{renderMeta(d, key)}</span>
@@ -1164,7 +1164,7 @@ export default function Planning(){
             {absent>0 && <span className="text-red-300">✗{absent}</span>}
           </span>
         )}
-        {ev.roster && <span className="text-[8px] uppercase tracking-widest opacity-50 shrink-0 border border-border/30 px-1">{ev.roster}</span>}
+        {ev.roster && <span className="text-[8px] uppercase tracking-widest opacity-50 shrink-0 border border-border/60 px-1">{ev.roster}</span>}
         {ev.game && <span className="ml-auto text-xs uppercase tracking-widest opacity-50 shrink-0">{getGameShortLabel(ev.game)}</span>}
       </div>
     );
@@ -1174,9 +1174,9 @@ export default function Planning(){
     const grid = monthGrid(currentDate);
     const daysOfWeek = lang==="en" ? ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"] : ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
     return (
-      <div className="flex-1 flex flex-col bg-background/70 border border-border/25 overflow-hidden">
-        <div className="grid grid-cols-7 border-b border-border/25 bg-card/70">
-          {daysOfWeek.map(d=> <div key={d} className="text-center md:text-left text-[10px] md:text-xs uppercase tracking-[0.1em] md:tracking-[0.3em] text-muted-foreground px-1 md:px-3 py-2 border-r border-border/20 last:border-0">{d}</div>)}
+      <div className="flex-1 flex flex-col bg-background/70 border border-border/50 overflow-hidden">
+        <div className="grid grid-cols-7 border-b border-border/50 bg-card/70">
+          {daysOfWeek.map(d=> <div key={d} className="text-center md:text-left text-[10px] md:text-xs uppercase tracking-[0.1em] md:tracking-[0.3em] text-muted-foreground px-1 md:px-3 py-2 border-r border-border/40 last:border-0">{d}</div>)}
         </div>
         <div className="grid grid-cols-7 grid-rows-6 flex-1 auto-rows-fr">
           {grid.map((d,i)=>{
@@ -1192,7 +1192,7 @@ export default function Planning(){
             };
             return (
               <div key={i} onClick={onDayClick}
-                className={`relative border-r border-b border-border/10 p-1 md:p-1.5 flex flex-col min-h-[56px] md:min-h-[110px] cursor-pointer hover:bg-primary/[0.03] u-micro ${!isCurMonth?"bg-background/60":"bg-background"} ${today?"ring-1 ring-inset ring-primary/40":""}`}>
+                className={`relative border-r border-b border-border/20 p-1 md:p-1.5 flex flex-col min-h-[56px] md:min-h-[110px] cursor-pointer hover:bg-primary/[0.03] u-micro ${!isCurMonth?"bg-background/60":"bg-background"} ${today?"ring-1 ring-inset ring-primary/40":""}`}>
                 <div className="flex items-center justify-between">
                   <span className={`text-xs font-medium w-6 h-6 flex items-center justify-center rounded-full ${today?"bg-gold text-primary-foreground font-bold": isCurMonth?"text-foreground/80":"text-foreground/25"}`}>{d.getDate()}</span>
                   {dayEvents.length>3 && <span className="hidden md:inline text-xs text-muted-foreground">+{dayEvents.length-3}</span>}
@@ -1269,7 +1269,7 @@ export default function Planning(){
     // Mobile : 7 colonnes illisibles sur un téléphone → bandeau de jours + journée
     if(isMobile){
       return (
-        <div className="flex flex-col bg-background/70 border border-border/25" data-testid="mobile-week">
+        <div className="flex flex-col bg-background/70 border border-border/50" data-testid="mobile-week">
           {renderDayStrip(days, (d,key)=> (eventsByDate[key]||[]).length>0
             ? <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden="true" />
             : null, "mobile-week-strip")}
@@ -1278,14 +1278,14 @@ export default function Planning(){
       );
     }
     return (
-      <div className="flex-1 flex flex-col bg-background/70 border border-border/25 overflow-hidden">
-        <div className="flex border-b border-border/25 bg-card/70 shrink-0">
-          <div className="w-14 shrink-0 border-r border-border/25" />
+      <div className="flex-1 flex flex-col bg-background/70 border border-border/50 overflow-hidden">
+        <div className="flex border-b border-border/50 bg-card/70 shrink-0">
+          <div className="w-14 shrink-0 border-r border-border/50" />
           {days.map(d=>{
             const key = toDateKey(d);
             const today = isToday(d);
             return (
-              <div key={key} className={`flex-1 px-2 py-3 border-r border-border/20 last:border-0 text-center ${today?"bg-primary/10":""}`}>
+              <div key={key} className={`flex-1 px-2 py-3 border-r border-border/40 last:border-0 text-center ${today?"bg-primary/10":""}`}>
                 <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{d.toLocaleDateString(locale,{weekday:"short"})}</p>
                 <p className={`text-sm font-display font-bold mt-1 w-7 h-7 mx-auto flex items-center justify-center rounded-full ${today?"bg-gold text-primary-foreground":"text-foreground"}`}>{d.getDate()}</p>
               </div>
@@ -1297,7 +1297,7 @@ export default function Planning(){
             <div className="w-14 shrink-0">
               {HOURS.map(h=>(
                 <div key={h} style={{ height: hourHeight }}
-                  className="border-b border-border/10 text-xs text-muted-foreground pr-2 text-right pt-1 tabular-nums">{pad(h)}:00</div>
+                  className="border-b border-border/20 text-xs text-muted-foreground pr-2 text-right pt-1 tabular-nums">{pad(h)}:00</div>
               ))}
             </div>
             <div className="flex-1 grid grid-cols-7">
@@ -1305,7 +1305,7 @@ export default function Planning(){
                 const key = toDateKey(d);
                 const dayItems = layoutDayEvents(eventsByDate[key]||[], gridOptions);
                 return (
-                  <div key={key} className="relative border-r border-border/20 last:border-0">
+                  <div key={key} className="relative border-r border-border/40 last:border-0">
                     {HOURS.map(h=>(
                       <div key={h} style={{ height: hourHeight }}
                         onClick={(e)=> {
@@ -1315,10 +1315,10 @@ export default function Planning(){
                           openNew(d, h, minute);
                         }}
                         data-testid={`week-cell-${key}-${h}`}
-                        className="border-b border-border/10 hover:bg-primary/[0.03] cursor-pointer relative group u-micro">
+                        className="border-b border-border/20 hover:bg-primary/[0.03] cursor-pointer relative group u-micro">
                         {/* repères des quarts d'heure : on peut viser un créneau de 15 min */}
                         {[25, 50, 75].map(pct=>(
-                          <div key={pct} className="absolute inset-x-0 border-t border-dashed border-border/5 group-hover:border-border/15 pointer-events-none" style={{ top: `${pct}%` }} aria-hidden="true" />
+                          <div key={pct} className="absolute inset-x-0 border-t border-dashed border-border/10 group-hover:border-border/30 pointer-events-none" style={{ top: `${pct}%` }} aria-hidden="true" />
                         ))}
                       </div>
                     ))}
@@ -1340,15 +1340,15 @@ export default function Planning(){
     const key = toDateKey(currentDate);
     const dayItems = layoutDayEvents(eventsByDate[key]||[], gridOptions);
     return (
-      <div className={`${isMobile ? "" : "flex-1"} flex bg-background/70 border border-border/25 overflow-hidden`} data-testid="day-view">
+      <div className={`${isMobile ? "" : "flex-1"} flex bg-background/70 border border-border/50 overflow-hidden`} data-testid="day-view">
         {/* Un seul conteneur défilant : les libellés d'heures restent alignés
             avec la grille quand on descend dans la journée. */}
         <div className={isMobile ? "w-full" : "flex-1 overflow-y-auto"} data-testid="day-scroll">
           <div className="flex">
-            <div className="w-14 shrink-0 bg-card/70 border-r border-border/25">
+            <div className="w-14 shrink-0 bg-card/70 border-r border-border/50">
               {HOURS.map(h=>(
                 <div key={h} style={{ height: hourHeight }}
-                  className="border-b border-border/10 text-xs text-muted-foreground pr-2 text-right pt-1 tabular-nums">{pad(h)}:00</div>
+                  className="border-b border-border/20 text-xs text-muted-foreground pr-2 text-right pt-1 tabular-nums">{pad(h)}:00</div>
               ))}
             </div>
             <div className="flex-1 relative">
@@ -1360,9 +1360,9 @@ export default function Planning(){
                     openNew(currentDate, h, minute);
                   }}
                   data-testid={`day-cell-${h}`}
-                  className="border-b border-border/10 hover:bg-primary/[0.03] cursor-pointer relative group u-micro">
+                  className="border-b border-border/20 hover:bg-primary/[0.03] cursor-pointer relative group u-micro">
                   {[25, 50, 75].map(pct=>(
-                    <div key={pct} className="absolute inset-x-0 border-t border-dashed border-border/5 group-hover:border-border/15 pointer-events-none" style={{ top: `${pct}%` }} aria-hidden="true" />
+                    <div key={pct} className="absolute inset-x-0 border-t border-dashed border-border/10 group-hover:border-border/30 pointer-events-none" style={{ top: `${pct}%` }} aria-hidden="true" />
                   ))}
                 </div>
               ))}
@@ -1382,10 +1382,10 @@ export default function Planning(){
     // Mobile : un seul jour à la fois (bandeau au-dessus) ; desktop : semaine complète
     const visibleDays = isMobile ? days.filter(d=> toDateKey(d)===selectedKey) : days;
     return (
-      <div className="flex-1 flex flex-col border border-border/25 bg-background/70 overflow-hidden">
-        <div className="p-3 md:p-4 border-b border-border/25 bg-card/70 flex flex-wrap items-center gap-x-4 gap-y-3">
+      <div className="flex-1 flex flex-col border border-border/50 bg-background/70 overflow-hidden">
+        <div className="p-3 md:p-4 border-b border-border/50 bg-card/70 flex flex-wrap items-center gap-x-4 gap-y-3">
           {/* mode switcher: this week vs recurring template */}
-          <div className="flex border border-border/25 bg-background p-1" role="tablist" aria-label={t("planning.availabilityTab")}>
+          <div className="flex border border-border/50 bg-background p-1" role="tablist" aria-label={t("planning.availabilityTab")}>
             <button onClick={()=> setAvailMode("week")} data-testid="avail-mode-week" role="tab" aria-selected={availMode==="week"}
               className={`px-3.5 py-1.5 text-xs uppercase tracking-[0.25em] u-micro ${availMode==="week" ? "bg-gold text-primary-foreground font-bold" : "text-foreground/50 hover:text-foreground"}`}>
               {t("planning.avail.mode.week")}
@@ -1412,11 +1412,11 @@ export default function Planning(){
               </div>
             )}
             {availMode==="week" ? (
-              <button onClick={clearMyWeek} data-testid="avail-clear-week" className="text-xs uppercase tracking-widest border border-border/30 text-foreground/60 hover:text-foreground hover:border-border/45 px-3 py-1.5 u-micro">
+              <button onClick={clearMyWeek} data-testid="avail-clear-week" className="text-xs uppercase tracking-widest border border-border/60 text-foreground/60 hover:text-foreground hover:border-border/90 px-3 py-1.5 u-micro">
                 {t("planning.avail.clear")}
               </button>
             ) : (
-              <button onClick={clearRecurring} data-testid="avail-clear-recurring" className="text-xs uppercase tracking-widest border border-border/30 text-foreground/60 hover:text-foreground hover:border-border/45 px-3 py-1.5 u-micro">
+              <button onClick={clearRecurring} data-testid="avail-clear-recurring" className="text-xs uppercase tracking-widest border border-border/60 text-foreground/60 hover:text-foreground hover:border-border/90 px-3 py-1.5 u-micro">
                 {t("planning.avail.recurring.clear")}
               </button>
             )}
@@ -1446,7 +1446,7 @@ export default function Planning(){
                       type="button"
                       onClick={()=> openAbsenceModal(key)}
                       data-testid={`absence-quick-${key}`}
-                      className={`border px-3 py-2 text-left u-micro focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-300 ${myAbsence ? "border-red-300/60 bg-red-500/15" : "border-border/25 bg-background hover:border-red-300/60 hover:bg-red-500/10"}`}
+                      className={`border px-3 py-2 text-left u-micro focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-300 ${myAbsence ? "border-red-300/60 bg-red-500/15" : "border-border/50 bg-background hover:border-red-300/60 hover:bg-red-500/10"}`}
                     >
                       <span className="block text-xs uppercase tracking-[0.2em] text-foreground/45">{d.toLocaleDateString(locale,{weekday:"short"})}</span>
                       <span className={`block font-display text-sm mt-0.5 ${myAbsence ? "text-red-200" : "text-foreground"}`}>{d.getDate()}</span>
@@ -1473,7 +1473,7 @@ export default function Planning(){
                   const myCount = myAvailForWeek[key]?.size||0;
                   return <span className="text-emerald-300">{myCount}h</span>;
                 }, "avail-day-strip")}
-                <div className="px-3 py-2 border-b border-border/25 flex items-center justify-between gap-2">
+                <div className="px-3 py-2 border-b border-border/50 flex items-center justify-between gap-2">
                   <p className="text-xs uppercase tracking-widest text-foreground/60">
                     {currentDate.toLocaleDateString(locale,{weekday:"long", day:"numeric", month:"long"})}
                   </p>
@@ -1485,8 +1485,8 @@ export default function Planning(){
                 </div>
               </>
             ) : (
-              <div className="flex border-b border-border/25 bg-card/70 shrink-0">
-                <div className="w-14 shrink-0 border-r border-border/25" />
+              <div className="flex border-b border-border/50 bg-card/70 shrink-0">
+                <div className="w-14 shrink-0 border-r border-border/50" />
                 {days.map(d=>{
                   const key = toDateKey(d);
                   const myCount = myAvailForWeek[key]?.size||0;
@@ -1495,7 +1495,7 @@ export default function Planning(){
                   const myAbsence = user ? absenceIndex[`${user.uid}_${key}`] : null;
                   const dayAbsences = teamAbsencesForWeek[key] || [];
                   return (
-                    <div key={key} className={`flex-1 px-2 py-3 border-r border-border/20 last:border-0 text-center relative group/day ${today?"bg-primary/10":""} ${myAbsence?"bg-destructive/10":""}`}>
+                    <div key={key} className={`flex-1 px-2 py-3 border-r border-border/40 last:border-0 text-center relative group/day ${today?"bg-primary/10":""} ${myAbsence?"bg-destructive/10":""}`}>
                       <div className="flex items-center justify-center gap-1">
                         <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{d.toLocaleDateString(locale,{weekday:"short"})}</p>
                         <button
@@ -1525,9 +1525,9 @@ export default function Planning(){
             )}
             <div className="flex-1 overflow-y-auto select-none">
               <div className="flex">
-                <div className="w-14 shrink-0 bg-card/70 border-r border-border/25">
+                <div className="w-14 shrink-0 bg-card/70 border-r border-border/50">
                   {HOURS.map(h=>(
-                    <div key={h} className={`${AVAIL_ROW} border-b border-border/10 text-xs text-muted-foreground pr-2 text-right pt-1`}>{pad(h)}:00</div>
+                    <div key={h} className={`${AVAIL_ROW} border-b border-border/20 text-xs text-muted-foreground pr-2 text-right pt-1`}>{pad(h)}:00</div>
                   ))}
                 </div>
                 <div className="flex-1 grid" style={{ gridTemplateColumns: `repeat(${visibleDays.length}, minmax(0,1fr))` }}>
@@ -1538,7 +1538,7 @@ export default function Planning(){
                     const existing = user ? availIndex[`${user.uid}_${key}`] : null;
                     const removedSet = new Set(existing?.removed || []);
                     return (
-                      <div key={key} className="border-r border-border/20 last:border-0 relative">
+                      <div key={key} className="border-r border-border/40 last:border-0 relative">
                         {HOURS.map(h=>{
                           const isMine = myAvailForWeek[key]?.has(h);
                           const isRecurring = isMine && recHours.has(h) && !removedSet.has(h);
@@ -1551,7 +1551,7 @@ export default function Planning(){
                               onPointerEnter={myAbsence ? undefined : handleCellPointerEnter("week", key, h)}
                               onClick={myAbsence ? undefined : handleCellClick("week", key, h)}
                               aria-disabled={myAbsence}
-                              className={`${AVAIL_ROW} border-b border-border/10 relative group flex items-center justify-center u-micro touch-manipulation
+                              className={`${AVAIL_ROW} border-b border-border/20 relative group flex items-center justify-center u-micro touch-manipulation
                                 ${myAbsence ? "cursor-not-allowed" : "cursor-pointer"}
                                 ${isMine && !isRecurring ? "bg-emerald-500/25 hover:bg-emerald-500/35 border-emerald-400/30" : ""}
                                 ${isRecurring ? "bg-emerald-500/10 hover:bg-emerald-500/20" : ""}
@@ -1561,20 +1561,20 @@ export default function Planning(){
                               {isMine && <span className={`text-xs uppercase tracking-widest font-bold ${isRecurring ? "text-emerald-200/60" : "text-emerald-200/80"}`}>Dispo</span>}
                               {isRecurring && <Repeat size={9} className="text-emerald-300/70 absolute top-1 left-1" aria-hidden="true" />}
                               {canManage && teamCount>0 && !myAbsence && (
-                                <span className={`absolute bottom-0.5 right-1 text-xs px-1 ${isMine ? "bg-emerald-900/60 text-emerald-200" : "bg-card text-foreground/50 border border-border/25"}`}>
+                                <span className={`absolute bottom-0.5 right-1 text-xs px-1 ${isMine ? "bg-emerald-900/60 text-emerald-200" : "bg-card text-foreground/50 border border-border/50"}`}>
                                   {teamCount}
                                 </span>
                               )}
                               {/* tooltip on hover for team */}
                               {canManage && teamCount>0 && !myAbsence && (
-                                <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 z-20 hidden group-hover:block bg-card border border-border/35 p-2 min-w-[160px]">
+                                <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1 z-20 hidden group-hover:block bg-card border border-border/70 p-2 min-w-[160px]">
                                   <p className="text-xs uppercase tracking-widest text-primary mb-1">{pad(h)}:00 – {pad((h+1)%24)}:00 • {teamCount} dispo</p>
                                   <div className="space-y-1">
                                     {teamList.slice(0,10).map(p=>(
                                       <div key={p.uid} className="text-xs text-foreground/80 flex items-center gap-1.5">
                                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
                                         <span className="truncate">{p.name}</span>
-                                        {p.roster && <span className="text-[8px] uppercase tracking-widest opacity-50 border border-border/30 px-0.5 shrink-0">{p.roster}</span>}
+                                        {p.roster && <span className="text-[8px] uppercase tracking-widest opacity-50 border border-border/60 px-0.5 shrink-0">{p.roster}</span>}
                                         <span className="text-xs opacity-50 ml-auto shrink-0">{getGameShortLabel(p.game)}</span>
                                       </div>
                                     ))}
@@ -1618,14 +1618,14 @@ export default function Planning(){
     return (
       <div className="flex flex-col overflow-hidden flex-1" data-testid="recurring-grid">
         {isMobile ? (
-          <div className="grid grid-cols-7 border-b border-border/25 bg-card/70 shrink-0" data-testid="mobile-recurring-strip">
+          <div className="grid grid-cols-7 border-b border-border/50 bg-card/70 shrink-0" data-testid="mobile-recurring-strip">
             {WEEKDAY_KEYS.map((wk, i)=>{
               const count = (myRecurring?.days?.[String(wk)] || []).length;
               const selected = wk===recurringDay;
               return (
                 <button key={wk} type="button" onClick={()=> setRecurringDay(wk)} aria-pressed={selected}
                   data-testid={`recurring-day-${wk}`}
-                  className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[60px] border-r border-border/20 last:border-0 u-micro touch-manipulation ${selected ? "bg-gold text-primary-foreground" : "text-foreground/80"}`}>
+                  className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[60px] border-r border-border/40 last:border-0 u-micro touch-manipulation ${selected ? "bg-gold text-primary-foreground" : "text-foreground/80"}`}>
                   <span className={`text-[10px] uppercase tracking-wider ${selected ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{daysNames[i]}</span>
                   <span className={`text-[10px] ${selected ? "" : "text-emerald-300/80"}`}>{count>0 ? `${count}h` : "—"}</span>
                 </button>
@@ -1633,12 +1633,12 @@ export default function Planning(){
             })}
           </div>
         ) : (
-          <div className="flex border-b border-border/25 bg-card/70 shrink-0">
-            <div className="w-14 shrink-0 border-r border-border/25" />
+          <div className="flex border-b border-border/50 bg-card/70 shrink-0">
+            <div className="w-14 shrink-0 border-r border-border/50" />
             {WEEKDAY_KEYS.map((wk, i)=>{
               const count = (myRecurring?.days?.[String(wk)] || []).length;
               return (
-                <div key={wk} className="flex-1 px-2 py-3 border-r border-border/20 last:border-0 text-center">
+                <div key={wk} className="flex-1 px-2 py-3 border-r border-border/40 last:border-0 text-center">
                   <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{daysNames[i]}</p>
                   <p className="text-xs mt-1 text-emerald-300/80">{count>0 ? `${count}h` : ""}</p>
                 </div>
@@ -1648,16 +1648,16 @@ export default function Planning(){
         )}
         <div className="flex-1 overflow-y-auto select-none">
           <div className="flex">
-            <div className="w-14 shrink-0 bg-card/70 border-r border-border/25">
+            <div className="w-14 shrink-0 bg-card/70 border-r border-border/50">
               {HOURS.map(h=>(
-                <div key={h} className={`${AVAIL_ROW} border-b border-border/10 text-xs text-muted-foreground pr-2 text-right pt-1`}>{pad(h)}:00</div>
+                <div key={h} className={`${AVAIL_ROW} border-b border-border/20 text-xs text-muted-foreground pr-2 text-right pt-1`}>{pad(h)}:00</div>
               ))}
             </div>
             <div className="flex-1 grid" style={{ gridTemplateColumns: `repeat(${visibleWk.length}, minmax(0,1fr))` }}>
               {visibleWk.map(wk=>{
                 const hours = new Set(myRecurring?.days?.[String(wk)] || []);
                 return (
-                  <div key={wk} className="border-r border-border/20 last:border-0">
+                  <div key={wk} className="border-r border-border/40 last:border-0">
                     {HOURS.map(h=>{
                       const on = hours.has(h);
                       return (
@@ -1666,7 +1666,7 @@ export default function Planning(){
                           onPointerDown={handleCellPointerDown("recurring", wk, h)}
                           onPointerEnter={handleCellPointerEnter("recurring", wk, h)}
                           onClick={handleCellClick("recurring", wk, h)}
-                          className={`${AVAIL_ROW} border-b border-border/10 cursor-pointer relative flex items-center justify-center u-micro touch-manipulation
+                          className={`${AVAIL_ROW} border-b border-border/20 cursor-pointer relative flex items-center justify-center u-micro touch-manipulation
                             ${on ? "bg-emerald-500/15 hover:bg-emerald-500/25" : "hover:bg-primary/[0.06]"}`}>
                           {on && <span className="absolute inset-[3px] border border-dashed border-emerald-400/60 pointer-events-none" aria-hidden="true" />}
                           {on && <Repeat size={9} className="text-emerald-300/70 absolute top-1 left-1" aria-hidden="true" />}
@@ -1689,19 +1689,19 @@ export default function Planning(){
     // À partir de sm : hauteur fixée, défilement interne (colonne calendrier / sidebar).
     <div className="flex flex-col bg-background sm:h-full overflow-hidden" data-testid="planning-page">
       {/* top toolbar - google calendar style */}
-      <div className="min-h-[56px] sm:min-h-[64px] border-b border-border/25 bg-background/70 flex items-center px-3 sm:px-4 gap-2 sm:gap-4 shrink-0 flex-wrap py-2">
+      <div className="min-h-[56px] sm:min-h-[64px] border-b border-border/50 bg-background/70 flex items-center px-3 sm:px-4 gap-2 sm:gap-4 shrink-0 flex-wrap py-2">
         <div className="flex items-center gap-2">
           <button onClick={goToday} data-testid="planning-today"
-            className="border border-border/35 text-foreground text-xs uppercase tracking-[0.2em] px-4 py-2 hover:border-primary hover:text-primary u-micro">
+            className="border border-border/70 text-foreground text-xs uppercase tracking-[0.2em] px-4 py-2 hover:border-primary hover:text-primary u-micro">
             {t("planning.today")}
           </button>
           <button onClick={downloadWeekICS} data-testid="planning-export-ics" title={t("planning.downloadWeek")}
-            className="border border-border/35 text-foreground/60 text-xs uppercase tracking-[0.2em] px-3 py-2 hover:border-primary hover:text-primary u-micro flex items-center gap-1.5">
+            className="border border-border/70 text-foreground/60 text-xs uppercase tracking-[0.2em] px-3 py-2 hover:border-primary hover:text-primary u-micro flex items-center gap-1.5">
             <Download size={13} aria-hidden="true" /> <span className="hidden sm:inline">{t("planning.downloadWeek")}</span>
           </button>
-          <div className="flex border border-border/25">
+          <div className="flex border border-border/50">
             <button onClick={goPrev} aria-label={lang==="en"?"Previous":"Précédent"} className="w-8 h-8 flex items-center justify-center text-foreground/60 hover:text-foreground hover:bg-primary/10 u-micro"><ChevronLeft size={16}/></button>
-            <button onClick={goNext} aria-label={lang==="en"?"Next":"Suivant"} className="w-8 h-8 flex items-center justify-center text-foreground/60 hover:text-foreground hover:bg-primary/10 u-micro border-l border-border/25"><ChevronRight size={16}/></button>
+            <button onClick={goNext} aria-label={lang==="en"?"Next":"Suivant"} className="w-8 h-8 flex items-center justify-center text-foreground/60 hover:text-foreground hover:bg-primary/10 u-micro border-l border-border/50"><ChevronRight size={16}/></button>
           </div>
           <h2 className="font-display text-sm md:text-base uppercase tracking-[0.2em] text-foreground ml-1 sm:ml-3 sm:min-w-[160px]" data-testid="planning-title">
             {tab==="availability" ? (availMode==="recurring" ? t("planning.avail.recurring.title") : weekLabel) : view==="month" ? monthLabel : view==="week" ? weekLabel : dayLabel}
@@ -1734,7 +1734,7 @@ export default function Planning(){
           {/* game filter — also applies to the availability team view (manager) */}
           <select value={gameFilter} onChange={(e)=> { setGameFilter(e.target.value); setRosterFilter("all"); }} data-testid="planning-game-filter"
             aria-label={t("planning.game")}
-            className="bg-card/70 border border-border/30 text-foreground text-xs px-2.5 py-2 focus:outline-none focus:border-primary">
+            className="bg-card/70 border border-border/60 text-foreground text-xs px-2.5 py-2 focus:outline-none focus:border-primary">
             <option value="all">Tous les pôles</option>
             {GAMES.map(g=> <option key={g} value={g}>{g}</option>)}
             <option value="global">Global</option>
@@ -1744,7 +1744,7 @@ export default function Planning(){
           {(gameFilter==="all" || gameHasRosters(gameFilter)) && (
             <select value={rosterFilter} onChange={(e)=> setRosterFilter(e.target.value)} data-testid="planning-roster-filter"
               aria-label={t("planning.roster")}
-              className="bg-card/70 border border-border/30 text-foreground text-xs px-2.5 py-2 focus:outline-none focus:border-primary">
+              className="bg-card/70 border border-border/60 text-foreground text-xs px-2.5 py-2 focus:outline-none focus:border-primary">
               <option value="all">{t("planning.roster.none")}</option>
               {(gameFilter==="all" ? allNames : rostersForGame(gameFilter)).map(r=> <option key={r} value={r}>{r}</option>)}
             </select>
@@ -1800,7 +1800,7 @@ export default function Planning(){
       {/* main area */}
       <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
         {/* left sidebar - mini calendar + legend (sous le calendrier sur mobile, dispos uniquement) */}
-        <aside className={`order-last lg:order-first w-full lg:w-[260px] lg:shrink-0 border-t lg:border-t-0 lg:border-r border-border/25 bg-background/70 p-3 lg:p-4 space-y-4 lg:overflow-y-auto ${tab==="calendar" ? "hidden lg:block" : "block"}`}>
+        <aside className={`order-last lg:order-first w-full lg:w-[260px] lg:shrink-0 border-t lg:border-t-0 lg:border-r border-border/50 bg-background/70 p-3 lg:p-4 space-y-4 lg:overflow-y-auto ${tab==="calendar" ? "hidden lg:block" : "block"}`}>
           <div className="hidden md:block">{renderMiniMonth()}</div>
 
           {tab==="calendar" ? (
@@ -1823,7 +1823,7 @@ export default function Planning(){
                   </label>
                   {/* roster sub-filters (rosters gérés depuis le panel admin) */}
                   {GAMES.filter((g)=> gameHasRosters(g) && (gameFilter==="all" || gameFilter===g)).map((g)=>(
-                    <div key={g} className="ml-4 mt-2 space-y-1.5 border-l border-border/25 pl-3">
+                    <div key={g} className="ml-4 mt-2 space-y-1.5 border-l border-border/50 pl-3">
                       <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-1">Rosters {getGameShortLabel(g)}</p>
                       {rostersForGame(g).map(r=>(
                         <label key={r} className="flex items-center gap-2 text-xs text-foreground/60 cursor-pointer">
@@ -1961,7 +1961,7 @@ export default function Planning(){
                     )}
                   </div>
                   {/* Absences de la semaine (filtrées) */}
-                  <div className="mt-4 pt-3 border-t border-border/25">
+                  <div className="mt-4 pt-3 border-t border-border/50">
                     <p className="text-xs uppercase tracking-[0.3em] text-red-300/90 mb-2 flex items-center gap-2">
                       <CalendarX size={11} aria-hidden="true" /> {t("planning.absence.teamTitle")}
                     </p>
@@ -1981,7 +1981,7 @@ export default function Planning(){
                     )}
                   </div>
                   {orphanScan.uids.length>0 && (
-                    <div className="mt-4 pt-3 border-t border-border/25" data-testid="planning-cleanup">
+                    <div className="mt-4 pt-3 border-t border-border/50" data-testid="planning-cleanup">
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         {t("planning.cleanup.hint")} ({orphanScan.uids.length} · {orphanScan.docs} doc{orphanScan.docs>1?"s":""})
                       </p>
@@ -2014,8 +2014,8 @@ export default function Planning(){
       {/* absence modal */}
       {absenceModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="absence-modal-title">
-          <div className="w-full max-w-[440px] bg-card border border-border/30 animate-in fade-in zoom-in duration-200" data-testid="absence-modal">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border/25">
+          <div className="w-full max-w-[440px] bg-card border border-border/60 animate-in fade-in zoom-in duration-200" data-testid="absence-modal">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border/50">
               <div className="flex items-center gap-3">
                 <div className="w-1 h-6 bg-destructive" aria-hidden="true" />
                 <h3 id="absence-modal-title" className="font-display text-sm uppercase tracking-[0.25em] text-foreground">{t("planning.absence.title")}</h3>
@@ -2031,7 +2031,7 @@ export default function Planning(){
                 <label htmlFor="absence-reason" className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2 block">{t("planning.absence.reason")}</label>
                 <input id="absence-reason" value={absenceReason} onChange={e=> setAbsenceReason(e.target.value)}
                   placeholder={t("planning.absence.reasonPlaceholder")} maxLength={120} data-testid="absence-reason-input"
-                  className="w-full bg-background border border-border/30 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground" />
+                  className="w-full bg-background border border-border/60 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground" />
               </div>
               <div className="flex items-center justify-between">
                 {user && absenceIndex[`${user.uid}_${absenceModal}`] ? (
@@ -2042,7 +2042,7 @@ export default function Planning(){
                 ) : <div/>}
                 <div className="flex gap-2">
                   <button type="button" onClick={()=> { setAbsenceModal(null); setAbsenceReason(""); }}
-                    className="border border-border/30 text-foreground/60 text-xs uppercase tracking-widest px-5 py-2.5 hover:text-foreground hover:border-border/45 u-micro">
+                    className="border border-border/60 text-foreground/60 text-xs uppercase tracking-widest px-5 py-2.5 hover:text-foreground hover:border-border/90 u-micro">
                     {t("common.cancel")}
                   </button>
                   <button type="submit" data-testid="absence-confirm-btn"
@@ -2060,8 +2060,8 @@ export default function Planning(){
       {/* import .ics modal (managers) */}
       {importOpen && canManage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
-          <div className="w-full max-w-[600px] max-h-[calc(100dvh-2rem)] overflow-y-auto bg-card border border-border/30 animate-in fade-in zoom-in duration-200" data-testid="import-modal">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border/25">
+          <div className="w-full max-w-[600px] max-h-[calc(100dvh-2rem)] overflow-y-auto bg-card border border-border/60 animate-in fade-in zoom-in duration-200" data-testid="import-modal">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border/50">
               <div className="flex items-center gap-3">
                 <div className="w-1 h-6 bg-gold" aria-hidden="true" />
                 <div>
@@ -2078,7 +2078,7 @@ export default function Planning(){
               <div
                 onDragOver={(e)=> e.preventDefault()}
                 onDrop={(e)=>{ e.preventDefault(); if(!importBusy) handleImportFile(e.dataTransfer?.files?.[0]); }}
-                className="border border-dashed border-border/40 px-4 py-5 text-center hover:border-primary/60 hover:bg-primary/5 transition-colors"
+                className="border border-dashed border-border/80 px-4 py-5 text-center hover:border-primary/60 hover:bg-primary/5 transition-colors"
                 data-testid="import-dropzone"
               >
                 <label className="flex flex-col items-center gap-2 cursor-pointer">
@@ -2106,7 +2106,7 @@ export default function Planning(){
                       setImportTargetRoster(prev => (rostersForGame(nextGame).includes(prev) ? prev : ""));
                       setImportColor(getGameColor(nextGame));
                     }}
-                    className="w-full bg-background border border-border/30 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary">
+                    className="w-full bg-background border border-border/60 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary">
                     {GAMES.map(g=> <option key={g} value={g}>{g}</option>)}
                     <option value="global">Global</option>
                   </select>
@@ -2117,7 +2117,7 @@ export default function Planning(){
                     <select id="import-roster" value={importTargetRoster} disabled={importBusy}
                       data-testid="import-roster"
                       onChange={(e)=> setImportTargetRoster(e.target.value)}
-                      className="w-full bg-background border border-border/30 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary">
+                      className="w-full bg-background border border-border/60 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary">
                       <option value="">— {t("planning.rosterRequired")} —</option>
                       {importRosterOptions.map(r=> <option key={r} value={r}>{r}</option>)}
                     </select>
@@ -2128,7 +2128,7 @@ export default function Planning(){
                   <select id="import-horizon" value={importHorizon} disabled={importBusy}
                     data-testid="import-horizon"
                     onChange={(e)=> setImportHorizon(Number(e.target.value))}
-                    className="w-full bg-background border border-border/30 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary">
+                    className="w-full bg-background border border-border/60 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary">
                     {[30, 90, 180, 365].map(d=> (
                       <option key={d} value={d}>{t("planning.import.days").replace("{count}", String(d))}</option>
                     ))}
@@ -2141,7 +2141,7 @@ export default function Planning(){
                   <div className="flex items-center gap-2 flex-wrap">
                     {COLORS.map(c=>(
                       <button key={c.id} type="button" onClick={()=> setImportColor(c.id)} disabled={importBusy}
-                        className={`w-7 h-7 rounded-sm border-2 u-micro ${importColor===c.id ? "border-border/25 scale-110" : "border-transparent opacity-70 hover:opacity-100"}`}
+                        className={`w-7 h-7 rounded-sm border-2 u-micro ${importColor===c.id ? "border-border/50 scale-110" : "border-transparent opacity-70 hover:opacity-100"}`}
                         style={{backgroundColor:c.id}} title={c.name} aria-label={c.name}
                         aria-pressed={importColor===c.id} />
                     ))}
@@ -2151,7 +2151,7 @@ export default function Planning(){
 
               {/* couleurs du fichier .ics (COLOR / X-APPLE-CALENDAR-COLOR) */}
               {importFileColors.length > 0 && (
-                <div className="border border-border/25 bg-background p-4 space-y-2" data-testid="import-file-colors">
+                <div className="border border-border/50 bg-background p-4 space-y-2" data-testid="import-file-colors">
                   <label className="flex items-start gap-2 cursor-pointer">
                     <input type="checkbox" checked={importUseFileColors} disabled={importBusy}
                       onChange={(e)=> setImportUseFileColors(e.target.checked)}
@@ -2165,7 +2165,7 @@ export default function Planning(){
                   </label>
                   <div className="flex items-center gap-1.5 flex-wrap pl-6" data-testid="import-file-palette">
                     {importFileColors.slice(0, 16).map(c=>(
-                      <span key={c} className="w-4 h-4 rounded-sm border border-border/40" style={{ backgroundColor: ensureVisibleOnDark(c) }} title={c} aria-label={c} />
+                      <span key={c} className="w-4 h-4 rounded-sm border border-border/80" style={{ backgroundColor: ensureVisibleOnDark(c) }} title={c} aria-label={c} />
                     ))}
                     {importFileColors.length > 16 && (
                       <span className="text-xs text-muted-foreground">+{importFileColors.length - 16}</span>
@@ -2181,7 +2181,7 @@ export default function Planning(){
 
               {/* aperçu */}
               {importParsed && !importParsed.error && (
-                <div className="border border-border/25 bg-background p-4 space-y-2" data-testid="import-preview">
+                <div className="border border-border/50 bg-background p-4 space-y-2" data-testid="import-preview">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">{t("planning.import.preview")}</p>
                     <span className="text-xs font-bold text-primary" data-testid="import-count">
@@ -2249,7 +2249,7 @@ export default function Planning(){
                   <p className="text-xs text-muted-foreground max-w-[55%] leading-relaxed">{t("planning.import.help")}</p>
                   <div className="flex gap-2">
                     <button type="button" onClick={closeImport} disabled={importBusy}
-                      className="border border-border/30 text-foreground/60 text-xs uppercase tracking-widest px-5 py-2.5 hover:text-foreground hover:border-border/45 u-micro disabled:opacity-40">
+                      className="border border-border/60 text-foreground/60 text-xs uppercase tracking-widest px-5 py-2.5 hover:text-foreground hover:border-border/90 u-micro disabled:opacity-40">
                       {t("common.cancel")}
                     </button>
                     <button type="submit" data-testid="import-submit"
@@ -2269,8 +2269,8 @@ export default function Planning(){
       {/* event modal - free writing */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/70 backdrop-blur-sm">
-          <div className="w-full max-w-[560px] max-h-[calc(100dvh-2rem)] overflow-y-auto bg-card border border-border/30 animate-in fade-in zoom-in duration-200">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border/25">
+          <div className="w-full max-w-[560px] max-h-[calc(100dvh-2rem)] overflow-y-auto bg-card border border-border/60 animate-in fade-in zoom-in duration-200">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border/50">
               <div className="flex items-center gap-3">
                 <div className="w-1 h-6" style={{backgroundColor: form.color}} />
                 <h3 className="font-display text-sm uppercase tracking-[0.25em] text-foreground">{selectedEvent ? t("planning.edit") : t("planning.new")}</h3>
@@ -2284,7 +2284,7 @@ export default function Planning(){
                 <input value={form.title} onChange={e=> setForm(f=>({...f,title:e.target.value}))}
                   placeholder={t("planning.freePlaceholder")}
                   required
-                  className="w-full bg-background border border-border/30 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground" />
+                  className="w-full bg-background border border-border/60 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground" />
                 <p className="text-xs text-muted-foreground mt-1.5">Écris ce que tu veux — pas de liste prédéfinie.</p>
               </div>
 
@@ -2292,12 +2292,12 @@ export default function Planning(){
                 <div>
                   <label className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2 block">{t("planning.start")}</label>
                   <input type="datetime-local" value={form.start} onChange={e=> setForm(f=>({...f,start:e.target.value}))} required
-                    className="w-full bg-background border border-border/30 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary" />
+                    className="w-full bg-background border border-border/60 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary" />
                 </div>
                 <div>
                   <label className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2 block">{t("planning.end")}</label>
                   <input type="datetime-local" value={form.end} onChange={e=> setForm(f=>({...f,end:e.target.value}))} required
-                    className="w-full bg-background border border-border/30 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary" />
+                    className="w-full bg-background border border-border/60 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary" />
                 </div>
               </div>
 
@@ -2305,7 +2305,7 @@ export default function Planning(){
                 <div>
                   <label className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2 block">{t("planning.game")}</label>
                   <select value={form.game} onChange={e=> setForm(f=>({...f,game:e.target.value, roster: gameHasRosters(e.target.value) ? (f.roster || roster) : null}))}
-                    className="w-full bg-background border border-border/30 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary">
+                    className="w-full bg-background border border-border/60 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary">
                     {GAMES.map(g=> <option key={g} value={g}>{g}</option>)}
                     <option value="global">Global</option>
                   </select>
@@ -2314,7 +2314,7 @@ export default function Planning(){
                   <div>
                     <label className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2 block">{t("planning.roster")} *</label>
                     <select value={form.roster||""} onChange={e=> setForm(f=>({...f,roster: e.target.value||null}))}
-                      className="w-full bg-background border border-border/30 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary">
+                      className="w-full bg-background border border-border/60 px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary">
                       <option value="">— {t("planning.rosterRequired")} —</option>
                       {rostersForGame(form.game).map(r=> <option key={r} value={r}>{r}</option>)}
                     </select>
@@ -2325,7 +2325,7 @@ export default function Planning(){
                   <div className="flex items-center gap-2 flex-wrap">
                     {COLORS.map(c=>(
                       <button key={c.id} type="button" onClick={()=> setForm(f=>({...f,color:c.id}))}
-                        className={`w-7 h-7 rounded-sm border-2 u-micro ${form.color===c.id ? "border-border/25 scale-110" : "border-transparent opacity-70 hover:opacity-100"}`}
+                        className={`w-7 h-7 rounded-sm border-2 u-micro ${form.color===c.id ? "border-border/50 scale-110" : "border-transparent opacity-70 hover:opacity-100"}`}
                         style={{backgroundColor:c.id}} title={c.name} aria-label={c.name} />
                     ))}
                   </div>
@@ -2337,21 +2337,21 @@ export default function Planning(){
                 <textarea value={form.description} onChange={e=> setForm(f=>({...f,description:e.target.value}))}
                   placeholder={t("planning.descPlaceholder")}
                   rows={3}
-                  className="w-full bg-background border border-border/30 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground resize-none" />
+                  className="w-full bg-background border border-border/60 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground resize-none" />
               </div>
 
               {selectedEvent && (
                 <>
                   {renderAttendanceBlock()}
-                  <div className="border border-border/25 bg-background p-4" data-testid="event-agenda">
+                  <div className="border border-border/50 bg-background p-4" data-testid="event-agenda">
                     <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-3">{t("planning.addToCalendar")}</p>
                     <div className="flex items-center gap-2 flex-wrap">
                       <button type="button" onClick={exportEventICS} data-testid="event-ics"
-                        className="flex items-center gap-1.5 text-xs uppercase tracking-widest border border-border/30 text-foreground/70 hover:border-primary hover:text-primary px-3 py-2 u-micro">
+                        className="flex items-center gap-1.5 text-xs uppercase tracking-widest border border-border/60 text-foreground/70 hover:border-primary hover:text-primary px-3 py-2 u-micro">
                         <Download size={13} aria-hidden="true" /> {t("planning.ics")}
                       </button>
                       <a href={gcalUrl(selectedEvent)} target="_blank" rel="noopener noreferrer" data-testid="event-gcal"
-                        className="flex items-center gap-1.5 text-xs uppercase tracking-widest border border-border/30 text-foreground/70 hover:border-primary hover:text-primary px-3 py-2 u-micro">
+                        className="flex items-center gap-1.5 text-xs uppercase tracking-widest border border-border/60 text-foreground/70 hover:border-primary hover:text-primary px-3 py-2 u-micro">
                         <ExternalLink size={13} aria-hidden="true" /> {t("planning.gcal")}
                       </a>
                     </div>
@@ -2368,7 +2368,7 @@ export default function Planning(){
                 ) : <div/>}
                 <div className="flex gap-2">
                   <button type="button" onClick={closeModal}
-                    className="border border-border/30 text-foreground/60 text-xs uppercase tracking-widest px-5 py-2.5 hover:text-foreground hover:border-border/45 u-micro">
+                    className="border border-border/60 text-foreground/60 text-xs uppercase tracking-widest px-5 py-2.5 hover:text-foreground hover:border-border/90 u-micro">
                     {t("common.cancel")}
                   </button>
                   <button type="submit" data-testid="planning-submit"
@@ -2394,7 +2394,7 @@ export default function Planning(){
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2 sm:space-x-0">
-            <AlertDialogCancel className="bg-transparent border border-border/35 text-foreground/70 hover:bg-primary/5 hover:text-foreground uppercase tracking-widest text-xs px-5 py-2.5 rounded-none mt-0">
+            <AlertDialogCancel className="bg-transparent border border-border/70 text-foreground/70 hover:bg-primary/5 hover:text-foreground uppercase tracking-widest text-xs px-5 py-2.5 rounded-none mt-0">
               {t("common.cancel")}
             </AlertDialogCancel>
             <AlertDialogAction

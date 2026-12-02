@@ -21,7 +21,7 @@ import {
   statusOptionsFor, toMillis,
 } from "../../lib/inbox";
 
-const inputCls = "w-full bg-background border border-border/35 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
+const inputCls = "w-full bg-background border border-border/70 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
 const SLA_CLS = {
   ok: "border-emerald-400/40 text-emerald-300",
   soon: "border-amber-400/40 text-amber-300",
@@ -290,11 +290,11 @@ export const AdminInbox = () => {
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <button type="button" onClick={() => exportRows(filtered)} data-testid="admin-inbox-export"
-            className="inline-flex items-center gap-2 border border-border/35 text-foreground text-xs uppercase tracking-widest px-3 py-2 hover:border-primary hover:text-primary">
+            className="inline-flex items-center gap-2 border border-border/70 text-foreground text-xs uppercase tracking-widest px-3 py-2 hover:border-primary hover:text-primary">
             <Download size={14} /> {tx("inbox.export")}
           </button>
           <button type="button" onClick={() => setCannedOpen((v) => !v)} data-testid="admin-inbox-canned-toggle"
-            className="inline-flex items-center gap-2 border border-border/35 text-foreground text-xs uppercase tracking-widest px-3 py-2 hover:border-primary hover:text-primary">
+            className="inline-flex items-center gap-2 border border-border/70 text-foreground text-xs uppercase tracking-widest px-3 py-2 hover:border-primary hover:text-primary">
             <MessageSquare size={14} /> {tx("inbox.canned.title")}
           </button>
         </div>
@@ -306,7 +306,7 @@ export const AdminInbox = () => {
           { key: "open", value: counts.open, cls: "text-primary border-primary/30" },
           { key: "unassigned", value: counts.unassigned, cls: "text-sky-300 border-sky-300/30" },
           { key: "overdue", value: counts.overdue, cls: "text-red-300 border-red-400/40" },
-          { key: "results", value: filtered.length, cls: "text-foreground border-border/30" },
+          { key: "results", value: filtered.length, cls: "text-foreground border-border/60" },
         ].map((c) => (
           <div key={c.key} className={`border bg-card/70 px-4 py-3 ${c.cls}`}>
             <p className="text-2xl font-display font-bold">{c.value}</p>
@@ -379,14 +379,14 @@ export const AdminInbox = () => {
         <span className="text-xs text-muted-foreground">{checked.length} {tx("inbox.selected")}</span>
         <span className="flex-1" />
         <select onChange={(e) => { if (e.target.value) { bulkApply("status", e.target.value); e.target.value = ""; } }}
-          className="bg-background border border-border/35 px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary"
+          className="bg-background border border-border/70 px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary"
           aria-label={tx("inbox.bulk.status")} disabled={!checked.length} data-testid="admin-inbox-bulk-status">
           <option value="">{tx("inbox.bulk.status")}…</option>
           {[...new Set([...statusOptionsFor("support"), ...statusOptionsFor("recruit")])]
             .map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
         </select>
         <select onChange={(e) => { if (e.target.value) { bulkApply("assign", e.target.value); e.target.value = ""; } }}
-          className="bg-background border border-border/35 px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary"
+          className="bg-background border border-border/70 px-3 py-2 text-xs text-foreground focus:outline-none focus:border-primary"
           aria-label={tx("inbox.bulk.assign")} disabled={!checked.length} data-testid="admin-inbox-bulk-assign">
           <option value="">{tx("inbox.bulk.assign")}…</option>
           <option value="__unassigned__">{tx("inbox.detail.unassigned")}</option>
@@ -394,7 +394,7 @@ export const AdminInbox = () => {
         </select>
         <button type="button" onClick={() => exportRows(threads.filter((th) => checked.includes(threadKey(th))))}
           disabled={!checked.length} data-testid="admin-inbox-export-selected"
-          className="inline-flex items-center gap-2 border border-border/35 text-foreground text-xs uppercase tracking-widest px-3 py-2 hover:border-primary hover:text-primary disabled:opacity-40">
+          className="inline-flex items-center gap-2 border border-border/70 text-foreground text-xs uppercase tracking-widest px-3 py-2 hover:border-primary hover:text-primary disabled:opacity-40">
           <Download size={13} /> {tx("inbox.exportSelected")}
         </button>
       </div>
@@ -454,7 +454,7 @@ export const AdminInbox = () => {
 
       {/* Liste + détail */}
       <div className="grid lg:grid-cols-12 panel clip-blade-sm min-h-[520px]">
-        <div ref={listRef} className={`lg:col-span-5 border-r border-border/25 overflow-y-auto max-h-[720px] ${current ? "hidden lg:block" : "block"}`}
+        <div ref={listRef} className={`lg:col-span-5 border-r border-border/50 overflow-y-auto max-h-[720px] ${current ? "hidden lg:block" : "block"}`}
           data-testid="admin-inbox-list">
           {filtered.length === 0 ? (
             <p className="p-6 text-sm text-muted-foreground">
@@ -465,7 +465,7 @@ export const AdminInbox = () => {
             const state = slaState(th, now);
             const isChecked = checked.includes(key);
             return (
-              <div key={key} className={`border-b border-border/20 transition-colors ${selected === key ? "bg-primary/10 border-l-2 border-l-primary" : "hover:bg-primary/5"}`}>
+              <div key={key} className={`border-b border-border/40 transition-colors ${selected === key ? "bg-primary/10 border-l-2 border-l-primary" : "hover:bg-primary/5"}`}>
                 <div className="flex items-start gap-2 px-3 py-3">
                   <button type="button" onClick={() => toggleChecked(key)} className="mt-0.5 text-muted-foreground hover:text-primary"
                     aria-pressed={isChecked} aria-label={`${tx("inbox.selectAll")} ${threadTitle(th)}`} data-testid={`admin-inbox-check-${th.source}-${th.id}`}>
@@ -493,7 +493,7 @@ export const AdminInbox = () => {
                       {!th.assignedTo && (
                         <span className="text-[10px] uppercase tracking-widest text-sky-300/80">{tx("inbox.filter.unassigned")}</span>
                       )}
-                      <span className="text-[10px] uppercase tracking-widest border border-border/30 px-1.5 py-0.5 text-muted-foreground">
+                      <span className="text-[10px] uppercase tracking-widest border border-border/60 px-1.5 py-0.5 text-muted-foreground">
                         {t(`status.${th.status || (th.source === "support" ? "open" : "pending")}`)}
                       </span>
                     </div>
@@ -511,7 +511,7 @@ export const AdminInbox = () => {
             </div>
           ) : (
             <>
-              <div className="px-4 py-3 border-b border-border/25 bg-card shrink-0">
+              <div className="px-4 py-3 border-b border-border/50 bg-card shrink-0">
                 <div className="flex items-start gap-3">
                   <button type="button" onClick={() => setSelected(null)} className="lg:hidden text-muted-foreground hover:text-primary" aria-label={t("common.close")}>
                     <ChevronLeft size={18} />
@@ -553,7 +553,7 @@ export const AdminInbox = () => {
                   <label className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
                     {tx("inbox.detail.assignee")}
                     <select value={current.assignedTo || ""} onChange={(e) => assign(current, e.target.value || null)}
-                      className="bg-background border border-border/35 px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
+                      className="bg-background border border-border/70 px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
                       data-testid="admin-inbox-assign">
                       <option value="">{tx("inbox.detail.unassigned")}</option>
                       {staff.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -571,7 +571,7 @@ export const AdminInbox = () => {
                   <label className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted-foreground">
                     {tx("inbox.detail.status")}
                     <select value={current.status || ""} onChange={(e) => setStatus(current, e.target.value)}
-                      className="bg-background border border-border/35 px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
+                      className="bg-background border border-border/70 px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
                       data-testid="admin-inbox-status">
                       {statusOptionsFor(current.source).map((s) => <option key={s} value={s}>{t(`status.${s}`)}</option>)}
                     </select>
@@ -580,13 +580,13 @@ export const AdminInbox = () => {
               </div>
 
               {scopedCanned.length > 0 && (
-                <div className="px-4 py-2 border-b border-border/25 bg-card/70 shrink-0 flex items-center gap-2 flex-wrap">
+                <div className="px-4 py-2 border-b border-border/50 bg-card/70 shrink-0 flex items-center gap-2 flex-wrap">
                   <span className="text-[10px] uppercase tracking-widest text-muted-foreground inline-flex items-center gap-1">
                     <Tag size={11} /> {tx("inbox.canned.title")}
                   </span>
                   {scopedCanned.slice(0, 6).map((c) => (
                     <button key={c.id} type="button" onClick={() => insertCanned(c)} data-testid={`admin-inbox-canned-${c.id}`}
-                      className="text-[11px] border border-border/30 px-2 py-1 text-foreground/80 hover:border-primary hover:text-primary">
+                      className="text-[11px] border border-border/60 px-2 py-1 text-foreground/80 hover:border-primary hover:text-primary">
                       {c.title}
                     </button>
                   ))}

@@ -9,7 +9,7 @@ import { DEFAULT_REDIRECTS, isInternalPath, normalizePath } from "../../lib/redi
 import { useCustomRedirects } from "../../hooks/useRedirects";
 import { ConfirmAction } from "../ConfirmAction";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY = { from: "", to: "", note: "" };
 
 export const AdminRedirects = () => {
@@ -80,7 +80,7 @@ export const AdminRedirects = () => {
             className={inputCls} data-testid="admin-redirect-note" />
         </div>
         <button type="submit" disabled={saving} data-testid="admin-redirect-submit"
-          className="inline-flex items-center gap-2 bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow disabled:opacity-60">
+          className="inline-flex items-center gap-2 bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow disabled:opacity-60">
           <Plus size={14} /> {tx("redir.add")}
         </button>
         <p className="text-xs text-muted-foreground/60">{tx("redir.sub")}</p>
@@ -99,11 +99,11 @@ export const AdminRedirects = () => {
               </div>
               {rule.note && <span className="text-xs text-muted-foreground max-w-[220px] truncate">{rule.note}</span>}
               {rule.system && (
-                <span className="text-[10px] uppercase tracking-widest border border-border/35 text-muted-foreground px-1.5 py-0.5">
+                <span className="text-[10px] uppercase tracking-widest border border-border/70 text-muted-foreground px-1.5 py-0.5">
                   {tx("redir.default")}
                 </span>
               )}
-              <span className={`text-[10px] uppercase tracking-widest border px-1.5 py-0.5 ${rule.active === false ? "border-border/35 text-muted-foreground" : "border-emerald-400/40 text-emerald-300"}`}>
+              <span className={`text-[10px] uppercase tracking-widest border px-1.5 py-0.5 ${rule.active === false ? "border-border/70 text-muted-foreground" : "border-emerald-400/40 text-emerald-300"}`}>
                 {rule.active === false ? "off" : tx("redir.active")}
               </span>
               {!rule.system && (

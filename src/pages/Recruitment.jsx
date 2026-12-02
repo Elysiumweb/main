@@ -21,7 +21,7 @@ import { Markdown } from "../lib/markdown";
 import { useRecruitmentSettings } from "../hooks/useRecruitmentSettings";
 import { RECRUIT_STATUSES } from "../lib/recruitment";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 /* La tranche « -15 » matérialise le seuil légal français de consentement
    numérique (15 ans, art. 45 loi Informatique et Libertés) : en dessous, un
    parcours de consentement parental vérifié par email est obligatoire. */
@@ -241,10 +241,10 @@ export default function Recruitment() {
                     </ol>
                   </div>
                 )}
-                <div className="mt-auto pt-3 border-t border-border/25 flex items-center justify-between">
+                <div className="mt-auto pt-3 border-t border-border/50 flex items-center justify-between">
                   <span className="text-xs text-muted-foreground">{p.deadline ? `${t("recruit.deadline")} : ${p.deadline}` : ""}</span>
                   <button onClick={() => applyTo(p)} data-testid={`recruit-apply-${p.id}`}
-                    className="clip-blade-sm bg-gold text-primary-foreground font-display text-xs font-bold uppercase tracking-widest px-4 py-2 hover:shadow-[0_0_12px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+                    className="clip-blade-sm bg-gold text-primary-foreground font-display text-xs font-bold uppercase tracking-widest px-4 py-2 hover:shadow-[0_0_12px_oklch(0.83 0.125 90/0.4)] transition-shadow">
                     {t("recruit.apply")}
                   </button>
                 </div>
@@ -297,7 +297,7 @@ export default function Recruitment() {
               <input id="recruit-website" type="text" {...getHoneypotProps("website")} data-testid="recruit-honeypot" />
 
               {/* Postes ouverts OU candidature spontanée (scouting / essai libre) */}
-              <fieldset className="border border-border/25 p-4" data-testid="recruit-mode-group">
+              <fieldset className="border border-border/50 p-4" data-testid="recruit-mode-group">
                 <legend className="text-xs uppercase tracking-[0.2em] text-muted-foreground px-1">{t("recruit.mode.title")}</legend>
                 <div className="grid grid-cols-2 gap-3 mt-1">
                   {[
@@ -305,7 +305,7 @@ export default function Recruitment() {
                     { id: "spontaneous", label: t("recruit.mode.spontaneous"), hint: t("recruit.mode.spontaneous.hint") },
                   ].map((opt) => (
                     <label key={opt.id} htmlFor={`recruit-mode-${opt.id}`}
-                      className={`border p-3 cursor-pointer transition-colors ${mode === opt.id ? "border-primary bg-primary/10" : "border-border/30 hover:border-primary/40"}`}>
+                      className={`border p-3 cursor-pointer transition-colors ${mode === opt.id ? "border-primary bg-primary/10" : "border-border/60 hover:border-primary/40"}`}>
                       <span className="flex items-center gap-2">
                         <input id={`recruit-mode-${opt.id}`} type="radio" name="applicationMode" value={opt.id}
                           checked={mode === opt.id} onChange={() => { setMode(opt.id); markApplicationStarted(`mode_${opt.id}`); }}

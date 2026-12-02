@@ -46,7 +46,7 @@ import {
   AlertDialogTitle,
 } from "../components/ui/alert-dialog";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY_MATCH = { opponentName: "", opponentLogo: "", scoreUs: "", scoreThem: "", date: "", competition: "", game: "EVA", roster: "", status: "finished", time: "", timezone: "Europe/Paris", platform: "", watchUrl: "", vodUrl: "", mvp: "", maps: [], players: [], replays: [], replaySide: "" };
 const PAGE_SIZE = 12;
 
@@ -589,7 +589,7 @@ export default function Admin() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-8 py-16">
-        <div className="flex gap-1 border-b border-border/25 mb-10 flex-wrap" data-testid="admin-tabs">
+        <div className="flex gap-1 border-b border-border/50 mb-10 flex-wrap" data-testid="admin-tabs">
           {tabs.map((k) => (
             <button key={k} onClick={() => setTab(k)} data-testid={`admin-tab-${k}`}
               className={`px-5 py-3 text-xs uppercase tracking-[0.25em] border-b-2 -mb-px transition-colors ${tab === k ? "border-primary text-primary" : "border-transparent text-foreground/50 hover:text-foreground"}`}>
@@ -615,7 +615,7 @@ export default function Admin() {
                 value={userQuery}
                 onChange={(e) => setUserQuery(e.target.value)}
                 placeholder={t("admin.search.users")}
-                className="clip-blade-sm w-full bg-card border border-border/30 pl-9 pr-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary"
+                className="clip-blade-sm w-full bg-card border border-border/60 pl-9 pr-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary"
                 data-testid="admin-users-search"
               />
             </label>
@@ -624,7 +624,7 @@ export default function Admin() {
           <div className="panel clip-blade-sm overflow-x-auto bg-card" data-testid="admin-users-table">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-border/25 text-left text-xs uppercase tracking-widest text-muted-foreground">
+                <tr className="border-b border-border/50 text-left text-xs uppercase tracking-widest text-muted-foreground">
                   <th className="px-4 py-3">{t("admin.table.member")}</th>
                   <th className="px-4 py-3">{t("admin.table.email")}</th>
                   <th className="px-4 py-3">{t("admin.role")}</th>
@@ -634,7 +634,7 @@ export default function Admin() {
               </thead>
               <tbody>
                 {pagedUsers.map((u) => (
-                  <tr key={u.id} className="border-b border-border/20 hover:bg-primary/5" data-testid={`admin-user-row-${u.id}`}>
+                  <tr key={u.id} className="border-b border-border/40 hover:bg-primary/5" data-testid={`admin-user-row-${u.id}`}>
                     <td className="px-4 py-3 font-semibold text-foreground">
                       {u.displayName} {u.id === OFFICIAL_UID && <span className="text-xs text-primary border border-primary/40 px-1.5 py-0.5 ml-2 uppercase">Officiel</span>}
                     </td>
@@ -642,14 +642,14 @@ export default function Admin() {
                     <td className="px-4 py-3">
                       <select value={u.role || "visitor"} onChange={(e) => setRole(u.id, e.target.value)} disabled={u.id === OFFICIAL_UID}
                         data-testid={`admin-role-select-${u.id}`}
-                        className="bg-background border border-border/35 px-2 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary">
+                        className="bg-background border border-border/70 px-2 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary">
                         {ROLES.map((r) => <option key={r} value={r}>{t(`admin.role.${r}`)}</option>)}
                       </select>
                     </td>
                     <td className="px-4 py-3">
                       <select value={u.game || "none"} onChange={(e) => setGame(u.id, e.target.value)}
                         data-testid={`admin-game-select-${u.id}`}
-                        className="bg-background border border-border/35 px-2 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary">
+                        className="bg-background border border-border/70 px-2 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary">
                         <option value="none">—</option>
                         {GAMES.map((g) => <option key={g} value={g}>{g}</option>)}
                       </select>
@@ -658,7 +658,7 @@ export default function Admin() {
                       {gameHasRosters(u.game) ? (
                         <select value={u.roster || "none"} onChange={(e) => setRoster(u.id, e.target.value)}
                           data-testid={`admin-roster-select-${u.id}`}
-                          className="bg-background border border-border/35 px-2 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary">
+                          className="bg-background border border-border/70 px-2 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary">
                           <option value="none">{t("admin.roster.none")}</option>
                           {rostersForGame(u.game).map((r) => <option key={r} value={r}>{r}</option>)}
                         </select>
@@ -674,10 +674,10 @@ export default function Admin() {
           {filteredUsers.length > PAGE_SIZE && (
             <div className="flex items-center justify-end gap-2 mt-4" data-testid="admin-users-pagination">
               <button onClick={() => setUserPage((p) => Math.max(1, p - 1))} disabled={userPage <= 1}
-                className="border border-border/30 text-foreground/60 px-3 py-1.5 text-xs uppercase tracking-widest disabled:opacity-30 hover:border-primary hover:text-primary">{t("admin.pagination.prev")}</button>
+                className="border border-border/60 text-foreground/60 px-3 py-1.5 text-xs uppercase tracking-widest disabled:opacity-30 hover:border-primary hover:text-primary">{t("admin.pagination.prev")}</button>
               <span className="text-xs text-muted-foreground">{t("admin.pagination.page")} {Math.min(userPage, userTotalPages)} / {userTotalPages}</span>
               <button onClick={() => setUserPage((p) => Math.min(userTotalPages, p + 1))} disabled={userPage >= userTotalPages}
-                className="border border-border/30 text-foreground/60 px-3 py-1.5 text-xs uppercase tracking-widest disabled:opacity-30 hover:border-primary hover:text-primary">{t("admin.pagination.next")}</button>
+                className="border border-border/60 text-foreground/60 px-3 py-1.5 text-xs uppercase tracking-widest disabled:opacity-30 hover:border-primary hover:text-primary">{t("admin.pagination.next")}</button>
             </div>
           )}
         </div>
@@ -697,7 +697,7 @@ export default function Admin() {
                 value={matchQuery}
                 onChange={(e) => setMatchQuery(e.target.value)}
                 placeholder={t("admin.search.matches")}
-                className="clip-blade-sm w-full bg-card border border-border/30 pl-9 pr-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary"
+                className="clip-blade-sm w-full bg-card border border-border/60 pl-9 pr-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary"
                 data-testid="admin-matches-search"
               />
             </label>
@@ -825,7 +825,7 @@ export default function Admin() {
               </div>
 
               {/* Maps */}
-              <div className="border-t border-border/25 pt-4 space-y-3" data-testid="admin-match-maps-section">
+              <div className="border-t border-border/50 pt-4 space-y-3" data-testid="admin-match-maps-section">
                 <div className="flex items-center justify-between">
                   <label className="text-xs uppercase tracking-[0.2em] text-primary block">{t("admin.match.maps")}</label>
                   <button type="button" onClick={addMapRow} className="text-xs border border-primary/40 text-primary px-2 py-1 hover:bg-primary/10">+ Manche</button>
@@ -834,9 +834,9 @@ export default function Admin() {
                 <div className="space-y-2">
                   {(form.maps||[]).map((m,i)=>(
                     <div key={i} className="grid grid-cols-12 gap-1 items-center">
-                      <input value={m.name} onChange={e=>updateMapRow(i,"name",e.target.value)} placeholder="Map (ex: Haven, DFH Stadium)" className="col-span-5 bg-background border border-border/35 px-2 py-1.5 text-xs text-foreground" data-testid={`admin-match-map-name-${i}`} />
-                      <input value={m.scoreUs} onChange={e=>updateMapRow(i,"scoreUs",e.target.value)} placeholder="Us" type="number" className="col-span-2 bg-background border border-border/35 px-2 py-1.5 text-xs text-foreground" data-testid={`admin-match-map-scoreUs-${i}`} />
-                      <input value={m.scoreThem} onChange={e=>updateMapRow(i,"scoreThem",e.target.value)} placeholder="Them" type="number" className="col-span-2 bg-background border border-border/35 px-2 py-1.5 text-xs text-foreground" data-testid={`admin-match-map-scoreThem-${i}`} />
+                      <input value={m.name} onChange={e=>updateMapRow(i,"name",e.target.value)} placeholder="Map (ex: Haven, DFH Stadium)" className="col-span-5 bg-background border border-border/70 px-2 py-1.5 text-xs text-foreground" data-testid={`admin-match-map-name-${i}`} />
+                      <input value={m.scoreUs} onChange={e=>updateMapRow(i,"scoreUs",e.target.value)} placeholder="Us" type="number" className="col-span-2 bg-background border border-border/70 px-2 py-1.5 text-xs text-foreground" data-testid={`admin-match-map-scoreUs-${i}`} />
+                      <input value={m.scoreThem} onChange={e=>updateMapRow(i,"scoreThem",e.target.value)} placeholder="Them" type="number" className="col-span-2 bg-background border border-border/70 px-2 py-1.5 text-xs text-foreground" data-testid={`admin-match-map-scoreThem-${i}`} />
                       <button type="button" onClick={()=>removeMapRow(i)} className="col-span-3 text-red-400 text-xs border border-red-400/20 px-2 py-1">Supprimer</button>
                     </div>
                   ))}
@@ -844,7 +844,7 @@ export default function Admin() {
                 </div>
               </div>
 
-              <div className="border-t border-border/25 pt-4 mt-4 space-y-3" data-testid="admin-match-players-section">
+              <div className="border-t border-border/50 pt-4 mt-4 space-y-3" data-testid="admin-match-players-section">
                 <div>
                   <label className="text-xs uppercase tracking-[0.2em] text-primary block">
                     {t("admin.match.players")}
@@ -885,10 +885,10 @@ export default function Admin() {
                       <span>MVP</span><span />
                     </div>
                     {(form.players || []).map((p, pIndex) => (
-                      <div key={p.playerId || `${p.pseudo}-${pIndex}`} className="grid grid-cols-2 sm:grid-cols-[1fr_64px_64px_64px_64px_72px_64px_32px] gap-2 items-center border border-border/30 bg-card/70 p-2 text-xs text-foreground" data-testid={`admin-match-player-chip-${p.playerId || pIndex}`}>
+                      <div key={p.playerId || `${p.pseudo}-${pIndex}`} className="grid grid-cols-2 sm:grid-cols-[1fr_64px_64px_64px_64px_72px_64px_32px] gap-2 items-center border border-border/60 bg-card/70 p-2 text-xs text-foreground" data-testid={`admin-match-player-chip-${p.playerId || pIndex}`}>
                         <span className="font-semibold col-span-2 sm:col-span-1">{p.pseudo || "Joueur"}</span>
                         {MATCH_PLAYER_STAT_KEYS.map((key) => (
-                          <input key={key} type="number" min="0" value={p[key] ?? ""} onChange={(e) => updatePlayerStat(pIndex, key, e.target.value)} placeholder={t(`stat.short.${key}`)} aria-label={`${p.pseudo} ${t(`stat.${key}`)}`} data-testid={`admin-match-player-${key}-${p.playerId || pIndex}`} className="w-full bg-background border border-border/30 px-2 py-1.5 text-xs focus:outline-none focus:border-primary" />
+                          <input key={key} type="number" min="0" value={p[key] ?? ""} onChange={(e) => updatePlayerStat(pIndex, key, e.target.value)} placeholder={t(`stat.short.${key}`)} aria-label={`${p.pseudo} ${t(`stat.${key}`)}`} data-testid={`admin-match-player-${key}-${p.playerId || pIndex}`} className="w-full bg-background border border-border/60 px-2 py-1.5 text-xs focus:outline-none focus:border-primary" />
                         ))}
                         <span className="text-center text-primary font-bold" title="MVP (replays)" data-testid={`admin-match-player-mvp-${p.playerId || pIndex}`}>{mvpCount(p.mvp) ? `${mvpCount(p.mvp)}×` : "—"}</span>
                         <button type="button" onClick={() => removePlayerFromMatch(pIndex)} className="text-red-300/80 hover:text-red-300" aria-label={`${t("admin.match.removePlayer")} ${p.pseudo || "Joueur"}`}>×</button>
@@ -899,7 +899,7 @@ export default function Admin() {
               </div>
 
               {/* MVP */}
-              <div className="border-t border-border/25 pt-4 space-y-2" data-testid="admin-match-mvp-section">
+              <div className="border-t border-border/50 pt-4 space-y-2" data-testid="admin-match-mvp-section">
                 <label className="text-xs uppercase tracking-[0.2em] text-primary block">{t("admin.match.mvp")} — relié au line-up</label>
                 <select value={form.mvp} onChange={set("mvp")} className={inputCls} data-testid="admin-match-mvp-select">
                   <option value="">— Aucun MVP —</option>
@@ -933,7 +933,7 @@ export default function Admin() {
               </div>
 
               <button type="submit" data-testid="admin-match-submit"
-                className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+                className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
                 {t("admin.match.add")}
               </button>
             </form>
@@ -957,10 +957,10 @@ export default function Admin() {
                   {filteredMatches.length > PAGE_SIZE && (
                     <div className="flex items-center justify-end gap-2 mt-4" data-testid="admin-matches-pagination">
                       <button onClick={() => setMatchPage((p) => Math.max(1, p - 1))} disabled={matchPage <= 1}
-                        className="border border-border/30 text-foreground/60 px-3 py-1.5 text-xs uppercase tracking-widest disabled:opacity-30 hover:border-primary hover:text-primary">{t("admin.pagination.prev")}</button>
+                        className="border border-border/60 text-foreground/60 px-3 py-1.5 text-xs uppercase tracking-widest disabled:opacity-30 hover:border-primary hover:text-primary">{t("admin.pagination.prev")}</button>
                       <span className="text-xs text-muted-foreground">{t("admin.pagination.page")} {Math.min(matchPage, matchTotalPages)} / {matchTotalPages}</span>
                       <button onClick={() => setMatchPage((p) => Math.min(matchTotalPages, p + 1))} disabled={matchPage >= matchTotalPages}
-                        className="border border-border/30 text-foreground/60 px-3 py-1.5 text-xs uppercase tracking-widest disabled:opacity-30 hover:border-primary hover:text-primary">{t("admin.pagination.next")}</button>
+                        className="border border-border/60 text-foreground/60 px-3 py-1.5 text-xs uppercase tracking-widest disabled:opacity-30 hover:border-primary hover:text-primary">{t("admin.pagination.next")}</button>
                     </div>
                   )}
                 </>
@@ -996,7 +996,7 @@ export default function Admin() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2 sm:space-x-0">
-            <AlertDialogCancel className="bg-transparent border border-border/35 text-foreground/70 hover:bg-primary/5 hover:text-foreground uppercase tracking-widest text-xs px-5 py-2.5 rounded-none mt-0">{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogCancel className="bg-transparent border border-border/70 text-foreground/70 hover:bg-primary/5 hover:text-foreground uppercase tracking-widest text-xs px-5 py-2.5 rounded-none mt-0">{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => { const target = confirmMatch; setConfirmMatch(null); delMatch(target); }}
               className="bg-red-500/15 border border-red-400/50 text-red-200 hover:bg-red-500/25 hover:text-red-100 font-display font-bold uppercase tracking-widest text-xs px-5 py-2.5 rounded-none"

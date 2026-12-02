@@ -243,7 +243,7 @@ export default function PartnerDetail() {
 
             {/* BOUTON SOUS LA DESCRIPTION */}
             {ctaUrl && (
-              <div className="mt-8 pt-6 border-t border-border/25" data-testid="partner-detail-cta">
+              <div className="mt-8 pt-6 border-t border-border/50" data-testid="partner-detail-cta">
                 <Button variant="gold" size="lg" asChild>
                   {isInternalLink(ctaUrl) ? (
                     <Link to={ctaUrl} onClick={onCtaClick}>
@@ -299,7 +299,7 @@ export default function PartnerDetail() {
           </div>
 
           {others.length > 0 && (
-            <div className="border border-border/25 bg-background/70 p-6" data-testid="partner-detail-others">
+            <div className="border border-border/50 bg-background/70 p-6" data-testid="partner-detail-others">
               <p className="eyebrow mb-4">
                 {t("partners.sheet.others")}
               </p>
@@ -310,7 +310,7 @@ export default function PartnerDetail() {
                       to={partnerFichePath(other)}
                       className="group flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors"
                     >
-                      <span className="h-10 w-10 shrink-0 border border-border/25 bg-background/70 p-1.5 flex items-center justify-center">
+                      <span className="h-10 w-10 shrink-0 border border-border/50 bg-background/70 p-1.5 flex items-center justify-center">
                         <PartnerLogo src={partnerLogoSrc(other)} name={other.name} className="h-full w-full" />
                       </span>
                       <span className="truncate font-medium">{other.name}</span>

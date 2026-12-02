@@ -20,8 +20,8 @@ import { SocialIcon } from "../components/SocialIcon";
 const CATS = ["account", "technical", "team", "other"];
 const PRIOS = ["low", "normal", "high"];
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
-const selectCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const selectCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 
 /* Recherche insensible aux accents et à la casse (« don » trouve « dons »). */
 const fold = (s) =>
@@ -159,7 +159,7 @@ export default function Support() {
       </section>
 
       {/* DISCORD MIS EN AVANT — réponse la plus rapide, sans compte ni formulaire */}
-      <section className="border-b border-border/25 bg-background/70" data-testid="support-discord-cta" aria-label={t("support.discord.title")}>
+      <section className="border-b border-border/50 bg-background/70" data-testid="support-discord-cta" aria-label={t("support.discord.title")}>
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
           <div className="flex-1">
             <p className="font-display text-sm uppercase tracking-[0.3em] text-primary">{t("support.discord.title")}</p>
@@ -194,7 +194,7 @@ export default function Support() {
                 className={`focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary text-xs font-display uppercase tracking-[0.2em] border px-3 py-1.5 transition-colors ${
                   gameFilter === g
                     ? "border-primary bg-primary/10 text-primary"
-                    : "border-border/30 text-muted-foreground hover:border-primary/50 hover:text-foreground"
+                    : "border-border/60 text-muted-foreground hover:border-primary/50 hover:text-foreground"
                 }`}
               >
                 {g === "all" ? t("support.help.allGames") : g}
@@ -227,14 +227,14 @@ export default function Support() {
           <div className="grid md:grid-cols-2 gap-x-10 gap-y-8">
             {grouped.map((group) => (
               <div key={group.id} data-testid={`support-faq-group-${group.id}`}>
-                <h3 className="text-xs font-display uppercase tracking-[0.3em] text-primary border-b border-border/25 pb-3 mb-2">
+                <h3 className="text-xs font-display uppercase tracking-[0.3em] text-primary border-b border-border/50 pb-3 mb-2">
                   {t(group.labelKey)}
                 </h3>
                 <Accordion type="single" collapsible className="w-full">
                   {group.items.map((a) => {
                     const { question, answer } = helpArticleText(a, lang);
                     return (
-                      <AccordionItem key={a.id} value={`a-${a.id}`} className="border-border/25" data-testid={`support-faq-item-${a.id}`}>
+                      <AccordionItem key={a.id} value={`a-${a.id}`} className="border-border/50" data-testid={`support-faq-item-${a.id}`}>
                         <AccordionTrigger className="text-sm text-foreground/90 hover:text-primary hover:no-underline text-left">
                           {question}
                         </AccordionTrigger>
@@ -287,7 +287,7 @@ export default function Support() {
                       {t("support.track.reference")} : <span className="text-foreground font-display">{guestResult.reference}</span>
                     </p>
                     <div className="mt-3 flex flex-col gap-2">
-                      <code className="text-[11px] text-foreground/70 bg-background border border-border/25 px-3 py-2 break-all" data-testid="support-guest-track-url">
+                      <code className="text-[11px] text-foreground/70 bg-background border border-border/50 px-3 py-2 break-all" data-testid="support-guest-track-url">
                         {trackUrl(guestResult.trackToken)}
                       </code>
                       <div className="flex flex-wrap gap-2">

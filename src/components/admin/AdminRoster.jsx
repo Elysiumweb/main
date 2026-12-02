@@ -9,7 +9,7 @@ import { GAMES } from "../../lib/constants";
 import { useRosters } from "../../hooks/useRosters";
 import { ConfirmAction } from "../ConfirmAction";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY = { accountUid: "", pseudo: "", game: "EVA", roster: "", status: "player" };
 
 /**
@@ -123,7 +123,7 @@ export const AdminRoster = () => {
           )}
         </div>
         <button type="submit" data-testid="admin-roster-submit"
-          className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+          className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
           {t("admin.roster.createCard")}
         </button>
         <p className="text-xs text-muted-foreground leading-relaxed">{t("admin.roster.hint")}</p>
@@ -179,7 +179,7 @@ export const AdminRoster = () => {
               {!m.uid && (
                 <div className="flex gap-2">
                   <select value={linkSelections[m.id] || ""} onChange={(e) => setLinkSelections((s) => ({ ...s, [m.id]: e.target.value }))}
-                    className="flex-1 bg-background border border-border/35 px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
+                    className="flex-1 bg-background border border-border/70 px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary"
                     data-testid={`admin-roster-link-select-${m.id}`}>
                     <option value="">{t("admin.roster.selectAccount")}</option>
                     {linkableUsers.map((u) => (

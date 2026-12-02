@@ -34,7 +34,7 @@ export const CookieConsent = () => {
           <button
             onClick={() => decide("declined")}
             data-testid="cookie-decline-btn"
-            className="clip-blade-sm border border-border/40 font-label text-muted-foreground text-xs uppercase tracking-widest px-4 py-2 hover:border-primary hover:text-primary transition-colors motion-reduce:transition-none focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            className="clip-blade-sm border border-border/80 font-label text-muted-foreground text-xs uppercase tracking-widest px-4 py-2 hover:border-primary hover:text-primary transition-colors motion-reduce:transition-none focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
             {t("cookie.decline")}
           </button>

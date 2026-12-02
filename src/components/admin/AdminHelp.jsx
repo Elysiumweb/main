@@ -7,7 +7,7 @@ import { useLang } from "../../lib/i18n";
 import { HELP_ARTICLES, HELP_CATEGORIES, HELP_GAMES, normalizeHelpArticle } from "../../lib/helpDefaults";
 import { ConfirmAction } from "../ConfirmAction";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY = { question: "", answer: "", questionEn: "", answerEn: "", category: "account", game: "all", published: true, order: 100 };
 
 /**
@@ -146,12 +146,12 @@ export const AdminHelp = () => {
           </div>
           <div className="flex gap-3 flex-wrap">
             <button type="submit" data-testid="admin-help-submit"
-              className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+              className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
               {t("notes.save")}
             </button>
             {editId && (
               <button type="button" onClick={() => { setEditId(null); setForm(EMPTY); }} data-testid="admin-help-cancel"
-                className="border border-border/40 text-foreground/70 text-xs uppercase tracking-widest px-5">{t("common.cancel")}</button>
+                className="border border-border/80 text-foreground/70 text-xs uppercase tracking-widest px-5">{t("common.cancel")}</button>
             )}
           </div>
         </form>
@@ -167,7 +167,7 @@ export const AdminHelp = () => {
         {articles.length === 0 && <p className="text-muted-foreground">{t("admin.help.empty")}</p>}
         {articles.map((a) => (
           <div key={a.id} className="panel clip-blade-sm px-4 py-3 flex items-start gap-4">
-            <span className={`text-[10px] uppercase tracking-widest border px-2 py-0.5 shrink-0 mt-0.5 ${a.published !== false ? "text-emerald-300 border-emerald-300/40" : "text-muted-foreground border-border/35"}`}>
+            <span className={`text-[10px] uppercase tracking-widest border px-2 py-0.5 shrink-0 mt-0.5 ${a.published !== false ? "text-emerald-300 border-emerald-300/40" : "text-muted-foreground border-border/70"}`}>
               {a.published !== false ? t("admin.help.published") : t("admin.help.draft")}
             </span>
             <div className="flex-1 min-w-0">

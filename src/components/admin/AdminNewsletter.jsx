@@ -9,7 +9,7 @@ import { useLang } from "../../lib/i18n";
 import { logAdminAction } from "../../lib/notify";
 import { ConfirmAction } from "../ConfirmAction";
 
-const inputCls = "bg-background border border-border/35 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
+const inputCls = "bg-background border border-border/70 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
 const csvCell = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
 
 export const AdminNewsletter = () => {
@@ -153,7 +153,7 @@ export const AdminNewsletter = () => {
       <div className="panel clip-blade-sm overflow-x-auto bg-card">
         <table className="w-full text-sm" data-testid="admin-newsletter-table">
           <thead>
-            <tr className="border-b border-border/25 text-left text-xs uppercase tracking-widest text-muted-foreground">
+            <tr className="border-b border-border/50 text-left text-xs uppercase tracking-widest text-muted-foreground">
               <th className="px-4 py-3">{t("admin.table.email")}</th>
               <th className="px-4 py-3">{t("admin.table.language")}</th>
               <th className="px-4 py-3">{t("admin.table.confirmed")}</th>
@@ -165,7 +165,7 @@ export const AdminNewsletter = () => {
             {filtered.length === 0 ? (
               <tr><td colSpan={5} className="px-4 py-8 text-muted-foreground text-center">{t("admin.newsletter.empty")}</td></tr>
             ) : filtered.map((s) => (
-              <tr key={s.id} className="border-b border-border/20 hover:bg-primary/5" data-testid={`admin-newsletter-row-${s.id}`}>
+              <tr key={s.id} className="border-b border-border/40 hover:bg-primary/5" data-testid={`admin-newsletter-row-${s.id}`}>
                 <td className="px-4 py-3 text-foreground font-medium">{s.email}</td>
                 <td className="px-4 py-3 text-foreground/60 uppercase">{s.lang || "fr"}</td>
                 <td className="px-4 py-3">

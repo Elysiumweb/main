@@ -122,7 +122,7 @@ export default function Donate() {
               {/* Don mensuel / adhésion */}
               <DonateSubscriptionCard testId="donate-page-subscription" />
 
-              <div className="mt-7 pt-6 border-t border-border/25">
+              <div className="mt-7 pt-6 border-t border-border/50">
                 <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2">
                   {t("donate.card.other")}
                 </p>
@@ -140,7 +140,7 @@ export default function Donate() {
       </section>
 
       {/* TRANSPARENCE */}
-      <section className="border-t border-border/25 bg-background/70" aria-labelledby="donate-transparency-h2">
+      <section className="border-t border-border/50 bg-background/70" aria-labelledby="donate-transparency-h2">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-20" data-testid="donate-transparency">
           <div className="flex items-center gap-4 mb-8">
             <h2

@@ -62,7 +62,7 @@ export default function About() {
           </div>
           <div className="lg:col-span-5">
             <div className="panel clip-blade-sm p-4" data-testid="about-real-images">
-              <div className="h-64 bg-background/70 border border-border/20 flex items-center justify-center overflow-hidden">
+              <div className="h-64 bg-background/70 border border-border/40 flex items-center justify-center overflow-hidden">
                 <img src="/brand/pattern.png" alt="" className="w-full h-full object-cover opacity-20 contrast-125 saturate-[0.85]" />
                 <span className="absolute text-xs uppercase tracking-widest text-muted-foreground">Photos réelles — entraînements, LAN, coulisses</span>
               </div>
@@ -79,7 +79,7 @@ export default function About() {
       </section>
 
       {/* Valeurs */}
-      <section className="border-y border-border/25 bg-background/70" data-testid="about-values">
+      <section className="border-y border-border/50 bg-background/70" data-testid="about-values">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16">
           <h2 className="eyebrow mb-8">{t("about.values.title")}</h2>
           <div className="grid sm:grid-cols-3 gap-6">
@@ -104,7 +104,7 @@ export default function About() {
       </section>
 
       {/* Bureau */}
-      <section className="border-t border-border/25 bg-background/70" data-testid="about-bureau">
+      <section className="border-t border-border/50 bg-background/70" data-testid="about-bureau">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16">
           <h2 className="eyebrow mb-8">{t("about.bureau.title")}</h2>
           {bureau === null ? (

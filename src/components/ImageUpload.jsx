@@ -88,7 +88,7 @@ export const ImageUpload = ({
             : configured ? "cursor-pointer"
             : "cursor-not-allowed opacity-60"
         } ${
-          dragOver ? "border-primary bg-primary/10" : "border-border/35 bg-background/70 hover:border-primary/60"
+          dragOver ? "border-primary bg-primary/10" : "border-border/70 bg-background/70 hover:border-primary/60"
         } focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary`}
         data-testid={`${testId}-dropzone`}
       >
@@ -129,14 +129,14 @@ export const ImageUpload = ({
       </div>
 
       {value && (
-        <div className="relative border border-border/25 bg-background/70 p-2" data-testid={`${testId}-preview`}>
+        <div className="relative border border-border/50 bg-background/70 p-2" data-testid={`${testId}-preview`}>
           <img src={value} alt={label || t("upload.preview")} className="h-28 object-cover w-full" />
           <button
             type="button"
             onClick={() => onChange("")}
             aria-label={t("common.delete")}
             data-testid={`${testId}-clear`}
-            className="absolute top-1 right-1 bg-background/90 border border-border/35 text-foreground/70 p-1 hover:text-red-300 hover:border-red-300/50"
+            className="absolute top-1 right-1 bg-background/90 border border-border/70 text-foreground/70 p-1 hover:text-red-300 hover:border-red-300/50"
           >
             <X size={12} />
           </button>

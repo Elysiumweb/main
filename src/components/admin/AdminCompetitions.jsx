@@ -7,7 +7,7 @@ import { useLang } from "../../lib/i18n";
 import { StandingsCsvImport } from "./StandingsCsvImport";
 import { sortStandingsRows } from "../../lib/standingsCsv";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const STATUSES = ["upcoming", "ongoing", "finished"];
 const EMPTY = { name: "", officialUrl: "", season: "", status: "upcoming", position: "", notes: "", standings: [], order: "" };
 
@@ -170,7 +170,7 @@ export const AdminCompetitions = () => {
         <input value={form.officialUrl} onChange={set("officialUrl")} placeholder={t("admin.competitions.link")} type="url" className={inputCls} data-testid="admin-competition-link" />
         <input value={form.notes} onChange={set("notes")} placeholder={t("admin.competitions.notes")} className={inputCls} data-testid="admin-competition-notes" />
 
-        <div className="border-t border-border/25 pt-4 mt-2" data-testid="admin-competition-standings">
+        <div className="border-t border-border/50 pt-4 mt-2" data-testid="admin-competition-standings">
           <div className="flex items-center justify-between mb-2">
             <p className="text-xs uppercase tracking-[0.25em] text-primary">Classement détaillé (équipes, J, V, N, D, Pts, +/-)</p>
             <button type="button" onClick={addStanding} className="text-xs border border-primary/40 text-primary px-3 py-1 hover:bg-primary/10">+ Équipe</button>
@@ -185,13 +185,13 @@ export const AdminCompetitions = () => {
           <div className="space-y-2 max-h-[320px] overflow-auto pr-1">
             {(form.standings||[]).map((s,idx)=>(
               <div key={idx} className="grid grid-cols-12 gap-1 items-center">
-                <input value={s.team} onChange={e=>updateStanding(idx,"team",e.target.value)} placeholder="Équipe" className="col-span-4 bg-background border border-border/35 px-2 py-1.5 text-xs text-foreground" />
-                <input value={s.played} onChange={e=>updateStanding(idx,"played",e.target.value)} placeholder="J" type="number" className="col-span-1 bg-background border border-border/35 px-1 py-1.5 text-xs text-foreground" />
-                <input value={s.wins} onChange={e=>updateStanding(idx,"wins",e.target.value)} placeholder="V" type="number" className="col-span-1 bg-background border border-border/35 px-1 py-1.5 text-xs text-foreground" />
-                <input value={s.draws} onChange={e=>updateStanding(idx,"draws",e.target.value)} placeholder="N" type="number" className="col-span-1 bg-background border border-border/35 px-1 py-1.5 text-xs text-foreground" />
-                <input value={s.losses} onChange={e=>updateStanding(idx,"losses",e.target.value)} placeholder="D" type="number" className="col-span-1 bg-background border border-border/35 px-1 py-1.5 text-xs text-foreground" />
-                <input value={s.points} onChange={e=>updateStanding(idx,"points",e.target.value)} placeholder="Pts" type="number" className="col-span-2 bg-background border border-border/35 px-1 py-1.5 text-xs text-foreground" />
-                <input value={s.diff} onChange={e=>updateStanding(idx,"diff",e.target.value)} placeholder="+/-" className="col-span-1 bg-background border border-border/35 px-1 py-1.5 text-xs text-foreground" />
+                <input value={s.team} onChange={e=>updateStanding(idx,"team",e.target.value)} placeholder="Équipe" className="col-span-4 bg-background border border-border/70 px-2 py-1.5 text-xs text-foreground" />
+                <input value={s.played} onChange={e=>updateStanding(idx,"played",e.target.value)} placeholder="J" type="number" className="col-span-1 bg-background border border-border/70 px-1 py-1.5 text-xs text-foreground" />
+                <input value={s.wins} onChange={e=>updateStanding(idx,"wins",e.target.value)} placeholder="V" type="number" className="col-span-1 bg-background border border-border/70 px-1 py-1.5 text-xs text-foreground" />
+                <input value={s.draws} onChange={e=>updateStanding(idx,"draws",e.target.value)} placeholder="N" type="number" className="col-span-1 bg-background border border-border/70 px-1 py-1.5 text-xs text-foreground" />
+                <input value={s.losses} onChange={e=>updateStanding(idx,"losses",e.target.value)} placeholder="D" type="number" className="col-span-1 bg-background border border-border/70 px-1 py-1.5 text-xs text-foreground" />
+                <input value={s.points} onChange={e=>updateStanding(idx,"points",e.target.value)} placeholder="Pts" type="number" className="col-span-2 bg-background border border-border/70 px-1 py-1.5 text-xs text-foreground" />
+                <input value={s.diff} onChange={e=>updateStanding(idx,"diff",e.target.value)} placeholder="+/-" className="col-span-1 bg-background border border-border/70 px-1 py-1.5 text-xs text-foreground" />
                 <button type="button" onClick={()=>removeStanding(idx)} className="col-span-1 text-red-400 text-xs">✕</button>
               </div>
             ))}
@@ -200,7 +200,7 @@ export const AdminCompetitions = () => {
 
         <div className="flex gap-3">
           <button type="submit" data-testid="admin-competition-submit"
-            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
             {t("notes.save")}
           </button>
           {editId && (
@@ -218,13 +218,13 @@ export const AdminCompetitions = () => {
         )}
         {items.length === 0 && <p className="text-muted-foreground">{t("competitions.empty")}</p>}
         {items.map((c, idx) => (
-          <div key={c.id} className="flex items-center gap-3 panel clip-blade-sm px-3 py-3 group hover:border-border/35 transition-colors" data-testid={`admin-competition-row-${c.id}`}>
+          <div key={c.id} className="flex items-center gap-3 panel clip-blade-sm px-3 py-3 group hover:border-border/70 transition-colors" data-testid={`admin-competition-row-${c.id}`}>
             {/* Numéro d'ordre + drag handle visuel */}
             <div className="flex items-center gap-2 shrink-0">
-              <span className="hidden sm:flex items-center justify-center w-7 h-7 bg-background border border-border/25 text-xs font-display font-bold text-primary" title={`${t("admin.competitions.order")} : ${idx + 1}`}>
+              <span className="hidden sm:flex items-center justify-center w-7 h-7 bg-background border border-border/50 text-xs font-display font-bold text-primary" title={`${t("admin.competitions.order")} : ${idx + 1}`}>
                 #{idx + 1}
               </span>
-              <span className="sm:hidden w-6 h-6 flex items-center justify-center bg-background border border-border/25 text-xs font-bold text-primary">#{idx + 1}</span>
+              <span className="sm:hidden w-6 h-6 flex items-center justify-center bg-background border border-border/50 text-xs font-bold text-primary">#{idx + 1}</span>
             </div>
 
             {/* Boutons ↑ ↓ */}
@@ -236,7 +236,7 @@ export const AdminCompetitions = () => {
                 aria-label={`${t("admin.competitions.moveUp")} ${c.name}`}
                 title={t("admin.competitions.moveUp")}
                 data-testid={`admin-competition-up-${c.id}`}
-                className="w-7 h-6 flex items-center justify-center border border-border/30 text-foreground/60 hover:text-primary hover:border-primary/50 disabled:opacity-25 disabled:cursor-not-allowed disabled:hover:text-foreground/30 disabled:hover:border-border/30 transition-colors"
+                className="w-7 h-6 flex items-center justify-center border border-border/60 text-foreground/60 hover:text-primary hover:border-primary/50 disabled:opacity-25 disabled:cursor-not-allowed disabled:hover:text-foreground/30 disabled:hover:border-border/60 transition-colors"
               >
                 <ChevronUp size={12} />
               </button>
@@ -247,13 +247,13 @@ export const AdminCompetitions = () => {
                 aria-label={`${t("admin.competitions.moveDown")} ${c.name}`}
                 title={t("admin.competitions.moveDown")}
                 data-testid={`admin-competition-down-${c.id}`}
-                className="w-7 h-6 flex items-center justify-center border border-border/30 text-foreground/60 hover:text-primary hover:border-primary/50 disabled:opacity-25 disabled:cursor-not-allowed disabled:hover:text-foreground/30 disabled:hover:border-border/30 transition-colors"
+                className="w-7 h-6 flex items-center justify-center border border-border/60 text-foreground/60 hover:text-primary hover:border-primary/50 disabled:opacity-25 disabled:cursor-not-allowed disabled:hover:text-foreground/30 disabled:hover:border-border/60 transition-colors"
               >
                 <ChevronDown size={12} />
               </button>
             </div>
 
-            <span className={`hidden sm:inline-flex text-xs uppercase tracking-widest border px-1.5 py-0.5 shrink-0 ${c.status === "ongoing" ? "border-emerald-300/40 text-emerald-300" : c.status === "upcoming" ? "border-sky-300/40 text-sky-300" : "border-border/35 text-muted-foreground"}`}>
+            <span className={`hidden sm:inline-flex text-xs uppercase tracking-widest border px-1.5 py-0.5 shrink-0 ${c.status === "ongoing" ? "border-emerald-300/40 text-emerald-300" : c.status === "upcoming" ? "border-sky-300/40 text-sky-300" : "border-border/70 text-muted-foreground"}`}>
               {t(`competitions.status.${c.status}`)}
             </span>
             <div className="flex-1 min-w-0">

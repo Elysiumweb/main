@@ -10,7 +10,7 @@ import { GAMES } from "../../lib/constants";
 import { createNotification } from "../../lib/notify";
 import { ConfirmAction } from "../ConfirmAction";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 
 const LEVEL_CLS = {
   info: "border-primary/40 text-primary",
@@ -195,7 +195,7 @@ export const AdminAnnouncements = () => {
           {tx("ann.field.active")}
         </label>
         <button type="submit" disabled={sending} data-testid="admin-announcement-submit"
-          className="inline-flex items-center gap-2 bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow disabled:opacity-60">
+          className="inline-flex items-center gap-2 bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow disabled:opacity-60">
           <Send size={14} /> {tx("ann.publish")}
         </button>
       </form>
@@ -221,7 +221,7 @@ export const AdminAnnouncements = () => {
                       <span className={`text-[10px] uppercase tracking-widest border px-1.5 py-0.5 ${
                         status === "active" ? "border-emerald-400/40 text-emerald-300"
                           : status === "expired" ? "border-red-400/40 text-red-300"
-                            : "border-border/35 text-muted-foreground"
+                            : "border-border/70 text-muted-foreground"
                       }`}>{tx(`ann.status.${status}`)}</span>
                     </div>
                     <p className="text-sm text-muted-foreground mt-1 whitespace-pre-wrap">{item.body}</p>
@@ -234,7 +234,7 @@ export const AdminAnnouncements = () => {
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
                     <button type="button" onClick={() => toggleActive(item)} data-testid={`admin-announcement-toggle-${item.id}`}
-                      className={`text-[10px] uppercase tracking-widest border px-2 py-1 ${item.active ? "border-primary/50 text-primary" : "border-border/35 text-muted-foreground hover:text-foreground"}`}>
+                      className={`text-[10px] uppercase tracking-widest border px-2 py-1 ${item.active ? "border-primary/50 text-primary" : "border-border/70 text-muted-foreground hover:text-foreground"}`}>
                       {item.active ? tx("ann.status.active") : tx("ann.status.inactive")}
                     </button>
                     <ConfirmAction title={tx("ann.confirmTitle")} description={tx("ann.confirmDesc")}

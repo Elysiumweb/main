@@ -12,7 +12,7 @@ import { logAdminAction } from "../../lib/notify";
 import { ImageUpload } from "../ImageUpload";
 import { ConfirmAction } from "../ConfirmAction";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY = { title: "", category: "announcement", coverUrl: "", excerpt: "", content: "", featured: false };
 
 export const AdminArticles = () => {
@@ -105,7 +105,7 @@ export const AdminArticles = () => {
           <select value={form.category} onChange={set("category")} className={inputCls} data-testid="admin-article-category">
             {CATEGORIES.map((c) => <option key={c} value={c}>{t(`news.cat.${c}`)}</option>)}
           </select>
-          <label className="flex items-center gap-2 text-xs text-foreground/70 cursor-pointer border border-border/30 px-3 py-2.5 bg-background" title={t("admin.article.featuredHint")}>
+          <label className="flex items-center gap-2 text-xs text-foreground/70 cursor-pointer border border-border/60 px-3 py-2.5 bg-background" title={t("admin.article.featuredHint")}>
             <input type="checkbox" checked={form.featured} onChange={(e) => setForm((f) => ({ ...f, featured: e.target.checked }))}
               className="accent-primary h-4 w-4" data-testid="admin-article-featured" />
             <Star size={12} className={form.featured ? "text-primary fill-primary" : "text-muted-foreground"} aria-hidden="true" />
@@ -131,7 +131,7 @@ export const AdminArticles = () => {
         </div>
 
         {/* Onglets éditeur / aperçu markdown */}
-        <div className="flex items-center gap-1 border-b border-border/25 pb-2" role="tablist" aria-label={t("admin.article.title")}>
+        <div className="flex items-center gap-1 border-b border-border/50 pb-2" role="tablist" aria-label={t("admin.article.title")}>
           <button onClick={() => setEditorTab("write")} data-testid="admin-article-tab-write" role="tab" aria-selected={editorTab === "write"}
             className={`text-xs uppercase tracking-widest px-3 py-1.5 ${editorTab === "write" ? "text-primary border-b-2 border-primary" : "text-foreground/50 hover:text-foreground"}`}>
             {t("admin.article.write")}
@@ -152,11 +152,11 @@ export const AdminArticles = () => {
 
         <div className="flex gap-3 flex-wrap">
           <button onClick={() => save("draft")} data-testid="admin-article-draft-btn"
-            className="border border-border/40 text-foreground/70 text-xs uppercase tracking-widest px-5 py-3 hover:border-primary hover:text-primary transition-colors">
+            className="border border-border/80 text-foreground/70 text-xs uppercase tracking-widest px-5 py-3 hover:border-primary hover:text-primary transition-colors">
             {t("notes.draft")}
           </button>
           <button onClick={() => save("published")} data-testid="admin-article-publish-btn"
-            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-xs px-6 py-3 flex items-center gap-2 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+            className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-xs px-6 py-3 flex items-center gap-2 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
             <Send size={13} /> {t("admin.publish")}
           </button>
           {editId && (

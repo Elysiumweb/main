@@ -14,12 +14,12 @@ export const Footer = () => {
   const { t } = useLang();
   return (
     <footer
-      className="relative z-10 mt-24 border-t border-border/30 bg-background/80 backdrop-blur-xl overflow-hidden"
+      className="relative z-10 border-t border-border/40 bg-background/95 backdrop-blur-2xl overflow-hidden"
       data-testid="footer"
       aria-label={t("footer.ariaLabel")}
     >
       {/* Marquee — the motto of the design system, bilingual-safe and decorative */}
-      <div className="overflow-hidden border-b border-border/20 py-5 select-none" aria-hidden="true">
+      <div className="overflow-hidden border-b border-border/40 py-5 select-none" aria-hidden="true">
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-3xl font-black uppercase sm:text-5xl">
           {Array.from({ length: 8 }).map((_, i) => (
             <span key={i} className={i % 2 ? "text-outline" : "text-gold"}>
@@ -156,7 +156,7 @@ export const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="relative z-10 border-t border-border/20">
+      <div className="relative z-10 border-t border-border/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="font-label text-xs text-muted-foreground tracking-[0.18em] uppercase">
             © 2026 Elysium — {t("footer.rights")}

@@ -8,7 +8,7 @@ import { Mail, CheckCircle, AlertCircle } from "lucide-react";
 const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
 const inputCls =
-  "w-full bg-card border border-border/35 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary";
+  "w-full bg-card border border-border/70 px-4 py-3 text-sm text-foreground focus:outline-none focus:border-primary";
 
 export const NewsletterSignup = ({ compact = false }) => {
   const { t } = useLang();
@@ -102,7 +102,7 @@ export const NewsletterSignup = ({ compact = false }) => {
               disabled={status === "loading"}
               aria-describedby={status === "error" ? errorId : undefined}
               data-testid="newsletter-submit-btn"
-              className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-xs px-6 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow disabled:opacity-50 flex items-center gap-2 motion-reduce:transition-none"
+              className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-xs px-6 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow disabled:opacity-50 flex items-center gap-2 motion-reduce:transition-none"
             >
               <Mail size={14} aria-hidden="true" /> {t("newsletter.submit")}
             </button>
@@ -140,7 +140,7 @@ export const NewsletterSignup = ({ compact = false }) => {
 
   return (
     <div className="min-h-[70vh] bg-background">
-      <section className="relative border-b border-border/25 overflow-hidden">
+      <section className="relative border-b border-border/50 overflow-hidden">
         <div className="pattern-overlay" />
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-20 relative">
           <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-foreground uppercase" data-testid="newsletter-title">{t("newsletter.title")}</h1>
@@ -208,7 +208,7 @@ export const NewsletterSignup = ({ compact = false }) => {
               type="submit"
               disabled={status === "loading"}
               data-testid="newsletter-page-submit"
-              className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-4 flex items-center gap-2 hover:shadow-[0_0_24px_oklch(0.84 0.095 98/0.45)] transition-shadow disabled:opacity-50 motion-reduce:transition-none"
+              className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-4 flex items-center gap-2 hover:shadow-[0_0_24px_oklch(0.83 0.125 90/0.45)] transition-shadow disabled:opacity-50 motion-reduce:transition-none"
             >
               <Mail size={16} aria-hidden="true" /> {t("newsletter.submit")}
             </button>
@@ -216,7 +216,7 @@ export const NewsletterSignup = ({ compact = false }) => {
         )}
 
         {/* Unsubscribe section */}
-        <div className="mt-16 pt-8 border-t border-border/25">
+        <div className="mt-16 pt-8 border-t border-border/50">
           <UnsubscribeForm />
         </div>
       </section>
@@ -279,13 +279,13 @@ const UnsubscribeForm = () => {
             aria-invalid={status === "error"}
             aria-describedby={status === "error" ? errorId : undefined}
             data-testid="unsubscribe-email-input"
-            className="flex-1 bg-card border border-border/35 px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground"
+            className="flex-1 bg-card border border-border/70 px-4 py-2.5 text-sm text-foreground focus:outline-none focus:border-primary placeholder:text-muted-foreground"
           />
           <button
             type="submit"
             disabled={status === "loading"}
             data-testid="unsubscribe-submit"
-            className="border border-border/35 text-muted-foreground text-xs uppercase tracking-widest px-4 py-2.5 hover:border-red-300 hover:text-red-300 transition-colors disabled:opacity-50 motion-reduce:transition-none focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            className="border border-border/70 text-muted-foreground text-xs uppercase tracking-widest px-4 py-2.5 hover:border-red-300 hover:text-red-300 transition-colors disabled:opacity-50 motion-reduce:transition-none focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
           >
             {t("newsletter.unsubscribe.submit")}
           </button>

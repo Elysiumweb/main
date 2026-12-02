@@ -10,7 +10,7 @@ import { ConfirmAction } from "../ConfirmAction";
 import { isHttpUrl, isImageValue } from "../../lib/validation";
 import { ANALYTICS_EVENTS, trackEvent } from "../../lib/analytics";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY = {
   type: "photo", title: "", url: "", thumbnail: "", game: "EVA",
   playerTag: "", event: "", folder: "", tags: "", matchId: "", articleId: "",
@@ -225,7 +225,7 @@ export const AdminMedia = () => {
         </div>
 
         <button type="submit" data-testid="admin-media-submit"
-          className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+          className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
           {editId ? t("common.save") : t("notes.save")}
         </button>
       </form>
@@ -263,7 +263,7 @@ export const AdminMedia = () => {
                   {(m.tags || []).length > 0 && (
                     <div className="flex flex-wrap gap-1 mt-1">
                       {m.tags.map((tag) => (
-                        <span key={tag} className="text-[10px] uppercase tracking-widest border border-border/30 text-muted-foreground px-1.5 py-0.5">#{tag}</span>
+                        <span key={tag} className="text-[10px] uppercase tracking-widest border border-border/60 text-muted-foreground px-1.5 py-0.5">#{tag}</span>
                       ))}
                     </div>
                   )}

@@ -39,7 +39,7 @@ const renderInline = (text, keyPrefix = "i") => {
     }
     if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
       return (
-        <code key={key} className="bg-primary/10 border border-border/25 px-1.5 py-0.5 text-[0.9em] text-primary">
+        <code key={key} className="bg-primary/10 border border-border/50 px-1.5 py-0.5 text-[0.9em] text-primary">
           {part.slice(1, -1)}
         </code>
       );
@@ -56,7 +56,7 @@ const renderInline = (text, keyPrefix = "i") => {
             title={title}
             loading="lazy"
             decoding="async"
-            className="max-w-full h-auto my-4 border border-border/25"
+            className="max-w-full h-auto my-4 border border-border/50"
           />
         );
       }
@@ -236,25 +236,25 @@ export const Markdown = ({ source, className = "" }) => {
             );
           case "code":
             return (
-              <pre key={key} className="bg-background/70 border border-border/25 p-4 my-4 overflow-x-auto text-sm text-foreground/90">
+              <pre key={key} className="bg-background/70 border border-border/50 p-4 my-4 overflow-x-auto text-sm text-foreground/90">
                 <code>{block.text}</code>
               </pre>
             );
           case "table": {
             const { header, body } = parseTable(block.rows);
             return (
-              <div key={key} className="overflow-x-auto my-5 border border-border/25">
+              <div key={key} className="overflow-x-auto my-5 border border-border/50">
                 <table className="w-full text-sm">
                   {header.some(Boolean) && (
                     <thead>
-                      <tr className="border-b border-border/30 bg-primary/5">
+                      <tr className="border-b border-border/60 bg-primary/5">
                         {header.map((h, hi) => <th key={hi} className="px-3 py-2 text-left text-primary font-display uppercase tracking-wider text-xs">{renderInline(h, `${key}-th-${hi}`)}</th>)}
                       </tr>
                     </thead>
                   )}
                   <tbody>
                     {body.map((row, ri) => (
-                      <tr key={ri} className="border-b border-border/20 last:border-0">
+                      <tr key={ri} className="border-b border-border/40 last:border-0">
                         {row.map((cell, ci) => <td key={ci} className="px-3 py-2 text-muted-foreground">{renderInline(cell, `${key}-td-${ri}-${ci}`)}</td>)}
                       </tr>
                     ))}
@@ -264,7 +264,7 @@ export const Markdown = ({ source, className = "" }) => {
             );
           }
           case "hr":
-            return <hr key={key} className="border-border/25 my-8" />;
+            return <hr key={key} className="border-border/50 my-8" />;
           default:
             return null;
         }

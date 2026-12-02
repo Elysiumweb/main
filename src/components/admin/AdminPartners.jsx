@@ -54,7 +54,7 @@ import {
  * ------------------------------------------------------------------------- */
 
 const inputCls =
-  "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+  "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const labelCls = "text-xs uppercase tracking-[0.2em] text-foreground/60 block mb-2";
 
 const EMPTY = {
@@ -336,7 +336,7 @@ export const AdminPartners = () => {
             </div>
           </div>
 
-          <label className="flex items-center gap-3 border border-border/25 bg-background px-3 py-2.5 cursor-pointer">
+          <label className="flex items-center gap-3 border border-border/50 bg-background px-3 py-2.5 cursor-pointer">
             <input
               type="checkbox"
               checked={form.active}
@@ -403,7 +403,7 @@ export const AdminPartners = () => {
             </p>
             {showPreview && descriptionLength > 0 && (
               <div
-                className="mt-3 border border-border/25 bg-background/70 p-4 text-sm text-muted-foreground"
+                className="mt-3 border border-border/50 bg-background/70 p-4 text-sm text-muted-foreground"
                 data-testid="admin-partner-description-preview"
               >
                 <p className="text-[10px] uppercase tracking-[0.25em] text-primary mb-3">
@@ -462,7 +462,7 @@ export const AdminPartners = () => {
             <button
               type="submit"
               data-testid="admin-partner-submit"
-              className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow inline-flex items-center gap-2"
+              className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow inline-flex items-center gap-2"
             >
               {editId ? <Pencil size={14} aria-hidden="true" /> : <Plus size={14} aria-hidden="true" />}
               {editId ? tx("partnerAdmin.save") : tx("partnerAdmin.create")}
@@ -472,7 +472,7 @@ export const AdminPartners = () => {
                 type="button"
                 onClick={reset}
                 data-testid="admin-partner-cancel"
-                className="border border-border/40 text-foreground/70 text-xs uppercase tracking-widest px-5"
+                className="border border-border/80 text-foreground/70 text-xs uppercase tracking-widest px-5"
               >
                 {t("common.cancel")}
               </button>
@@ -511,7 +511,7 @@ export const AdminPartners = () => {
                 className="flex items-start gap-4 panel clip-blade-sm px-4 py-3"
                 data-testid={`admin-partner-row-${partner.id}`}
               >
-                <div className="w-14 h-14 shrink-0 border border-border/25 bg-background/70 flex items-center justify-center overflow-hidden">
+                <div className="w-14 h-14 shrink-0 border border-border/50 bg-background/70 flex items-center justify-center overflow-hidden">
                   {logo ? (
                     <img src={logo} alt="" className="w-full h-full object-contain" />
                   ) : (
@@ -524,14 +524,14 @@ export const AdminPartners = () => {
                     <span className="text-xs text-muted-foreground">/{partnerSlug(partner)}</span>
                   </p>
                   <div className="flex flex-wrap items-center gap-2 mt-1">
-                    <span className="text-[10px] uppercase tracking-widest border border-border/30 px-2 py-0.5 text-muted-foreground">
+                    <span className="text-[10px] uppercase tracking-widest border border-border/60 px-2 py-0.5 text-muted-foreground">
                       {t(`partners.tiers.${partnerTier(partner)}`)}
                     </span>
                     <span
                       className={`text-[10px] uppercase tracking-widest border px-2 py-0.5 ${
                         active
                           ? "text-emerald-300 border-emerald-300/40"
-                          : "text-muted-foreground border-border/30"
+                          : "text-muted-foreground border-border/60"
                       }`}
                     >
                       {active ? tx("partnerAdmin.visible") : tx("partnerAdmin.hidden")}

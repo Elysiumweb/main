@@ -16,7 +16,7 @@ import {
   unlinkPlayersOutsideSide,
 } from "../../lib/rocketLeagueReplay";
 
-const selectCls = "bg-background border border-border/35 px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary max-w-[160px]";
+const selectCls = "bg-background border border-border/70 px-2 py-1.5 text-xs text-foreground focus:outline-none focus:border-primary max-w-[160px]";
 const SIDE_STYLES = {
   blue: "border-sky-400 text-sky-200 bg-sky-500/10",
   orange: "border-orange-400 text-orange-200 bg-orange-500/10",
@@ -24,7 +24,7 @@ const SIDE_STYLES = {
 const RESULT_STYLES = {
   W: "text-emerald-300 border-emerald-300/50",
   L: "text-red-300 border-red-300/50",
-  D: "text-muted-foreground border-border/35",
+  D: "text-muted-foreground border-border/70",
 };
 const RESULT_LABELS = { W: "Victoire", L: "Défaite", D: "Égalité" };
 
@@ -136,7 +136,7 @@ export function AdminReplayImport({ games = [], side = "", members = [], onChang
                   aria-checked={side === s}
                   onClick={() => chooseSide(s)}
                   data-testid={`admin-replay-side-${s}`}
-                  className={`flex-1 border px-3 py-2 text-xs uppercase tracking-widest transition-colors ${side === s ? SIDE_STYLES[s] : "border-border/30 text-foreground/50 hover:text-foreground"}`}
+                  className={`flex-1 border px-3 py-2 text-xs uppercase tracking-widest transition-colors ${side === s ? SIDE_STYLES[s] : "border-border/60 text-foreground/50 hover:text-foreground"}`}
                 >
                   {REPLAY_SIDE_LABELS[s]}
                 </button>
@@ -189,10 +189,10 @@ export function AdminReplayImport({ games = [], side = "", members = [], onChang
               <p className="text-xs text-muted-foreground mb-3">
                 Associez chaque joueur du replay à un joueur du site. Le lien s'applique à toutes les games.
               </p>
-              <div className="overflow-x-auto border border-border/30">
+              <div className="overflow-x-auto border border-border/60">
                 <table className="w-full text-xs">
                   <thead>
-                    <tr className="border-b border-border/25 text-left uppercase tracking-widest text-[10px] text-muted-foreground">
+                    <tr className="border-b border-border/50 text-left uppercase tracking-widest text-[10px] text-muted-foreground">
                       <th className="px-2 py-2">Pseudo replay</th>
                       <th className="px-2 py-2 text-right">Games</th>
                       <th className="px-2 py-2 text-right">Buts</th>
@@ -206,7 +206,7 @@ export function AdminReplayImport({ games = [], side = "", members = [], onChang
                   </thead>
                   <tbody>
                     {players.map((p, index) => (
-                      <tr key={p.key} className="border-b border-border/20" data-testid={`admin-replay-player-${index}`}>
+                      <tr key={p.key} className="border-b border-border/40" data-testid={`admin-replay-player-${index}`}>
                         <td className="px-2 py-2 text-foreground font-semibold">{p.name || "—"}</td>
                         <td className="px-2 py-2 text-right text-muted-foreground">{p.games}</td>
                         <td className="px-2 py-2 text-right text-foreground" data-testid={`admin-replay-player-goals-${index}`}>{p.goals}</td>
@@ -246,7 +246,7 @@ export function AdminReplayImport({ games = [], side = "", members = [], onChang
               // Le MVP est recalculé pour les replays enregistrés avant cette version.
               const gameMvp = summary?.mvp || replayGameMvp(game);
               return (
-                <details key={game.replayId} className="border border-border/30 bg-background" data-testid={`admin-replay-game-${gi + 1}`}>
+                <details key={game.replayId} className="border border-border/60 bg-background" data-testid={`admin-replay-game-${gi + 1}`}>
                   <summary className="flex flex-wrap items-center gap-3 px-3 py-2 cursor-pointer text-xs text-foreground">
                     <span className="font-display uppercase tracking-widest text-primary">{label}</span>
                     <span className="text-muted-foreground">{game.map || "Carte inconnue"}</span>
@@ -276,7 +276,7 @@ export function AdminReplayImport({ games = [], side = "", members = [], onChang
                     {game.hasStats ? (
                       <table className="w-full text-xs mt-2">
                         <thead>
-                          <tr className="border-b border-border/25 text-left uppercase tracking-widest text-[10px] text-muted-foreground">
+                          <tr className="border-b border-border/50 text-left uppercase tracking-widest text-[10px] text-muted-foreground">
                             <th className="py-2 pr-2">Équipe</th>
                             <th className="py-2 pr-2">Joueur</th>
                             <th className="py-2 pr-2 text-right">Buts</th>
@@ -292,7 +292,7 @@ export function AdminReplayImport({ games = [], side = "", members = [], onChang
                             const isOurs = side && p.side === side;
                             const isMvp = p.mvp === true || (!!gameMvp && gameMvp.key === replayPlayerKey(p));
                             return (
-                              <tr key={`${p.name}-${pi}`} className={`border-b border-border/20 ${isOurs ? "text-foreground" : "text-foreground/60"}`}>
+                              <tr key={`${p.name}-${pi}`} className={`border-b border-border/40 ${isOurs ? "text-foreground" : "text-foreground/60"}`}>
                                 <td className="py-1.5 pr-2">
                                   <span className={p.side === "blue" ? "text-sky-200" : "text-orange-200"}>
                                     {p.side === "blue" ? "Bleu" : "Orange"}

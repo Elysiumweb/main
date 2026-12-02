@@ -5,18 +5,15 @@ import { ImageWithFallback } from "../components/ImageWithFallback";
 import { useLang } from "../lib/i18n";
 import { ANALYTICS_EVENTS, trackEvent } from "../lib/analytics";
 
-const PRODUCT_URL = "https://eliminate.fr/elysium";
-const PRODUCT_IMAGE = "https://i.ibb.co/ZR8f8kCd/13.jpg";
-const SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"];
+import {
+  PRODUCT_URL,
+  PRODUCT_IMAGE,
+  WARMERS_URL,
+  WARMERS_IMAGE,
+  WARMERS_PRICES,
+} from "../lib/shopProducts";
 
-const WARMERS_URL = "https://eliminate.fr/produit/elysium-manchette-2026/";
-const WARMERS_IMAGE = "https://i.ibb.co/tShCYSk/12.jpg";
-/* Les deux quantités sont proposées sur la même fiche eliminate.fr : le choix se
-   fait chez le marchand, le site affiche donc les deux prix sans sélecteur. */
-const WARMERS_PRICES = [
-  { id: "single", labelKey: "shop.manchettes.single", price: "19,90 €" },
-  { id: "pair", labelKey: "shop.manchettes.pair", price: "29,90 €" },
-];
+const SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"];
 
 /** Carte produit : visuel à gauche, arguments et achat à droite. */
 const ProductCard = ({ id, alt, badge, children }) => (
@@ -51,7 +48,7 @@ export default function Shop() {
         rel="noopener noreferrer"
         onClick={() => trackPurchaseClick(source, product)}
         data-testid={testId}
-        className="clip-blade-sm mt-9 min-h-[52px] inline-flex items-center justify-center gap-3 bg-gold text-primary-foreground px-6 py-4 font-display font-black text-xs uppercase tracking-[0.22em] hover:bg-primary-glow hover:shadow-[0_0_24px_oklch(0.84 0.095 98/0.3)] transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground"
+        className="clip-blade-sm mt-9 min-h-[52px] inline-flex items-center justify-center gap-3 bg-gold text-primary-foreground px-6 py-4 font-display font-black text-xs uppercase tracking-[0.22em] hover:bg-primary-glow hover:shadow-[0_0_24px_oklch(0.83 0.125 90/0.3)] transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-foreground"
         aria-label={`${label} — ${t("common.opensInNewTab")}`}
       >
         {label} <ExternalLink size={16} aria-hidden="true" />
@@ -62,7 +59,7 @@ export default function Shop() {
 
   return (
     <div className="min-h-[70vh] bg-transparent">
-      <section className="relative overflow-hidden border-b border-border/25">
+      <section className="relative overflow-hidden border-b border-border/50">
         <div className="pattern-overlay" />
         <div className="absolute -right-20 top-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none" aria-hidden="true">
           <img src="/brand/logo-icon-gold.png" alt="" className="w-[440px] sm:w-[620px] max-w-none" />
@@ -99,7 +96,7 @@ export default function Shop() {
             <p className="text-xs font-display uppercase tracking-[0.3em] text-muted-foreground mb-3">{t("shop.sizes")}</p>
             <div className="flex flex-wrap gap-2" aria-label={SIZES.join(", ")}>
               {SIZES.map((size) => (
-                <span key={size} className="clip-blade-sm min-w-10 h-10 px-2 border border-border/30 flex items-center justify-center font-label text-xs font-semibold text-foreground">
+                <span key={size} className="clip-blade-sm min-w-10 h-10 px-2 border border-border/60 flex items-center justify-center font-label text-xs font-semibold text-foreground">
                   {size}
                 </span>
               ))}
@@ -128,7 +125,7 @@ export default function Shop() {
 
           <div className="grid grid-cols-2 gap-3 mt-8" role="list" aria-label={t("shop.manchettes.prices")}>
             {WARMERS_PRICES.map((o) => (
-              <div key={o.id} role="listitem" className="clip-blade-sm border border-border/30 bg-background/40 p-4 flex flex-col gap-1" data-testid={`shop-price-${o.id}`}>
+              <div key={o.id} role="listitem" className="clip-blade-sm border border-border/60 bg-background/40 p-4 flex flex-col gap-1" data-testid={`shop-price-${o.id}`}>
                 <span className="text-[10px] font-display uppercase tracking-[0.25em] text-muted-foreground">{t(o.labelKey)}</span>
                 <span className="font-display font-black text-2xl text-primary">{o.price}</span>
               </div>

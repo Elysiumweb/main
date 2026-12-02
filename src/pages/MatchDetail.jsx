@@ -23,7 +23,7 @@ const OpponentLogo = ({ src, name, className = "" }) => {
   if (!src || err) {
     const initials = safeName.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]?.toUpperCase()||"").join("")||"?";
     return (
-      <div role="img" aria-label={`${t("a11y.opponentLogoFallback")} : ${safeName}`} className={`${className} flex items-center justify-center border border-border/30 bg-background/70 text-muted-foreground font-display tracking-widest text-xs uppercase select-none`}>
+      <div role="img" aria-label={`${t("a11y.opponentLogoFallback")} : ${safeName}`} className={`${className} flex items-center justify-center border border-border/60 bg-background/70 text-muted-foreground font-display tracking-widest text-xs uppercase select-none`}>
         <span aria-hidden="true">{initials}</span>
       </div>
     );
@@ -44,7 +44,7 @@ const ResultBadge = ({ match, effectiveStatus, t }) => {
   if (upcoming) return <span className="text-xs font-display tracking-[0.3em] uppercase border px-2 py-0.5 text-sky-300 border-sky-300/40 flex items-center gap-1"><CalendarClock size={11} /> <span>{t("results.upcoming")}</span></span>;
   if (result === "win") return <span className="text-xs font-display tracking-[0.3em] uppercase border px-2 py-0.5 text-emerald-300 border-emerald-300/50 flex items-center gap-1"><Trophy size={11} /> <span>{t("results.win")}</span></span>;
   if (result === "loss") return <span className="text-xs font-display tracking-[0.3em] uppercase border px-2 py-0.5 text-red-300 border-red-300/50 flex items-center gap-1"><Skull size={11} /> <span>{t("results.loss")}</span></span>;
-  return <span className="text-xs font-display tracking-[0.3em] uppercase border px-2 py-0.5 text-muted-foreground border-border/40 flex items-center gap-1"><span>=</span><span>{t("results.draw")}</span></span>;
+  return <span className="text-xs font-display tracking-[0.3em] uppercase border px-2 py-0.5 text-muted-foreground border-border/80 flex items-center gap-1"><span>=</span><span>{t("results.draw")}</span></span>;
 };
 
 const slugify = (s) => String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80) || "adversaire";
@@ -185,7 +185,7 @@ export default function MatchDetail() {
           <PageBreadcrumb className="opacity-80" items={[{ label: t("results.title"), to: "/resultats" }, { label: `${teamName} vs ${match.opponentName}` }]} />
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <span className="text-xs font-display tracking-[0.3em] uppercase text-primary border border-primary/40 px-2 py-0.5">{match.game||"EVA"}</span>
-            {match.roster && <span className="text-xs font-display tracking-[0.25em] uppercase text-foreground/70 border border-border/30 px-2 py-0.5">{match.roster}</span>}
+            {match.roster && <span className="text-xs font-display tracking-[0.25em] uppercase text-foreground/70 border border-border/60 px-2 py-0.5">{match.roster}</span>}
             <ResultBadge match={match} effectiveStatus={effectiveStatus} t={t} />
             {match.competition && <span className="text-xs text-primary/80 uppercase tracking-wider">{match.competition}</span>}
           </div>
@@ -233,7 +233,7 @@ export default function MatchDetail() {
               )}
               {match.vodUrl && (
                 <a href={match.vodUrl} target="_blank" rel="noopener noreferrer" data-testid="match-detail-vod"
-                  className="text-xs uppercase tracking-widest flex items-center justify-center gap-2 border border-border/30 text-foreground/80 px-4 py-3 hover:border-primary/40 hover:text-primary">
+                  className="text-xs uppercase tracking-widest flex items-center justify-center gap-2 border border-border/60 text-foreground/80 px-4 py-3 hover:border-primary/40 hover:text-primary">
                   <Film size={14}/> {t("results.vod")}
                 </a>
               )}
@@ -246,7 +246,7 @@ export default function MatchDetail() {
               <h2 className="eyebrow mb-4 flex items-center gap-2"><MapIcon size={14}/> {t("results.maps")}</h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="text-xs uppercase tracking-widest text-muted-foreground border-b border-border/25">
+                  <thead className="text-xs uppercase tracking-widest text-muted-foreground border-b border-border/50">
                     <tr><th className="text-left py-2">Map / Manche</th><th className="text-center">Elysium</th><th className="text-center">Adversaire</th><th className="text-right">Résultat</th></tr>
                   </thead>
                   <tbody>
@@ -255,7 +255,7 @@ export default function MatchDetail() {
                       const themN = Number(m.scoreThem);
                       const win = !isNaN(usN) && !isNaN(themN) ? usN>themN : null;
                       return (
-                        <tr key={i} className="border-b border-border/20 last:border-0">
+                        <tr key={i} className="border-b border-border/40 last:border-0">
                           <td className="py-3 text-foreground">{m.name}</td>
                           <td className={`text-center font-bold ${win===true?"text-emerald-300": win===false?"text-red-300":"text-foreground"}`}>{m.scoreUs || "—"}</td>
                           <td className="text-center text-muted-foreground">{m.scoreThem || "—"}</td>
@@ -277,7 +277,7 @@ export default function MatchDetail() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
                     <caption className="sr-only">{t("stats.playerStats.sub")}</caption>
-                    <thead className="text-muted-foreground uppercase tracking-widest border-b border-border/25">
+                    <thead className="text-muted-foreground uppercase tracking-widest border-b border-border/50">
                       <tr>
                         <th scope="col" className="text-left py-2 pr-3">Joueur</th>
                         {PLAYER_STAT_KEYS.map((key) => <th key={key} scope="col" className="text-center px-2">{t(`stat.${key}`)}</th>)}
@@ -289,7 +289,7 @@ export default function MatchDetail() {
                         const mvpTimes = mvpCount(p.mvp);
                         const name = p.pseudo||found?.pseudo||"Joueur";
                         return (
-                          <tr key={p.playerId||idx} className="border-t border-border/20" data-testid={`match-detail-player-${p.playerId||idx}`}>
+                          <tr key={p.playerId||idx} className="border-t border-border/40" data-testid={`match-detail-player-${p.playerId||idx}`}>
                             <td className="py-2 pr-3 text-foreground font-semibold">
                               {found ? <Link to={`/equipe/${found.id}`} className="hover:text-primary hover:underline">{name}</Link> : name}
                             </td>
@@ -341,7 +341,7 @@ export default function MatchDetail() {
             <div className="panel clip-blade-sm p-6" data-testid="match-detail-opponent-link">
               <p className="eyebrow mb-3">Fiche adversaire</p>
               <Link to={`/adversaires/${opponentSlug}`} className="flex items-center gap-3 group">
-                <OpponentLogo src={match.opponentLogo} name={match.opponentName} className="h-10 w-10 border border-border/25" />
+                <OpponentLogo src={match.opponentLogo} name={match.opponentName} className="h-10 w-10 border border-border/50" />
                 <div>
                   <p className="text-sm text-foreground group-hover:text-primary">{match.opponentName}</p>
                   <p className="text-xs text-muted-foreground">Voir le bilan complet →</p>
@@ -350,7 +350,7 @@ export default function MatchDetail() {
             </div>
           )}
 
-          <div className="border border-border/25 bg-background/70 p-6" data-testid="match-detail-meta">
+          <div className="border border-border/50 bg-background/70 p-6" data-testid="match-detail-meta">
             <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-3">Détails</p>
             <ul className="text-xs text-muted-foreground space-y-2">
               <li>Date : <span className="text-foreground">{formattedDate}</span></li>

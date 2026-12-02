@@ -11,7 +11,7 @@ import { useRosters } from "../hooks/useRosters";
 import { ImageUpload } from "./ImageUpload";
 import { normalizeCareer } from "../lib/playerStats";
 
-const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/35 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
+const inputCls = "clip-blade-sm w-full bg-background/50 border border-border/70 px-3 py-2.5 text-sm text-foreground transition-colors focus:outline-none focus:border-primary";
 const EMPTY_CAREER = { club: "", role: "", period: "", achievements: "" };
 const EMPTY = { pseudo: "", game: "EVA", roster: "", ingameRole: "", status: "player", photo: "", bio: "", rank: "", mmr: "", palmares: "", equipment: "", arrivalDate: "", career: [], availableForMatch: false, recruitmentStatus: "closed", x: "", twitch: "", instagram: "", youtube: "", tiktok: "" };
 
@@ -213,7 +213,7 @@ export const PlayerCardEditor = () => {
           </div>
         </div>
         <button type="submit" disabled={busy} data-testid="profile-card-save-btn"
-          className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 disabled:opacity-50 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.4)] transition-shadow">
+          className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-sm px-8 py-3 disabled:opacity-50 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.4)] transition-shadow">
           {t("notes.save")}
         </button>
       </form>

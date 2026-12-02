@@ -107,7 +107,7 @@ export default function PlayerDetail() {
                     </span>
                   )}
                   {player.mmr && (
-                    <span className="text-xs uppercase tracking-[0.2em] text-foreground/70 border border-border/30 px-2.5 py-1">
+                    <span className="text-xs uppercase tracking-[0.2em] text-foreground/70 border border-border/60 px-2.5 py-1">
                       {t("playerpage.mmr")}: <span className="text-foreground font-bold">{player.mmr}</span>
                     </span>
                   )}
@@ -125,7 +125,7 @@ export default function PlayerDetail() {
                     className="text-foreground/50 hover:text-primary transition-colors"><SocialIcon name={k} size={20} /></a>
                 ))}
                 <button onClick={share} data-testid="player-share-btn"
-                  className="border border-border/40 text-foreground/70 text-xs uppercase tracking-widest px-4 py-2 flex items-center gap-2 hover:border-primary hover:text-primary transition-colors">
+                  className="border border-border/80 text-foreground/70 text-xs uppercase tracking-widest px-4 py-2 flex items-center gap-2 hover:border-primary hover:text-primary transition-colors">
                   <Share2 size={13} /> {t("playerpage.share")}
                 </button>
               </div>
@@ -164,7 +164,7 @@ export default function PlayerDetail() {
           <div className="mt-8 panel clip-blade-sm overflow-x-auto bg-card" data-testid="player-stats-by-match">
             <table className="w-full text-xs">
               <caption className="sr-only">Statistiques par match du joueur</caption>
-              <thead className="text-muted-foreground uppercase tracking-widest border-b border-border/25">
+              <thead className="text-muted-foreground uppercase tracking-widest border-b border-border/50">
                 <tr>
                   <th scope="col" className="text-left py-2 px-4">Match</th>
                   {PLAYER_STAT_KEYS.map((key) => <th key={key} scope="col" className="text-center px-2">{t(`stat.${key}`)}</th>)}
@@ -173,7 +173,7 @@ export default function PlayerDetail() {
               </thead>
               <tbody>
                 {playerStats.matches.slice(0, 10).map((performance) => (
-                  <tr key={performance.id} className="border-t border-border/20">
+                  <tr key={performance.id} className="border-t border-border/40">
                     <td className="py-2 px-4 text-foreground">
                       <Link to={`/resultats/${performance.id}`} className="hover:text-primary hover:underline">
                         {performance.opponentName || "Adversaire"}
@@ -201,7 +201,7 @@ export default function PlayerDetail() {
                 to={`/resultats/${performance.id}`}
                 title={`${performance.opponentName || "Adversaire"} · ${formatStatLine(performance)}${performance.mvp ? " · MVP" : ""}`}
                 data-testid={`player-recent-${performance.id}`}
-                className={`w-9 h-9 flex items-center justify-center border font-display font-bold text-sm ${performance.mvp ? "ring-1 ring-primary/60" : ""} ${performance.result === "W" ? "border-emerald-300/40 text-emerald-300 bg-emerald-300/5" : performance.result === "L" ? "border-red-300/40 text-red-300 bg-red-300/5" : "border-border/35 text-muted-foreground"}`}
+                className={`w-9 h-9 flex items-center justify-center border font-display font-bold text-sm ${performance.mvp ? "ring-1 ring-primary/60" : ""} ${performance.result === "W" ? "border-emerald-300/40 text-emerald-300 bg-emerald-300/5" : performance.result === "L" ? "border-red-300/40 text-red-300 bg-red-300/5" : "border-border/70 text-muted-foreground"}`}
               >
                 {performance.result}
                 {performance.mvp && <span className="sr-only"> MVP</span>}
@@ -234,7 +234,7 @@ export default function PlayerDetail() {
                 <Trophy size={16} className="text-primary" />
                 <h2 className="eyebrow">{t("playerpage.palmares")}</h2>
               </div>
-              <ul className="panel clip-blade-sm bg-card divide-y divide-border/20" data-testid="player-palmares">
+              <ul className="panel clip-blade-sm bg-card divide-y divide-border/40" data-testid="player-palmares">
                 {palmares.map((p, i) => (
                   <li key={i} className="flex justify-between px-5 py-3">
                     <span className="text-sm text-foreground/80">{p.label}</span>
@@ -250,7 +250,7 @@ export default function PlayerDetail() {
                 <BarChart3 size={16} className="text-primary" />
                 <h2 className="eyebrow">{t("playerpage.equipment")}</h2>
               </div>
-              <ul className="panel clip-blade-sm bg-card divide-y divide-border/20" data-testid="player-equipment">
+              <ul className="panel clip-blade-sm bg-card divide-y divide-border/40" data-testid="player-equipment">
                 {equipment.map((p, i) => (
                   <li key={i} className="flex justify-between px-5 py-3 gap-4">
                     <span className="text-sm text-foreground/60 shrink-0">{p.label}</span>
@@ -266,7 +266,7 @@ export default function PlayerDetail() {
                 <History size={16} className="text-primary" />
                 <h2 className="eyebrow">{t("playerpage.career")}</h2>
               </div>
-              <ul className="panel clip-blade-sm bg-card divide-y divide-border/20" data-testid="player-career">
+              <ul className="panel clip-blade-sm bg-card divide-y divide-border/40" data-testid="player-career">
                 {player.arrivalDate && (
                   <li className="flex justify-between px-5 py-3">
                     <span className="text-sm text-primary">{t("playerpage.arrival")}</span>

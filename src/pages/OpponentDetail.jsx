@@ -16,7 +16,7 @@ const OpponentLogo = ({ src, name, className="" }) => {
   const [err, setErr] = useState(false);
   if (!src || err) {
     const initials = (name||"?").split(/\s+/).slice(0,2).map(w=>w[0]?.toUpperCase()||"").join("")||"?";
-    return <div className={`${className} flex items-center justify-center border border-border/30 bg-background/70 text-muted-foreground text-xs`}>{initials}</div>;
+    return <div className={`${className} flex items-center justify-center border border-border/60 bg-background/70 text-muted-foreground text-xs`}>{initials}</div>;
   }
   return <img src={src} alt={`Logo ${name}`} onError={()=>setErr(true)} className={`${className} object-contain`} />;
 };
@@ -89,7 +89,7 @@ export default function OpponentDetail() {
             <div>
               <h1 className="font-display font-black text-4xl sm:text-5xl uppercase leading-[0.95] text-gold" data-testid="opponent-detail-title">{opponent.name}</h1>
               <div className="flex items-center gap-3 mt-3 text-xs text-muted-foreground">
-                {opponent.country && <span className="border border-border/30 px-2 py-0.5 uppercase tracking-widest">{opponent.country}</span>}
+                {opponent.country && <span className="border border-border/60 px-2 py-0.5 uppercase tracking-widest">{opponent.country}</span>}
                 {opponent.website && <a href={opponent.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary"><Globe size={12}/> Site officiel <ExternalLink size={10}/></a>}
                 {opponent.twitter && <a href={opponent.twitter} target="_blank" rel="noopener noreferrer" className="hover:text-primary">X / Twitter</a>}
               </div>
@@ -120,7 +120,7 @@ export default function OpponentDetail() {
             </ul>
             <Link to="/adversaires" className="mt-4 inline-flex text-xs uppercase tracking-widest text-primary hover:underline">← Tous les adversaires</Link>
           </div>
-          <div className="border border-border/25 bg-background/70 p-6">
+          <div className="border border-border/50 bg-background/70 p-6">
             <p className="text-xs text-muted-foreground leading-relaxed">Cette fiche est générée automatiquement à partir des matchs saisis. Les logos et informations enrichies peuvent être complétés depuis l'administration (collection <code>opponents</code>).</p>
           </div>
         </aside>

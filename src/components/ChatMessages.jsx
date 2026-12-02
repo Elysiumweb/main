@@ -231,7 +231,7 @@ export const ChatMessages = ({ path, channelId = "", testId = "chat", onSent = n
           const isEditing = editingId === m.id;
           return (
             <div key={m.id} className={`group flex ${mine ? "justify-end" : "justify-start"}`}>
-              <div className={`max-w-[75%] px-3 py-2 border relative ${mine ? "bg-primary/10 border-primary/40" : "bg-card border-border/25"}`}>
+              <div className={`max-w-[75%] px-3 py-2 border relative ${mine ? "bg-primary/10 border-primary/40" : "bg-card border-border/50"}`}>
                 <div className="flex items-baseline gap-2">
                   <span className="text-xs font-display font-bold text-primary">{m.name}</span>
                   {m.createdAt && <span className="text-xs text-muted-foreground">{fmtDate(m.createdAt)}</span>}
@@ -247,7 +247,7 @@ export const ChatMessages = ({ path, channelId = "", testId = "chat", onSent = n
                 {isEditing ? (
                   <div className="mt-1" data-testid={`msg-edit-form-${m.id}`}>
                     <textarea value={editText} onChange={(e) => setEditText(e.target.value)} rows={2} autoFocus
-                      className="w-full bg-background border border-border/35 px-2 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary resize-none" />
+                      className="w-full bg-background border border-border/70 px-2 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary resize-none" />
                     <div className="flex justify-end gap-2 mt-1.5">
                       <button onClick={cancelEdit} className="text-xs uppercase tracking-widest text-foreground/50 hover:text-foreground px-2 py-1">{t("chat.cancel")}</button>
                       <button onClick={() => saveEdit(m.id)} className="text-xs uppercase tracking-widest bg-gold text-primary-foreground px-2 py-1 font-bold flex items-center gap-1"><Check size={11} /> {t("chat.save")}</button>
@@ -258,7 +258,7 @@ export const ChatMessages = ({ path, channelId = "", testId = "chat", onSent = n
                     {m.text && <p className="text-sm text-foreground/90 whitespace-pre-wrap break-words">{renderText(m.text, members)}</p>}
                     {m.image && (
                       <a href={m.image} target="_blank" rel="noopener noreferrer" className="block mt-1" data-testid={`msg-image-${m.id}`}>
-                        <img src={m.image} alt="" className="max-h-60 max-w-full border border-border/25" />
+                        <img src={m.image} alt="" className="max-h-60 max-w-full border border-border/50" />
                       </a>
                     )}
                   </>
@@ -272,15 +272,15 @@ export const ChatMessages = ({ path, channelId = "", testId = "chat", onSent = n
 
       {/* Aperçu image avant envoi */}
       {pendingImage && (
-        <div className="px-3 py-2 border-t border-border/25 bg-card/70 flex items-center gap-3" data-testid={`${testId}-image-preview`}>
-          <img src={pendingImage} alt="" className="h-16 border border-border/25" />
+        <div className="px-3 py-2 border-t border-border/50 bg-card/70 flex items-center gap-3" data-testid={`${testId}-image-preview`}>
+          <img src={pendingImage} alt="" className="h-16 border border-border/50" />
           <button onClick={() => setPendingImage(null)} className="text-foreground/50 hover:text-red-400" aria-label={t("common.delete")}><X size={16} /></button>
         </div>
       )}
 
       {/* Liste d'autocomplétion @mention */}
       {mentionQuery && matchedMentions.length > 0 && (
-        <div className="mx-3 mb-1 border border-border/30 bg-card shadow-lg" data-testid={`${testId}-mention-list`}>
+        <div className="mx-3 mb-1 border border-border/60 bg-card shadow-lg" data-testid={`${testId}-mention-list`}>
           {matchedMentions.map((m, i) => (
             <button key={m.id} type="button" onMouseDown={(e) => { e.preventDefault(); insertMention(m); }}
               onMouseEnter={() => setMentionIndex(i)}
@@ -291,17 +291,17 @@ export const ChatMessages = ({ path, channelId = "", testId = "chat", onSent = n
         </div>
       )}
 
-      <form onSubmit={send} className="border-t border-border/25 p-3 flex gap-2 shrink-0 items-center">
+      <form onSubmit={send} className="border-t border-border/50 p-3 flex gap-2 shrink-0 items-center">
         <input ref={fileRef} type="file" accept="image/*" onChange={onFileChange} className="sr-only" data-testid={`${testId}-file-input`} />
         <button type="button" onClick={() => fileRef.current?.click()} title={t("chat.attach")} data-testid={`${testId}-attach-btn`}
-          className="p-2 text-foreground/50 hover:text-primary border border-border/30 hover:border-primary/50 transition-colors shrink-0">
+          className="p-2 text-foreground/50 hover:text-primary border border-border/60 hover:border-primary/50 transition-colors shrink-0">
           {uploading ? <Loader2 size={16} className="animate-spin" /> : <ImageIcon size={16} />}
         </button>
         <input ref={inputRef} value={text} onChange={onTextChange} onKeyDown={onTextKeyDown} placeholder={t("chat.placeholder")}
           data-testid={`${testId}-input`}
-          className="flex-1 bg-card border border-border/35 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary" />
+          className="flex-1 bg-card border border-border/70 px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary" />
         <button type="submit" disabled={uploading} data-testid={`${testId}-send-btn`}
-          className="bg-gold text-primary-foreground px-4 hover:shadow-[0_0_12px_oklch(0.84 0.095 98/0.4)] transition-shadow disabled:opacity-50">
+          className="bg-gold text-primary-foreground px-4 hover:shadow-[0_0_12px_oklch(0.83 0.125 90/0.4)] transition-shadow disabled:opacity-50">
           <Send size={16} />
         </button>
       </form>
@@ -319,7 +319,7 @@ export const ChatMessages = ({ path, channelId = "", testId = "chat", onSent = n
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2 sm:space-x-0">
-            <AlertDialogCancel className="bg-transparent border border-border/35 text-foreground/70 hover:bg-primary/5 hover:text-foreground uppercase tracking-widest text-xs px-5 py-2.5 rounded-none mt-0">
+            <AlertDialogCancel className="bg-transparent border border-border/70 text-foreground/70 hover:bg-primary/5 hover:text-foreground uppercase tracking-widest text-xs px-5 py-2.5 rounded-none mt-0">
               {t("common.cancel")}
             </AlertDialogCancel>
             <AlertDialogAction

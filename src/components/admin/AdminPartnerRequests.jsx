@@ -7,7 +7,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useLang } from "../../lib/i18n";
 import { logAdminAction } from "../../lib/notify";
 
-const inputCls = "bg-background border border-border/35 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
+const inputCls = "bg-background border border-border/70 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
 
 export const AdminPartnerRequests = () => {
   const { user, displayName } = useAuth();
@@ -111,14 +111,14 @@ export const AdminPartnerRequests = () => {
                     <a
                       href={`mailto:${r.email}?subject=${subject}&body=${body}`}
                       onClick={() => r.status !== "contacted" && setStatus(r, "contacted")}
-                      className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-xs px-4 py-2.5 flex items-center gap-2 hover:shadow-[0_0_16px_oklch(0.84 0.095 98/0.35)]"
+                      className="bg-gold text-primary-foreground font-display font-bold uppercase tracking-widest text-xs px-4 py-2.5 flex items-center gap-2 hover:shadow-[0_0_16px_oklch(0.83 0.125 90/0.35)]"
                       data-testid={`admin-partner-reply-${r.id}`}
                     >
                       <Mail size={14} /> {t("admin.partnerRequests.replyEmail")}
                     </a>
                   </div>
                 </div>
-                {r.message && <p className="mt-4 text-sm text-foreground/70 whitespace-pre-wrap border-t border-border/25 pt-4">{r.message}</p>}
+                {r.message && <p className="mt-4 text-sm text-foreground/70 whitespace-pre-wrap border-t border-border/50 pt-4">{r.message}</p>}
               </article>
             );
           })}

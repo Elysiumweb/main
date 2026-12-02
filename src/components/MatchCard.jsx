@@ -28,7 +28,7 @@ const OpponentLogo = ({ src, name, className = "" }) => {
       <div
         role="img"
         aria-label={`${t("a11y.opponentLogoFallback")} : ${safeName}`}
-        className={`${className} flex items-center justify-center border border-border/30 bg-background/70 text-muted-foreground font-display tracking-widest text-xs uppercase select-none`}
+        className={`${className} flex items-center justify-center border border-border/60 bg-background/70 text-muted-foreground font-display tracking-widest text-xs uppercase select-none`}
         data-testid="opponent-logo-fallback"
       >
         <span aria-hidden="true">{initials}</span>
@@ -109,7 +109,7 @@ const ResultBadge = ({ result, t, upcoming = false, live = false, cancelled = fa
   }
   return (
     <span
-      className="clip-blade-sm font-label text-[0.62rem] font-semibold tracking-[0.18em] uppercase border px-2 py-0.5 text-muted-foreground border-border/40 flex items-center gap-1"
+      className="clip-blade-sm font-label text-[0.62rem] font-semibold tracking-[0.18em] uppercase border px-2 py-0.5 text-muted-foreground border-border/80 flex items-center gap-1"
       data-testid="match-status-draw"
     >
       <span aria-hidden="true">=</span>
@@ -200,11 +200,11 @@ export const MatchCard = ({ match, onDelete, onEdit, onDuplicate, onMarkUpcoming
         <div className="flex flex-wrap items-center gap-2">
           <span className="clip-blade-sm font-label text-[0.62rem] font-semibold tracking-[0.18em] uppercase text-primary border border-primary/40 px-2 py-0.5">{match.game || "EVA"}</span>
           {roster && (
-            <span className="clip-blade-sm font-label text-[0.62rem] font-semibold tracking-[0.18em] uppercase text-muted-foreground border border-border/30 px-2 py-0.5" data-testid={`match-roster-${match.id}`}>
+            <span className="clip-blade-sm font-label text-[0.62rem] font-semibold tracking-[0.18em] uppercase text-muted-foreground border border-border/60 px-2 py-0.5" data-testid={`match-roster-${match.id}`}>
               {roster}
             </span>
           )}
-          {maps.length>0 && <span className="text-xs border border-border/25 text-muted-foreground px-1.5 py-0.5 flex items-center gap-1"><MapIcon size={10}/> {maps.length}</span>}
+          {maps.length>0 && <span className="text-xs border border-border/50 text-muted-foreground px-1.5 py-0.5 flex items-center gap-1"><MapIcon size={10}/> {maps.length}</span>}
           {mvp && <span className="text-xs border border-primary/20 text-primary px-1.5 py-0.5 flex items-center gap-1"><Award size={10}/> MVP</span>}
         </div>
         <ResultBadge result={result} t={t} upcoming={upcoming} live={live} cancelled={cancelled} />
@@ -232,7 +232,7 @@ export const MatchCard = ({ match, onDelete, onEdit, onDuplicate, onMarkUpcoming
           <span className="text-xs font-display uppercase tracking-wider text-muted-foreground text-center">{match.opponentName}</span>
         </div>
       </div>
-      <div className="mt-4 pt-3 border-t border-border/25 flex items-center justify-between flex-wrap gap-2">
+      <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between flex-wrap gap-2">
         <span className="text-xs text-muted-foreground">
           {formattedDate}{match.time && match.timezone ? ` (${match.timezone})` : ""}
         </span>
@@ -258,7 +258,7 @@ export const MatchCard = ({ match, onDelete, onEdit, onDuplicate, onMarkUpcoming
         </div>
       )}
       {(onEdit || onDelete || onDuplicate || onMarkUpcoming) && (
-        <div className="clip-blade-sm absolute top-2 right-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-10 motion-reduce:transition-none flex items-center gap-1 bg-background/90 border border-border/25 px-1 py-0.5 backdrop-blur">
+        <div className="clip-blade-sm absolute top-2 right-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity z-10 motion-reduce:transition-none flex items-center gap-1 bg-background/90 border border-border/50 px-1 py-0.5 backdrop-blur">
           {onDuplicate && (
             <button
               onClick={(e) => { e.stopPropagation(); onDuplicate(match); }}
@@ -321,7 +321,7 @@ export const MatchCard = ({ match, onDelete, onEdit, onDuplicate, onMarkUpcoming
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-4 text-sm">
-          <div className="flex items-center justify-between border border-border/25 p-4">
+          <div className="flex items-center justify-between border border-border/50 p-4">
             <div className="flex flex-col items-center gap-1 w-1/3">
               <OptimizedImage src="/brand/logo-icon-gold.png" alt={`Logo ${teamName}`} width="808" height="798" loading="lazy" className="h-10 w-auto object-contain" />
               <span className="text-xs font-display uppercase text-center leading-tight">{teamName}</span>
@@ -352,7 +352,7 @@ export const MatchCard = ({ match, onDelete, onEdit, onDuplicate, onMarkUpcoming
                 {participants.map((p, idx) => {
                   const mvpTimes = mvpCount(p.mvp);
                   return (
-                    <span key={p.playerId || `${p.pseudo}-${idx}`} className="border border-border/30 bg-card/70 px-3 py-2 text-xs text-foreground/80">
+                    <span key={p.playerId || `${p.pseudo}-${idx}`} className="border border-border/60 bg-card/70 px-3 py-2 text-xs text-foreground/80">
                       <span className="font-semibold">{p.pseudo || "Joueur"}</span>
                       {hasPlayerStats(p) && (
                         <span className="block text-muted-foreground mt-1">
@@ -369,7 +369,7 @@ export const MatchCard = ({ match, onDelete, onEdit, onDuplicate, onMarkUpcoming
           {maps.length>0 && (
             <div data-testid={`match-maps-${match.id}`}>
               <p className="text-xs uppercase tracking-[0.25em] text-primary mb-2 flex items-center gap-1"><MapIcon size={12}/> {t("results.maps")}</p>
-              <div className="panel clip-blade-sm bg-card divide-y divide-border/20">
+              <div className="panel clip-blade-sm bg-card divide-y divide-border/40">
                 {maps.map((m,i)=>(
                   <div key={i} className="flex items-center justify-between px-3 py-2 text-xs">
                     <span className="text-foreground">{m.name || `Map ${i+1}`}</span>
@@ -386,7 +386,7 @@ export const MatchCard = ({ match, onDelete, onEdit, onDuplicate, onMarkUpcoming
               <span className="text-xs text-foreground">{mvp}</span>
             </div>
           )}
-          <div className="pt-2 border-t border-border/25 flex flex-col gap-3">
+          <div className="pt-2 border-t border-border/50 flex flex-col gap-3">
             <ShareButtons
               url={canonicalUrl}
               text={`${teamName} vs ${match.opponentName || t("common.adversary")}${!upcoming && !live && !cancelled ? ` — ${match.scoreUs ?? "?"}-${match.scoreThem ?? "?"}` : ""}`}
@@ -408,7 +408,7 @@ export const MatchCard = ({ match, onDelete, onEdit, onDuplicate, onMarkUpcoming
               </a>
             )}
             {hasVod && (
-              <a href={match.vodUrl} target="_blank" rel="noopener noreferrer" className="text-xs uppercase tracking-widest flex items-center gap-1.5 text-foreground/80 hover:text-primary border border-border/25 px-3 py-2">
+              <a href={match.vodUrl} target="_blank" rel="noopener noreferrer" className="text-xs uppercase tracking-widest flex items-center gap-1.5 text-foreground/80 hover:text-primary border border-border/50 px-3 py-2">
                 <Film size={13}/> {t("results.vod")}
               </a>
             )}

@@ -14,7 +14,7 @@ const OpponentLogo = ({ src, name, className="" }) => {
   const [err, setErr] = useState(false);
   if (!src || err) {
     const initials = (name||"?").split(/\s+/).slice(0,2).map(w=>w[0]?.toUpperCase()||"").join("")||"?";
-    return <div className={`${className} flex items-center justify-center border border-border/30 bg-background/70 text-muted-foreground text-xs`}>{initials}</div>;
+    return <div className={`${className} flex items-center justify-center border border-border/60 bg-background/70 text-muted-foreground text-xs`}>{initials}</div>;
   }
   return <img src={src} alt={`Logo ${name}`} onError={()=>setErr(true)} className={`${className} object-contain`} />;
 };
@@ -82,7 +82,7 @@ export default function Opponents() {
             {opponents.map(o=>(
               <Link key={o.slug} to={`/adversaires/${o.slug}`} data-testid={`opponent-card-${o.slug}`} className="panel clip-blade-sm p-6 flex flex-col hover:border-primary/50 transition-colors">
                 <div className="flex items-center gap-4 mb-4">
-                  <OpponentLogo src={o.logo} name={o.name} className="h-12 w-12 border border-border/25" />
+                  <OpponentLogo src={o.logo} name={o.name} className="h-12 w-12 border border-border/50" />
                   <div>
                     <p className="font-display font-bold text-foreground">{o.name}</p>
                     <p className="text-xs text-muted-foreground">{o.count} confrontation(s) · {o.wins}V {o.losses}D {o.draws?`${o.draws}N`:""}</p>

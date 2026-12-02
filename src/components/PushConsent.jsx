@@ -67,7 +67,7 @@ export const PushConsent = () => {
           {t("pwa.push.accept")}
         </button>
         <button onClick={handleDecline} disabled={busy} data-testid="push-consent-decline"
-          className="border border-border/35 text-foreground/60 text-xs uppercase tracking-widest px-4 py-2 hover:border-border/45 transition-colors disabled:opacity-50">
+          className="border border-border/70 text-foreground/60 text-xs uppercase tracking-widest px-4 py-2 hover:border-border/90 transition-colors disabled:opacity-50">
           {t("pwa.push.decline")}
         </button>
       </div>
