@@ -4,7 +4,11 @@
 import { useEffect, useState } from "react";
 
 export function useSanctumTrack() {
-  const [visible, setVisible] = useState(true);
+  // Hors accueil, il n'y a pas de piste : la valeur initiale doit donc dire
+  // « visible » tant que l'effet n'a pas conclu (le rail/dock des autres pages
+  // n'attend pas le premier cycle de rendu).
+  const onHome = typeof window !== "undefined" && window.location.pathname === "/";
+  const [visible, setVisible] = useState(onHome);
 
   useEffect(() => {
     const update = () => {

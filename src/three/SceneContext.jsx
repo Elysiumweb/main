@@ -92,12 +92,27 @@ export function SceneControlProvider({ children }) {
   );
 }
 
+/** Repli utilisé quand aucun provider n'est monté (page rendue isolément,
+    test unitaire) : liste vide, pas de vol, pas d'erreur. */
+const FALLBACK = {
+  inspectMode: false,
+  setInspectMode: () => {},
+  toggleInspectMode: () => {},
+  targetProgressRef: { current: 0 },
+  currentProgressRef: { current: 0 },
+  activeStationIndex: 0,
+  activeStation: SANCTUM_STATIONS[0],
+  syncActiveStation: () => {},
+  flyToStation: () => {},
+  stepStation: () => {},
+  pulseRef: { current: 0 },
+  triggerPulse: () => {},
+  registerScrollDriver: () => () => {},
+};
+
 export function useSceneControl() {
   const ctx = useContext(SceneControlContext);
-  if (!ctx) {
-    throw new Error("useSceneControl must be used inside SceneControlProvider");
-  }
-  return ctx;
+  return ctx || FALLBACK;
 }
 
 /** Variante sans provider (navbar testée isolément, pages hors scène 3D). */

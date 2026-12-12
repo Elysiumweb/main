@@ -40,9 +40,9 @@ function fitFont(ctx, text, weight, size, minSize, maxWidth) {
   }
 }
 
-export function createMonolithPlaqueTexture(eyebrow, headline, subline, accentHex) {
-  const w = 512;
-  const h = 640;
+export function createMonolithPlaqueTexture(eyebrow, headline, subline, accentHex, options = {}) {
+  const w = options.width ?? 512;
+  const h = options.height ?? 640;
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
@@ -63,7 +63,7 @@ export function createMonolithPlaqueTexture(eyebrow, headline, subline, accentHe
 
     // Crisp technical border & corner ticks
     ctx.strokeStyle = `${accentHex}88`;
-    ctx.lineWidth = 3;
+    ctx.lineWidth = options.border ?? 3;
     ctx.strokeRect(20, 20, w - 40, h - 40);
 
     // Accent top bar

@@ -4,6 +4,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useLang } from "../../lib/i18n";
 import { AbsentTodayBar } from "../../components/AbsentTodayBar";
 import { RouteChunkBoundary } from "../../components/RouteChunkBoundary";
+import { ChamberStage } from "../../components/site/ChamberStage";
 
 export default function PlayerLayout() {
   const { user, loading, hasPlayerAccess, game, roster, role, isOfficial } = useAuth();
@@ -27,7 +28,11 @@ export default function PlayerLayout() {
   ];
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] sm:h-[calc(100vh-4rem)] bg-background/95 pb-16 sm:pb-0" data-testid="player-space">
+    <div className="relative z-10 pt-16 sm:pt-20" data-testid="player-space">
+      {/* Le cercle des joueurs est une salle du sanctuaire : le contenu (chat,
+          planning, notes, tableau) vit dans le panneau de verre 3D. */}
+      <ChamberStage>
+    <div className="flex h-[calc(100svh-15rem)] min-h-[26rem] bg-transparent pb-16 sm:pb-0" data-testid="player-space-inner">
       {/* Sidebar desktop — hidden on mobile (D-07) */}
       <aside className="hidden sm:flex w-56 border-r border-border/50 bg-background/70 flex-col shrink-0" aria-label={t("nav.playerSpace")}>
         <div className="p-4 border-b border-border/50">
@@ -66,6 +71,8 @@ export default function PlayerLayout() {
           </NavLink>
         ))}
       </nav>
+    </div>
+      </ChamberStage>
     </div>
   );
 }

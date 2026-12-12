@@ -9,6 +9,7 @@ import { Navbar } from "@/components/Navbar";
 import { SceneControlProvider } from "@/three/SceneContext";
 import { useSanctumTrack } from "@/three/useSanctumTrack";
 import { SceneBackdrop } from "@/components/site/SceneBackdrop";
+import { ChamberPage } from "@/components/site/ChamberPage";
 import { SanctumRail } from "@/components/site/SanctumRail";
 import { SceneHudDock } from "@/components/site/SceneHudDock";
 import { Footer } from "@/components/Footer";
@@ -101,26 +102,53 @@ const SkipLink = () => (
   </a>
 );
 
+/**
+ * Mise en page publique.
+ * L'accueil déroule ses sept salles au défilement (le fond 3D vole avec la
+ * page) ; toutes les autres pages s'affichent dans une salle du sanctuaire :
+ * leur contenu est monté dans le panneau de verre 3D (ChamberPage).
+ */
 const PublicLayout = () => {
   const { pathname } = useLocation();
+  const isSanctumHome = pathname === "/";
   return (
     <>
       <SceneBackdrop />
-      <main id="main-content" tabIndex={-1} className="outline-none focus-visible:outline-none relative z-10">
-        <RouteChunkBoundary routeKey={pathname}>
-          <Outlet />
-        </RouteChunkBoundary>
-      </main>
+      {isSanctumHome ? (
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="outline-none focus-visible:outline-none relative z-10"
+        >
+          <RouteChunkBoundary routeKey={pathname}>
+            <Outlet />
+          </RouteChunkBoundary>
+        </main>
+      ) : (
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="outline-none focus-visible:outline-none relative z-10 pt-16 sm:pt-20"
+        >
+          <RouteChunkBoundary routeKey={pathname}>
+            <ChamberPage />
+          </RouteChunkBoundary>
+        </main>
+      )}
       <Footer />
     </>
   );
 };
 
 /** Rail des salles 3D + dock 360° : uniquement pendant le sanctuaire de l'accueil. */
+/** Rail des salles + dock de pilotage : présents dans tout le sanctuaire.
+    Sur l'accueil ils n'accompagnent que les sept salles (le reste de la page est
+    du contenu classique) ; sur les autres pages ils encadrent la salle affichée. */
 const SanctumChrome = () => {
   const { pathname } = useLocation();
   const inSanctum = useSanctumTrack();
-  if (pathname !== "/" || !inSanctum) return null;
+  const onHome = pathname === "/";
+  if (onHome && !inSanctum) return null;
   return (
     <>
       <SanctumRail />
@@ -128,6 +156,16 @@ const SanctumChrome = () => {
     </>
   );
 };
+
+const SanctumHomeLayout = () => (
+  <main
+    id="main-content"
+    tabIndex={-1}
+    className="outline-none focus-visible:outline-none relative z-10"
+  >
+    <Home />
+  </main>
+);
 
 const LazyPlayerLayout = () => {
   const { pathname } = useLocation();
@@ -153,8 +191,12 @@ function App() {
             <VerifyEmailBanner />
             <GlobalSearch />
             <Routes>
-              <Route element={<PublicLayout />}>
+              {/* L'accueil a sa propre mise en page : ses sept salles défilent
+                  sur le fond 3D, sans panneau (voir Home.jsx). */}
+              <Route element={<SanctumHomeLayout />}>
                 <Route path="/" element={<Home />} />
+              </Route>
+              <Route element={<PublicLayout />}>
                 <Route path="/resultats" element={<Results />} />
                 <Route path="/resultats/:id" element={<MatchDetail />} />
                 <Route path="/adversaires" element={<Opponents />} />

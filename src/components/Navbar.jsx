@@ -8,6 +8,7 @@ import { useInboxCounts } from "../hooks/useInboxCounts";
 import { ANALYTICS_EVENTS, trackEvent } from "../lib/analytics";
 import { cn } from "../lib/utils";
 import { useSceneControlOptional } from "../three/SceneContext";
+import { MAX_FLIGHT_INDEX } from "../three/sanctumFlight";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
@@ -146,7 +147,7 @@ export const Navbar = () => {
 
   const activeStationIndex = scene?.activeStationIndex ?? null;
   const inspectMode = !!scene?.inspectMode;
-  const progress = activeStationIndex === null ? 0 : (activeStationIndex / 6) * 100;
+  const progress = activeStationIndex === null ? 0 : (activeStationIndex / MAX_FLIGHT_INDEX) * 100;
 
   return (
     <header

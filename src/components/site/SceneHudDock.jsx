@@ -48,7 +48,7 @@ export function SceneHudDock() {
           </button>
         </div>
         <span className="hidden px-2 font-label text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-muted-foreground sm:inline-block">
-          {activeStation.code} · {t(`sanctum.station.${activeStation.id}`)}
+          {activeStation.code} · {activeStation.label}
         </span>
         <span className="h-4 w-px bg-border" aria-hidden="true" />
         <button

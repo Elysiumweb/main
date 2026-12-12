@@ -9,7 +9,12 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSceneControl } from "@/three/SceneContext";
-import { MAX_FLIGHT_INDEX } from "@/three/sanctumFlight";
+import {
+  MAX_FLIGHT_INDEX,
+  SANCTUM_CHAMBERS,
+  chamberIndexForRoute,
+  navigableChamberNear,
+} from "@/three/sanctumFlight";
 import { useSanctumContent } from "@/three/useSanctumContent";
 
 const EmblemScene = lazy(() => import("@/three/EmblemScene"));
@@ -99,19 +104,37 @@ export function SceneBackdrop() {
     window.scrollTo({ top: mark, behavior });
   }, []);
 
-  // Viser une station depuis le rail / le dock : sur l'accueil on y défile,
-  // ailleurs on revient d'abord sur l'accueil puis on y défile.
+  // Pilote de navigation : sur l'accueil, viser une salle y fait défiler ; sur
+  // une page, viser une salle navigue vers la route correspondante (le vol est
+  // pris en charge par l'effet de route plus bas).
   useEffect(() => {
     const driver = (index) => {
-      if (window.location.pathname !== "/") {
-        pendingStationRef.current = index;
+      if (window.location.pathname === "/") {
+        scrollToStation(index, prefersReducedMotion() ? "auto" : "smooth");
+        return;
+      }
+      if (index === 0) {
         navigate("/");
         return;
       }
-      scrollToStation(index, prefersReducedMotion() ? "auto" : "smooth");
+      const chamber = SANCTUM_CHAMBERS[index];
+      if (!chamber || chamber.route.includes(":") || chamber.route.includes("*")) {
+        // Salle sans adresse propre : on vise la plus proche qui en a une.
+        const fallback = navigableChamberNear(index, index >= chamberIndexForRoute("/") ? 1 : -1);
+        const target = fallback === null ? null : SANCTUM_CHAMBERS[fallback];
+        if (target) navigate(target.route);
+        return;
+      }
+      navigate(chamber.route);
     };
     return registerScrollDriver(driver);
   }, [navigate, registerScrollDriver, scrollToStation]);
+
+  // Toutes les pages ont leur salle : la caméra rejoint celle de l'URL.
+  useEffect(() => {
+    if (pathname === "/") return;
+    targetProgressRef.current = chamberIndexForRoute(pathname);
+  }, [pathname, targetProgressRef]);
 
   // Chaque route repart du haut de sa page (le site n'avait pas de remise à
   // zéro du défilement), sauf quand une station de l'accueil est demandée.
