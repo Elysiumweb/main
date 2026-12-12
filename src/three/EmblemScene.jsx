@@ -10,7 +10,7 @@ import { EMBLEM_PATH, EMBLEM_SIZE } from "./emblemPath";
 import { createGoldMaterialBundle } from "./goldMaterials";
 import { useSceneControl } from "./SceneContext";
 import { SanctumArchitecture } from "./SanctumArchitecture";
-import { MAX_FLIGHT_INDEX, sampleFlight, stationIndexForRoute } from "./sanctumFlight";
+import { sampleFlight, stationIndexForRoute } from "./sanctumFlight";
 
 const BG = "#0c0b09";
 const GOLD = "#dbb965";
@@ -22,30 +22,6 @@ const SCALE = EMBLEM_WIDTH / EMBLEM_SIZE.width;
 const EXPLODE_DISTANCE = 1.6;
 const FOLLOW = 3.4;
 const POINTER_TILT = 0.36;
-
-/** Repères des stations du sanctuaire (accueil), en coordonnées document.
-    Même calcul que SceneBackdrop : un seul contrat, `[data-station]`. */
-function stationMarks() {
-  const nodes = document.querySelectorAll("#sanctum-track [data-station]");
-  if (!nodes.length) return null;
-  const marks = [];
-  nodes.forEach((el) => {
-    const index = Number(el.getAttribute("data-station"));
-    if (Number.isFinite(index)) marks[index] = el.getBoundingClientRect().top + window.scrollY;
-  });
-  return marks.length ? marks : null;
-}
-
-function progressAtScroll(marks, y) {
-  for (let i = marks.length - 1; i >= 0; i -= 1) {
-    if (y >= marks[i] - 1) {
-      const to = marks[i + 1];
-      if (to === undefined) return MAX_FLIGHT_INDEX;
-      return i + Math.min(1, Math.max(0, (y - marks[i]) / Math.max(1, to - marks[i])));
-    }
-  }
-  return 0;
-}
 
 function seeded(i) {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
@@ -386,18 +362,10 @@ export default function EmblemScene({ pathname, content }) {
     };
   }, []);
 
-  // Hors accueil, la station vient de l'URL. Sur l'accueil, c'est le défilement
-  // de la piste du sanctuaire qui pilote le vol (voir SceneBackdrop).
+  // À chaque route sa salle (comme la maquette, où la navbar et la molette
+  // déplacent la caméra et où l'URL suit la salle courante).
   useEffect(() => {
-    if (pathname !== "/") {
-      targetProgressRef.current = stationIndexForRoute(pathname);
-      return;
-    }
-    // Retour sur l'accueil (bouton retour, lien depuis une autre page) : le
-    // navigateur restaure la position de défilement, donc on recale le vol sur
-    // le défilement courant au lieu de rejouer la station 01.
-    const marks = stationMarks();
-    if (marks) targetProgressRef.current = progressAtScroll(marks, window.scrollY);
+    targetProgressRef.current = stationIndexForRoute(pathname);
   }, [pathname, targetProgressRef]);
 
   return (

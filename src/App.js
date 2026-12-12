@@ -1,18 +1,12 @@
 import "@/App.css";
 import { lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
-import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/react";
 import { LanguageProvider } from "@/lib/i18n";
 import { AuthProvider } from "@/context/AuthContext";
 import { Navbar } from "@/components/Navbar";
 import { SceneControlProvider } from "@/three/SceneContext";
-import { useSanctumTrack } from "@/three/useSanctumTrack";
-import { SceneBackdrop } from "@/components/site/SceneBackdrop";
-import { ChamberPage } from "@/components/site/ChamberPage";
-import { SanctumRail } from "@/components/site/SanctumRail";
-import { SceneHudDock } from "@/components/site/SceneHudDock";
-import { Footer } from "@/components/Footer";
+import { SanctumStage } from "@/components/site/SanctumStage";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { PushConsent } from "@/components/PushConsent";
 import { registerSW } from "@/lib/pwa";
@@ -103,68 +97,29 @@ const SkipLink = () => (
 );
 
 /**
- * Mise en page publique.
- * L'accueil déroule ses sept salles au défilement (le fond 3D vole avec la
- * page) ; toutes les autres pages s'affichent dans une salle du sanctuaire :
- * leur contenu est monté dans le panneau de verre 3D (ChamberPage).
+ * Mise en page publique — exactement celle de la maquette : une scène 3D plein
+ * écran, la navbar, l'overlay du sanctuaire (5 salles), le rail, le dock et les
+ * toasts. Le contenu des pages reste dans le DOM (`sr-only`) pour le SEO et les
+ * lecteurs d'écran, mais il n'est plus visible ni cliquable.
+ *
+ * Les pages du site qui ne font pas partie du design (support, actus, admin,
+ * espace joueur…) gardent leurs routes et leur code : elles ne sont simplement
+ * plus liées depuis l'interface.
  */
-const PublicLayout = () => {
-  const { pathname } = useLocation();
-  const isSanctumHome = pathname === "/";
-  return (
-    <>
-      <SceneBackdrop />
-      {isSanctumHome ? (
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="outline-none focus-visible:outline-none relative z-10"
-        >
-          <RouteChunkBoundary routeKey={pathname}>
-            <Outlet />
-          </RouteChunkBoundary>
-        </main>
-      ) : (
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="outline-none focus-visible:outline-none relative z-10 pt-16 sm:pt-20"
-        >
-          <RouteChunkBoundary routeKey={pathname}>
-            <ChamberPage />
-          </RouteChunkBoundary>
-        </main>
-      )}
-      <Footer />
-    </>
-  );
-};
-
-/** Rail des salles 3D + dock 360° : uniquement pendant le sanctuaire de l'accueil. */
-/** Rail des salles + dock de pilotage : présents dans tout le sanctuaire.
-    Sur l'accueil ils n'accompagnent que les sept salles (le reste de la page est
-    du contenu classique) ; sur les autres pages ils encadrent la salle affichée. */
-const SanctumChrome = () => {
-  const { pathname } = useLocation();
-  const inSanctum = useSanctumTrack();
-  const onHome = pathname === "/";
-  if (onHome && !inSanctum) return null;
-  return (
-    <>
-      <SanctumRail />
-      <SceneHudDock />
-    </>
-  );
-};
-
-const SanctumHomeLayout = () => (
-  <main
-    id="main-content"
-    tabIndex={-1}
-    className="outline-none focus-visible:outline-none relative z-10"
-  >
-    <Home />
-  </main>
+const PublicLayout = () => (
+  <>
+    <SanctumStage />
+    <main id="main-content" tabIndex={-1} className="sr-only">
+      <Outlet />
+    </main>
+    {/* La maquette n'a ni bandeau d'annonce ni rappel de vérification d'email :
+        ils restent montés (fonctionnalité intacte, annoncés aux lecteurs
+        d'écran) mais ne s'affichent pas par-dessus la scène. */}
+    <div className="sr-only">
+      <AnnouncementBanner />
+      <VerifyEmailBanner />
+    </div>
+  </>
 );
 
 const LazyPlayerLayout = () => {
@@ -187,16 +142,10 @@ function App() {
             <PageViewTracker />
             <SkipLink />
             <Navbar />
-            <AnnouncementBanner />
-            <VerifyEmailBanner />
             <GlobalSearch />
             <Routes>
-              {/* L'accueil a sa propre mise en page : ses sept salles défilent
-                  sur le fond 3D, sans panneau (voir Home.jsx). */}
-              <Route element={<SanctumHomeLayout />}>
-                <Route path="/" element={<Home />} />
-              </Route>
               <Route element={<PublicLayout />}>
+                <Route path="/" element={<Home />} />
                 <Route path="/resultats" element={<Results />} />
                 <Route path="/resultats/:id" element={<MatchDetail />} />
                 <Route path="/adversaires" element={<Opponents />} />
@@ -241,11 +190,9 @@ function App() {
                 <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>
-            <SanctumChrome />
             <UpdatePrompt />
             <PushConsent />
             <CookieConsent />
-            <Toaster theme="dark" position="bottom-left" toastOptions={{ className: "panel clip-blade-sm text-foreground font-sans", style: { background: "oklch(0.145 0.008 85 / 96%)", border: "1px solid oklch(0.83 0.125 90 / 24%)", color: "oklch(0.955 0.012 95)", borderRadius: 0 } }} />
             <Analytics />
           </SceneControlProvider>
         </BrowserRouter>

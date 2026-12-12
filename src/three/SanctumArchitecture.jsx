@@ -6,10 +6,8 @@ import { MeshReflectorMaterial } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { SANCTUM_CHAMBERS, STATION_SPACING } from "./sanctumFlight";
+import { SANCTUM_STATIONS, STATION_SPACING } from "./sanctumFlight";
 import { createGodRayTexture, createMonolithPlaqueTexture } from "./sanctumTextures";
-import { chamberCopy } from "../lib/chamberCopy";
-import { useLang } from "../lib/i18n";
 
 const GOLD = "#dbb965";
 const GOLD_BRIGHT = "#f5df97";
@@ -104,49 +102,7 @@ function FloatingMonolithSlab({
   );
 }
 
-/** Plaque d'étiquette d'une salle : nom et sous-titre gravés, posés côté libre
-    de l'autel (le logo occupe l'autre côté). */
-function ChamberPlaque({ chamber, copy }) {
-  const plaque = chamber.plaque;
-  const tex = useMemo(
-    () =>
-      createMonolithPlaqueTexture(
-        `${chamber.code} · ${copy.eyebrow}`,
-        copy.headline,
-        copy.subline,
-        copy.accent,
-        { width: 512, height: 640 }
-      ),
-    [chamber.code, copy.eyebrow, copy.headline, copy.subline, copy.accent]
-  );
-
-  useEffect(() => () => tex.dispose(), [tex]);
-
-  if (!plaque) {
-    // Salles du sanctuaire : la mise en scène d'origine suffit.
-    return null;
-  }
-
-  const [w, h, d] = plaque.size;
-  return (
-    <group position={[plaque.desktopX, 0.45, chamber.z - 2.1]} rotation={[0, plaque.rotation, 0]}>
-      <FloatingMonolithSlab
-        position={[0, 0, 0]}
-        rotation={[0, 0, 0]}
-        size={[w, h, d]}
-        eyebrow={`${chamber.code} · ${copy.eyebrow}`}
-        headline={copy.headline}
-        subline={copy.subline}
-        accent={copy.accent}
-        phase={chamber.index * 0.7}
-      />
-    </group>
-  );
-}
-
 export function SanctumArchitecture({ reduced, content }) {
-  // Les plaques sont gravées dans la langue courante du site.
-  const { lang } = useLang();
   const pillarsRef = useRef(null);
   const stripsRef = useRef(null);
   const shardsRef = useRef(null);
@@ -161,7 +117,7 @@ export function SanctumArchitecture({ reduced, content }) {
 
   const pillarCount = 30;
   const gates = useMemo(
-    () => SANCTUM_CHAMBERS.map((c) => c.z - 11),
+    () => Array.from({ length: SANCTUM_STATIONS.length }, (_, i) => -i * STATION_SPACING - 11),
     []
   );
 
@@ -317,10 +273,10 @@ export function SanctumArchitecture({ reduced, content }) {
       ))}
 
       {/* Volumetric Golden God-Ray Shafts */}
-      {SANCTUM_CHAMBERS.map((chamber, idx) => (
+      {[0, -24, -48, -72, -96, -120, -144].map((z, idx) => (
         <mesh
           key={idx}
-          position={[idx % 2 === 0 ? 1.8 : -1.8, 3.2, chamber.z - 2]}
+          position={[idx % 2 === 0 ? 1.8 : -1.8, 3.2, z - 2]}
           rotation={[0, 0, idx % 2 === 0 ? -0.22 : 0.22]}
           renderOrder={-1}
         >
@@ -334,13 +290,6 @@ export function SanctumArchitecture({ reduced, content }) {
           />
         </mesh>
       ))}
-
-      {/* Plaques d'étiquette de toutes les salles de contenu (08 → 36).
-          Le logo 3D occupe le côté opposé : jamais de collision visuelle. */}
-      {SANCTUM_CHAMBERS.filter((c) => c.plaque && c.z < -STATION_SPACING * 5).map((chamber) => {
-        const copy = chamberCopy(chamber, lang);
-        return <ChamberPlaque key={`${chamber.id}-${lang}`} chamber={chamber} copy={copy} />;
-      })}
 
       {/* Station 03: Two Monumental 3D Arena Slabs (EVA & Rocket League) */}
       <FloatingMonolithSlab

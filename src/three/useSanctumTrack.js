@@ -1,32 +1,23 @@
-// Visibilité de la piste du sanctuaire (accueil) : le rail, le dock et l'overlay
-// n'accompagnent que les 7 stations ; ils s'effacent dès que l'on passe aux
-// sections de contenu qui suivent.
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { isDesignRoute, stationIndexForRoute } from "@/three/sanctumFlight";
+import { useSceneControl } from "@/three/SceneContext";
 
+/**
+ * Indique si la scène 3D doit être visible pour la route courante.
+ *
+ * La maquette n'affiche le sanctuaire que sur ses cinq pages ; les pages
+ * historiques du site gardent leurs routes mais restent déliées, sans scène.
+ */
 export function useSanctumTrack() {
-  // Hors accueil, il n'y a pas de piste : la valeur initiale doit donc dire
-  // « visible » tant que l'effet n'a pas conclu (le rail/dock des autres pages
-  // n'attend pas le premier cycle de rendu).
-  const onHome = typeof window !== "undefined" && window.location.pathname === "/";
-  const [visible, setVisible] = useState(onHome);
+  const { pathname } = useLocation();
+  const { inspectMode, flyToStation } = useSceneControl();
+
+  const onStation = isDesignRoute(pathname);
 
   useEffect(() => {
-    const update = () => {
-      const track = document.getElementById("sanctum-track");
-      if (!track) {
-        setVisible(false);
-        return;
-      }
-      setVisible(track.getBoundingClientRect().bottom > window.innerHeight);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
+    if (onStation) flyToStation(stationIndexForRoute(pathname));
+  }, [onStation, pathname, flyToStation]);
 
-  return visible;
+  return onStation && !inspectMode;
 }

@@ -1,14 +1,12 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
-import { Menu, X, Shield, LogOut, Gamepad2, Search, Heart, ChevronDown, User, Inbox, ArrowRight } from "lucide-react";
+import { Menu, X, Shield, LogOut, Gamepad2, Search, ChevronDown, User, ArrowRight } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useLang } from "../lib/i18n";
 import { NotificationsBell } from "./NotificationsBell";
-import { useInboxCounts } from "../hooks/useInboxCounts";
 import { ANALYTICS_EVENTS, trackEvent } from "../lib/analytics";
 import { cn } from "../lib/utils";
 import { useSceneControlOptional } from "../three/SceneContext";
-import { MAX_FLIGHT_INDEX } from "../three/sanctumFlight";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
@@ -19,10 +17,6 @@ import {
 const goldBtnCls =
   "inline-flex items-center justify-center gap-2 clip-blade-sm bg-gold font-display text-xs font-bold uppercase tracking-widest text-primary-foreground px-4 min-h-[44px] transition-shadow duration-200 hover:shadow-[0_0_20px_oklch(var(--primary)/0.45)]";
 
-/** Framed outline CTA. */
-const frameBtnCls =
-  "inline-flex items-center justify-center gap-2 clip-blade-sm border border-primary/50 font-display text-xs font-bold uppercase tracking-widest text-primary px-3.5 min-h-[44px] transition-colors duration-200 hover:bg-primary/10 hover:border-primary";
-
 const iconBtnCls =
   "inline-flex items-center justify-center border border-border/40 text-muted-foreground hover:text-primary hover:border-primary/60 transition-colors duration-200 w-11 h-11 min-w-[44px] min-h-[44px] clip-blade-sm";
 
@@ -31,9 +25,6 @@ const navLinkCls = ({ isActive }) =>
     "group relative font-label text-xs font-semibold uppercase tracking-[0.24em] min-h-[44px] flex items-center transition-colors duration-200",
     isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
   );
-
-/** Gold hairline that fills on hover and stays full on the active route.
-    (Classe CSS : un `className` de fonction ne peut pas être passé à un <span>.) */
 
 const mobileLinkCls = ({ isActive }) =>
   cn(
@@ -68,11 +59,17 @@ export const UserAvatar = ({ src, name, className = "h-8 w-8" }) => {
   );
 };
 
-// Architecture D-05 : principal 5 + Découvrir 5 + CTA visibles + actions compactes
+/**
+ * En-tête du site — la maquette 3D : les cinq salles (Sanctuaire, Pôles,
+ * Équipe, Résultats, Boutique), « Nous rejoindre », puis un pavé mobile qui
+ * reprend exactement les mêmes entrées. Un lien de salle fait d'abord voler la
+ * caméra, puis change de route.
+ *
+ * Les pages historiques du site (actus, calendrier, support, partenaires,
+ * espace joueur, admin…) gardent leurs routes : elles ne sont plus liées ici.
+ */
 export const Navbar = () => {
-  const { user, profile, hasPlayerAccess, isOfficial, role, displayName, logout, canSeeSupport, canSeeRecruit } = useAuth();
-  const inbox = useInboxCounts();
-  const canSeeInbox = !!user && (canSeeSupport || canSeeRecruit);
+  const { user, profile, hasPlayerAccess, isOfficial, role, displayName, logout } = useAuth();
   const { t, lang, toggle } = useLang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -83,39 +80,27 @@ export const Navbar = () => {
 
   const photoUrl = profile?.photoURL || user?.photoURL || "";
 
-  // Principal : 5 liens max — dense -> lisible (D-05)
   const principalLinks = [
-    { to: "/", label: t("nav.home") },
-    { to: "/equipe", label: t("nav.team") },
-    { to: "/resultats", label: t("nav.results") },
-    { to: "/actus", label: t("nav.news") },
-    { to: "/calendrier", label: t("nav.calendar") },
+    { index: 0, to: "/", label: t("sanctum.station.sanctuaire") },
+    { index: 2, to: "/", label: t("sanctum.nav.poles") },
+    { index: 3, to: "/equipe", label: t("sanctum.nav.equipe") },
+    { index: 4, to: "/resultats", label: t("sanctum.nav.resultats") },
+    { index: 5, to: "/boutique", label: t("sanctum.nav.boutique") },
   ];
 
-  // Découvrir : médias, boutique, compétitions, stats, à propos, presse (D-05)
-  const discoverLinks = [
-    { to: "/medias", label: t("nav.media") },
-    { to: "/boutique", label: t("nav.shop") },
-    { to: "/competitions", label: t("nav.competitions") },
-    { to: "/statistiques", label: t("nav.stats") },
-    { to: "/a-propos", label: t("nav.about") },
-    { to: "/presse", label: t("nav.press") },
-  ];
-
-  // Liens secondaires conservés pour ne pas casser les parcours existants — regroupés dans Découvrir
-  const secondaryLinks = [
-    { to: "/support", label: t("nav.support") },
-    { to: "/partenaires", label: t("nav.partners") },
-  ];
-
-  const allMobileLinks = [...principalLinks, ...discoverLinks, ...secondaryLinks];
+  /* Vol vers la salle puis navigation, comme la maquette. */
+  const goToStation = (index, to) => {
+    scene?.flyToStation?.(index);
+    setOpen(false);
+    navigate(to);
+  };
 
   const openSearch = (e) => {
     e.preventDefault();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }));
   };
 
-  // Glass header once the page moves — same behaviour as the design's site header.
+  // Verre dépoli dès que la page bouge — même comportement que la maquette.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -126,14 +111,10 @@ export const Navbar = () => {
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (e) => {
-      if (e.key === "Escape" || e.key === "Esc") {
-        setOpen(false);
-      }
+      if (e.key === "Escape" || e.key === "Esc") setOpen(false);
     };
     const handleClickOutside = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) {
-        setOpen(false);
-      }
+      if (headerRef.current && !headerRef.current.contains(e.target)) setOpen(false);
     };
     document.addEventListener("keydown", handleKeyDown);
     document.addEventListener("mousedown", handleClickOutside);
@@ -147,68 +128,55 @@ export const Navbar = () => {
 
   const activeStationIndex = scene?.activeStationIndex ?? null;
   const inspectMode = !!scene?.inspectMode;
-  const progress = activeStationIndex === null ? 0 : (activeStationIndex / MAX_FLIGHT_INDEX) * 100;
+  const progress = activeStationIndex === null ? 0 : (activeStationIndex / 6) * 100;
 
   return (
     <header
       ref={headerRef}
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter,opacity] duration-400",
+        "fixed inset-x-0 top-0 z-50 border-b border-border/40 transition-[background-color,backdrop-filter,opacity] duration-400",
         inspectMode ? "opacity-25 hover:opacity-100" : "opacity-100",
-        scrolled ? "border-b border-border/40 bg-background/70 backdrop-blur-xl" : "border-b border-border/40 bg-background/55 backdrop-blur-md"
+        scrolled ? "bg-background/70 backdrop-blur-xl" : "bg-background/55 backdrop-blur-md"
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-18 sm:px-8">
         <Link
           to="/"
           data-testid="nav-logo-link"
           aria-label="Elysium — Accueil"
-          className="flex items-center gap-3 shrink-0 min-h-[44px]"
+          onClick={() => scene?.flyToStation?.(0)}
+          className="flex min-h-[44px] shrink-0 items-center gap-3"
         >
-          <img src="/brand/logo-horizontal-white.png" alt="" aria-hidden="true" className="h-6 sm:h-7 hidden sm:block w-auto object-contain" />
-          <img src="/brand/logo-icon-gold.png" alt="" aria-hidden="true" className="h-8 sm:hidden w-auto object-contain" />
+          <img src="/brand/logo-horizontal-white.png" alt="Elysium Esport" className="hidden h-6 w-auto object-contain sm:block sm:h-7" />
+          <img src="/brand/logo-icon-gold.png" alt="Elysium Esport" className="h-8 w-auto object-contain sm:hidden" />
         </Link>
-        {/* Desktop : visible dès lg (pas xl) pour éviter le saut mobile -> dense */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Navigation principale">
-          {principalLinks.map((l) => (
+
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigation principale">
+          <NavLink to="/" end className={navLinkCls} data-testid="nav-link-home">
+            {principalLinks[0].label}
+            <span aria-hidden="true" className="nav-underline" />
+          </NavLink>
+          {/* « Pôles » est une salle de l'accueil : un bouton, pas une route. */}
+          <button
+            type="button"
+            onClick={() => goToStation(2, "/")}
+            className={cn(navLinkCls({ isActive: false }))}
+            data-testid="nav-link-poles"
+          >
+            {principalLinks[1].label}
+            <span aria-hidden="true" className="nav-underline" />
+          </button>
+          {principalLinks.slice(2).map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
-              end={l.to === "/"}
               className={navLinkCls}
-              data-testid={`nav-link-${l.to === "/" ? "home" : l.to.slice(1)}`}
+              data-testid={`nav-link-${l.to.slice(1)}`}
             >
               {l.label}
               <span aria-hidden="true" className="nav-underline" />
             </NavLink>
           ))}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button className={cn(navLinkCls({ isActive: false }), "gap-1")} data-testid="nav-link-more">
-                {t("nav.more")} <ChevronDown size={12} aria-hidden="true" />
-                <span aria-hidden="true" className="nav-underline" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="panel clip-blade-sm rounded-none p-1.5 text-foreground min-w-[230px]" data-testid="nav-more-menu">
-              <p className="eyebrow px-3 py-2 text-[0.62rem]">{t("nav.more")}</p>
-              {discoverLinks.map((l) => (
-                <DropdownMenuItem key={l.to} asChild className="rounded-none focus:bg-primary/10 focus:text-primary cursor-pointer">
-                  <NavLink to={l.to} className="text-xs uppercase tracking-[0.18em] px-3 py-2.5 font-label" data-testid={`nav-more-link-${l.to.slice(1)}`}>
-                    {l.label}
-                  </NavLink>
-                </DropdownMenuItem>
-              ))}
-              <div className="gold-line my-1 opacity-40" />
-              <p className="eyebrow px-3 py-2 text-[0.62rem]">Communauté</p>
-              {secondaryLinks.map((l) => (
-                <DropdownMenuItem key={l.to} asChild className="rounded-none focus:bg-primary/10 focus:text-primary cursor-pointer">
-                  <NavLink to={l.to} className="text-xs uppercase tracking-[0.18em] px-3 py-2.5 font-label" data-testid={`nav-more-link-${l.to.slice(1)}`}>
-                    {l.label}
-                  </NavLink>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
           {hasPlayerAccess && (
             <NavLink to="/espace-joueur" className={navLinkCls} data-testid="nav-link-player-space">
               <span className="inline-flex items-center gap-1.5"><Gamepad2 size={14} aria-hidden="true" />{t("nav.playerSpace")}</span>
@@ -222,26 +190,21 @@ export const Navbar = () => {
             </NavLink>
           )}
         </nav>
+
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* CTAs visibles : Rejoindre + Soutenir — D-05 */}
           <Link
             to="/recrutement"
             data-testid="nav-cta-join"
-            onClick={() => trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "navbar" })}
+            onClick={() => {
+              scene?.flyToStation?.(6);
+              trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "navbar" });
+            }}
             className={cn(goldBtnCls, "hidden sm:inline-flex")}
           >
-            {t("nav.recruitment")} <ArrowRight size={14} aria-hidden="true" />
+            {t("sanctum.nav.join")} <ArrowRight size={14} aria-hidden="true" />
           </Link>
-          <Link
-            to="/soutenir"
-            data-testid="nav-donate-btn"
-            title={t("donate.cta")}
-            className={cn(frameBtnCls, "hidden sm:inline-flex")}
-          >
-            <Heart size={13} aria-hidden="true" />
-            <span className="hidden lg:inline">{t("nav.donate")}</span>
-          </Link>
-          {/* Actions compactes : recherche / notif / langue / compte */}
+
+          {/* Actions du site conservées : recherche, notifications, langue, compte. */}
           <button
             onClick={openSearch}
             data-testid="nav-search-btn"
@@ -251,22 +214,6 @@ export const Navbar = () => {
           >
             <Search size={16} aria-hidden="true" />
           </button>
-          {canSeeInbox && (
-            <Link
-              to="/admin?tab=inbox"
-              data-testid="nav-inbox-btn"
-              aria-label={`${t("nav.admin")} — ${inbox.attention}`}
-              title={`${t("nav.admin")} — ${inbox.attention}`}
-              className={cn(iconBtnCls, "relative hidden sm:flex")}
-            >
-              <Inbox size={16} aria-hidden="true" />
-              {inbox.attention > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 bg-gold text-primary-foreground text-xs font-bold min-w-[15px] h-[15px] flex items-center justify-center px-0.5" data-testid="nav-inbox-badge">
-                  {inbox.attention > 99 ? "99+" : inbox.attention}
-                </span>
-              )}
-            </Link>
-          )}
           {user && <NotificationsBell />}
           <button
             onClick={toggle}
@@ -277,55 +224,54 @@ export const Navbar = () => {
             <span aria-hidden="true">{lang === "fr" ? "EN" : "FR"}</span>
           </button>
 
-          {/* User Avatar + Dropdown Menu */}
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   data-testid="nav-username"
-                  className="flex items-center gap-2 clip-blade-sm border border-border/40 bg-secondary/60 hover:border-primary/60 px-2 py-1.5 transition-colors focus:outline-none min-h-[44px]"
+                  className="flex min-h-[44px] items-center gap-2 clip-blade-sm border border-border/40 bg-secondary/60 px-2 py-1.5 transition-colors hover:border-primary/60 focus:outline-none"
                   aria-label={`${displayName} — ${t("nav.profile")}`}
                 >
                   <UserAvatar src={photoUrl} name={displayName} className="h-7 w-7" />
-                  <span className="hidden sm:inline text-xs font-semibold text-foreground max-w-[110px] truncate">
+                  <span className="hidden max-w-[110px] truncate text-xs font-semibold text-foreground sm:inline">
                     {displayName}
                   </span>
                   <ChevronDown size={12} className="text-muted-foreground" aria-hidden="true" />
                 </button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="panel clip-blade-sm rounded-none p-2 text-foreground min-w-[230px]" data-testid="nav-user-dropdown">
-                <div className="px-3 py-2 border-b border-border/20 mb-1">
-                  <p className="text-xs font-display font-bold text-primary truncate">{displayName}</p>
-                  {user.email && <p className="text-xs text-muted-foreground truncate">{user.email}</p>}
-                  <span className="mt-1 inline-block eyebrow text-[0.6rem] px-1.5 py-0.5 border border-primary/30 clip-blade-sm">
+              <DropdownMenuContent align="end" className="panel clip-blade-sm min-w-[230px] rounded-none p-2 text-foreground" data-testid="nav-user-dropdown">
+                <div className="mb-1 border-b border-border/20 px-3 py-2">
+                  <p className="truncate text-xs font-display font-bold text-primary">{displayName}</p>
+                  {user.email && <p className="truncate text-xs text-muted-foreground">{user.email}</p>}
+                  <span className="mt-1 inline-block eyebrow border border-primary/30 px-1.5 py-0.5 text-[0.6rem] clip-blade-sm">
                     {isOfficial ? "Officiel" : t(`admin.role.${role}`)}
                   </span>
                 </div>
-                <DropdownMenuItem asChild className="rounded-none focus:bg-primary/10 focus:text-primary cursor-pointer">
-                  <Link to="/profil" className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] px-3 py-2 font-label" data-testid="nav-menu-profile">
+                <DropdownMenuItem asChild className="cursor-pointer rounded-none focus:bg-primary/10 focus:text-primary">
+                  <Link to="/profil" className="flex items-center gap-2 px-3 py-2 font-label text-xs uppercase tracking-[0.15em]" data-testid="nav-menu-profile">
                     <User size={13} aria-hidden="true" /> {t("nav.profile")}
                   </Link>
                 </DropdownMenuItem>
                 {hasPlayerAccess && (
-                  <DropdownMenuItem asChild className="rounded-none focus:bg-primary/10 focus:text-primary cursor-pointer">
-                    <Link to="/espace-joueur" className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] px-3 py-2 font-label" data-testid="nav-menu-player-space">
+                  <DropdownMenuItem asChild className="cursor-pointer rounded-none focus:bg-primary/10 focus:text-primary">
+                    <Link to="/espace-joueur" className="flex items-center gap-2 px-3 py-2 font-label text-xs uppercase tracking-[0.15em]" data-testid="nav-menu-player-space">
                       <Gamepad2 size={13} aria-hidden="true" /> {t("nav.playerSpace")}
                     </Link>
                   </DropdownMenuItem>
                 )}
                 {isOfficial && (
-                  <DropdownMenuItem asChild className="rounded-none focus:bg-primary/10 focus:text-primary cursor-pointer">
-                    <Link to="/admin" className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] px-3 py-2 font-label" data-testid="nav-menu-admin">
+                  <DropdownMenuItem asChild className="cursor-pointer rounded-none focus:bg-primary/10 focus:text-primary">
+                    <Link to="/admin" className="flex items-center gap-2 px-3 py-2 font-label text-xs uppercase tracking-[0.15em]" data-testid="nav-menu-admin">
                       <Shield size={13} aria-hidden="true" /> {t("nav.admin")}
                     </Link>
                   </DropdownMenuItem>
                 )}
                 <div className="gold-line my-1 opacity-40" />
-                <DropdownMenuItem asChild className="rounded-none focus:bg-red-500/10 focus:text-red-300 text-red-300/80 cursor-pointer">
+                <DropdownMenuItem asChild className="cursor-pointer rounded-none text-red-300/80 focus:bg-red-500/10 focus:text-red-300">
                   <button
                     onClick={() => { logout(); navigate("/"); }}
                     data-testid="nav-logout-btn"
-                    className="w-full flex items-center gap-2 text-xs uppercase tracking-[0.15em] px-3 py-2 text-left text-red-300/80 hover:text-red-300 font-label"
+                    className="flex w-full items-center gap-2 px-3 py-2 text-left font-label text-xs uppercase tracking-[0.15em] text-red-300/80 hover:text-red-300"
                   >
                     <LogOut size={13} aria-hidden="true" /> {t("nav.logout")}
                   </button>
@@ -333,7 +279,11 @@ export const Navbar = () => {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Link to="/connexion" data-testid="nav-login-btn" className={goldBtnCls}>
+            <Link
+              to="/connexion"
+              data-testid="nav-login-btn"
+              className="clip-blade-sm border border-border/40 px-3 py-2 font-label text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:border-primary/60 hover:text-primary min-h-[44px] inline-flex items-center"
+            >
               {t("nav.login")}
             </Link>
           )}
@@ -351,80 +301,67 @@ export const Navbar = () => {
           </button>
         </div>
       </div>
+
       {open && (
         <nav
           id="nav-mobile-menu"
           aria-label={t("nav.menu.open")}
-          className="lg:hidden fixed inset-0 top-16 z-40 bg-background/95 backdrop-blur-xl overflow-y-auto border-t border-border/20 px-5 py-6 flex flex-col"
+          className="fixed inset-0 top-16 z-40 flex flex-col overflow-y-auto border-t border-border/20 bg-background/95 px-5 py-6 backdrop-blur-xl lg:hidden"
           data-testid="nav-mobile-menu"
         >
           {user && (
-            <div className="flex items-center gap-3 pb-4 mb-5 border-b border-border/20">
+            <div className="mb-5 flex items-center gap-3 border-b border-border/20 pb-4">
               <UserAvatar src={photoUrl} name={displayName} className="h-10 w-10" />
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-foreground truncate">{displayName}</p>
-                <p className="eyebrow text-[0.6rem] mt-0.5">{isOfficial ? "Officiel" : t(`admin.role.${role}`)}</p>
+                <p className="truncate text-sm font-semibold text-foreground">{displayName}</p>
+                <p className="eyebrow mt-0.5 text-[0.6rem]">{isOfficial ? "Officiel" : t(`admin.role.${role}`)}</p>
               </div>
             </div>
           )}
 
           <div className="flex flex-col">
-            {allMobileLinks.map((l, i) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                className={mobileLinkCls}
-                onClick={() => setOpen(false)}
-                data-testid={`nav-mobile-link-${l.to === "/" ? "home" : l.to.slice(1)}`}
+            {principalLinks.map((l, i) => (
+              <button
+                key={`${l.to}-${l.index}`}
+                type="button"
+                onClick={() => goToStation(l.index, l.to)}
+                className={cn(mobileLinkCls({ isActive: false }), "text-left")}
+                data-testid={`nav-mobile-link-${l.to === "/" ? (i === 0 ? "home" : "poles") : l.to.slice(1)}`}
               >
                 <span className="font-label text-xs text-primary/70">{String(i + 1).padStart(2, "0")}</span>
                 {l.label}
-              </NavLink>
+              </button>
             ))}
           </div>
 
           <div className="mt-6 flex flex-col gap-2">
-            <NavLink
+            <Link
               to="/recrutement"
               className={cn(goldBtnCls, "w-full")}
-              onClick={() => { setOpen(false); trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "mobile_navbar" }); }}
+              onClick={() => {
+                setOpen(false);
+                scene?.flyToStation?.(6);
+                trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "mobile_navbar" });
+              }}
               data-testid="nav-mobile-link-recrutement"
             >
-              {t("nav.recruitment")} <ArrowRight size={14} aria-hidden="true" />
-            </NavLink>
-            <NavLink
-              to="/soutenir"
-              className={cn(frameBtnCls, "w-full")}
-              onClick={() => setOpen(false)}
-              data-testid="nav-mobile-donate-link"
-            >
-              <Heart size={14} aria-hidden="true" />{t("nav.donate")}
-            </NavLink>
+              {t("sanctum.nav.join")} <ArrowRight size={14} aria-hidden="true" />
+            </Link>
             <button
               onClick={(e) => { setOpen(false); openSearch(e); }}
-              className={cn(frameBtnCls, "w-full")}
+              className="clip-blade-sm inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-primary/40 font-display text-xs font-bold uppercase tracking-widest text-primary"
             >
               <Search size={14} aria-hidden="true" /> {t("search.title")}
             </button>
             {user && (
-              <NavLink to="/profil" className={cn(frameBtnCls, "w-full")} onClick={() => setOpen(false)} data-testid="nav-mobile-profile">
+              <Link to="/profil" className="clip-blade-sm inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-primary/40 font-display text-xs font-bold uppercase tracking-widest text-primary" onClick={() => setOpen(false)} data-testid="nav-mobile-profile">
                 <User size={14} aria-hidden="true" />{t("nav.profile")}
-              </NavLink>
-            )}
-            {hasPlayerAccess && (
-              <NavLink to="/espace-joueur" className={cn(frameBtnCls, "w-full")} onClick={() => setOpen(false)}>
-                <Gamepad2 size={14} aria-hidden="true" />{t("nav.playerSpace")}
-              </NavLink>
-            )}
-            {isOfficial && (
-              <NavLink to="/admin" className={cn(frameBtnCls, "w-full")} onClick={() => setOpen(false)}>
-                <Shield size={14} aria-hidden="true" />{t("nav.admin")}
-              </NavLink>
+              </Link>
             )}
             {user && (
               <button
                 onClick={() => { setOpen(false); logout(); navigate("/"); }}
-                className="clip-blade-sm border border-red-400/40 text-red-300/90 hover:bg-red-500/10 flex items-center justify-center gap-2 min-h-[44px] font-display text-xs font-bold uppercase tracking-widest"
+                className="flex min-h-[44px] items-center justify-center gap-2 clip-blade-sm border border-red-400/40 font-display text-xs font-bold uppercase tracking-widest text-red-300/90 hover:bg-red-500/10"
               >
                 <LogOut size={14} aria-hidden="true" /> {t("nav.logout")}
               </button>
@@ -434,10 +371,7 @@ export const Navbar = () => {
       )}
       {/* Barre de progression du vol entre les stations (bas de la navbar). */}
       <div className="pointer-events-none h-px w-full bg-border/30">
-        <div
-          className="h-full bg-primary transition-[width] duration-500"
-          style={{ width: `${progress}%` }}
-        />
+        <div className="h-full bg-primary transition-[width] duration-500" style={{ width: `${progress}%` }} />
       </div>
     </header>
   );
