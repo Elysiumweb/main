@@ -35,7 +35,7 @@ function hasWebGL() {
   }
 }
 
-export function SceneBackdrop() {
+export function SceneBackdrop({ dimmed = false }) {
   const { pathname } = useLocation();
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -68,11 +68,12 @@ export function SceneBackdrop() {
   return (
     <div
       ref={hostRef}
-      className="fixed inset-0 z-0 bg-background"
+      className="pointer-events-none fixed inset-0 z-0 bg-background"
       data-testid="scene-background"
       // La scène écoute les glissements en mode 360° : elle doit être la cible
-      // du pointeur, sinon seuls les panneaux superposés le seraient.
-      style={{ pointerEvents: inspectMode ? "auto" : "none" }}
+      // du pointeur, sinon seuls les panneaux superposés le seraient. Sur les
+      // pages déliées, le 360° n'existe pas : la page reste cliquable.
+      style={{ pointerEvents: inspectMode && !dimmed ? "auto" : "none" }}
     >
       {enabled && visible && (
         <SceneErrorBoundary>
@@ -81,6 +82,8 @@ export function SceneBackdrop() {
           </Suspense>
         </SceneErrorBoundary>
       )}
+      {/* Pages déliées : la scène reste en toile de fond, voilée. */}
+      {dimmed && <div className="absolute inset-0 z-0 bg-background/80 backdrop-blur-sm" />}
       <div className="veil pointer-events-none absolute inset-0 opacity-65" />
     </div>
   );

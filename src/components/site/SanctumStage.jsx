@@ -4,18 +4,22 @@
 // les flèches et le glissement vertical déplacent la caméra entre les salles,
 // exactement comme la maquette.
 import { useEffect, useRef } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import { SceneBackdrop } from "./SceneBackdrop";
 import { SanctumOverlay } from "./SanctumOverlay";
 import { SanctumRail } from "./SanctumRail";
 import { SceneHudDock } from "./SceneHudDock";
+import { Navbar } from "@/components/Navbar";
 import { useSceneControl } from "@/three/SceneContext";
-import { MAX_FLIGHT_INDEX } from "@/three/sanctumFlight";
+import { MAX_FLIGHT_INDEX, isDesignRoute } from "@/three/sanctumFlight";
 import { useLang } from "@/lib/i18n";
 
 export function SanctumStage() {
   const { inspectMode, targetProgressRef, stepStation } = useSceneControl();
   const { t } = useLang();
+  const { pathname } = useLocation();
+  const design = isDesignRoute(pathname);
   const touchStartY = useRef(null);
 
   useEffect(() => {
@@ -71,28 +75,37 @@ export function SanctumStage() {
   }, [inspectMode, stepStation, targetProgressRef]);
 
   return (
-    /* Même cadre que la maquette : h-screen, pas de défilement, le contenu des
-       pages reste dans le DOM en lecture seule (SEO / accessibilité). */
-    <div className="relative min-h-[100svh] w-full overflow-hidden bg-background text-foreground">
-      <SceneBackdrop />
-      <SanctumOverlay />
-      <SanctumRail />
-      <SceneHudDock />
-      <Toaster
-        theme="dark"
-        position="bottom-left"
-        toastOptions={{
-          className: "panel clip-blade-sm text-foreground font-sans",
-          style: {
-            background: "oklch(var(--card) / 96%)",
-            border: "1px solid oklch(var(--primary) / 24%)",
-            color: "oklch(var(--foreground))",
-            borderRadius: 0,
-          },
-        }}
-      />
-      <p className="sr-only">{t("sanctum.stage.a11y")}</p>
-    </div>
+    <>
+      {/* Même cadre que la maquette : h-screen, pas de défilement, le contenu des
+          pages reste dans le DOM en lecture seule (SEO / accessibilité). */}
+      <div
+        id="sanctum-stage"
+        className="relative h-[100svh] w-full overflow-hidden bg-background text-foreground"
+      >
+        <SceneBackdrop dimmed={!design} />
+        <Navbar />
+        <main id="main-content" tabIndex={-1} className="sr-only">
+          <Outlet />
+        </main>
+        <SanctumOverlay />
+        <SanctumRail />
+        <SceneHudDock />
+        <Toaster
+          theme="dark"
+          position="bottom-left"
+          toastOptions={{
+            className: "panel clip-blade-sm text-foreground font-sans",
+            style: {
+              background: "oklch(var(--card) / 96%)",
+              border: "1px solid oklch(var(--primary) / 24%)",
+              color: "oklch(var(--foreground))",
+              borderRadius: 0,
+            },
+          }}
+        />
+        <p className="sr-only">{t("sanctum.stage.a11y")}</p>
+      </div>
+    </>
   );
 }
 

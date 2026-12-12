@@ -504,17 +504,20 @@
 }
 
 /* ---------------------------------------------------------------------
-   Scène racine — la maquette tient dans un cadre fixe : pas de défilement,
-   la molette et le glissement font voler la caméra entre les salles.
+   Modes de page.
+   `html.sanctum-stage` : les cinq pages de la maquette, cadre fixe, pas de
+   défilement (la molette et le glissement font voler la caméra).
+   `html.sanctum-page` : les pages historiques du site, gardées dans le code
+   mais déliées — elles retrouvent leur mise en page et leur défilement.
    --------------------------------------------------------------------- */
-html,
-body {
+html.sanctum-stage,
+html.sanctum-stage body {
     overflow: hidden;
     height: 100%;
     overscroll-behavior: none;
 }
 
-#root {
+html.sanctum-stage #root {
     height: 100%;
 }
 
@@ -529,6 +532,29 @@ main.sr-only {
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
+    border: 0;
+}
+
+/* Hors des cinq pages du design, le contenu reprend sa place et défile. */
+html.sanctum-page body {
+    overflow: visible;
+    height: auto;
+    overscroll-behavior: auto;
+}
+
+html.sanctum-page #root {
+    height: auto;
+}
+
+html.sanctum-page main#main-content {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
     border: 0;
 }
 

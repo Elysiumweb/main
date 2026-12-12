@@ -5,8 +5,11 @@ import { Analytics } from "@vercel/analytics/react";
 import { LanguageProvider } from "@/lib/i18n";
 import { AuthProvider } from "@/context/AuthContext";
 import { Navbar } from "@/components/Navbar";
+import { SceneBackdrop } from "@/components/site/SceneBackdrop";
+import { isDesignRoute } from "@/three/sanctumFlight";
 import { SceneControlProvider } from "@/three/SceneContext";
 import { SanctumStage } from "@/components/site/SanctumStage";
+import { Footer } from "@/components/Footer";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { PushConsent } from "@/components/PushConsent";
 import { registerSW } from "@/lib/pwa";
@@ -97,30 +100,59 @@ const SkipLink = () => (
 );
 
 /**
- * Mise en page publique — exactement celle de la maquette : une scène 3D plein
- * écran, la navbar, l'overlay du sanctuaire (5 salles), le rail, le dock et les
- * toasts. Le contenu des pages reste dans le DOM (`sr-only`) pour le SEO et les
- * lecteurs d'écran, mais il n'est plus visible ni cliquable.
- *
- * Les pages du site qui ne font pas partie du design (support, actus, admin,
- * espace joueur…) gardent leurs routes et leur code : elles ne sont simplement
- * plus liées depuis l'interface.
+ * Les cinq pages du design sont des scènes plein écran : le document ne défile
+ * pas. Les pages historiques du site, elles, retrouvent leur défilement.
+ * (Classes posées sur `<html>`, voir src/index.css.)
  */
-const PublicLayout = () => (
-  <>
-    <SanctumStage />
-    <main id="main-content" tabIndex={-1} className="sr-only">
-      <Outlet />
-    </main>
-    {/* La maquette n'a ni bandeau d'annonce ni rappel de vérification d'email :
-        ils restent montés (fonctionnalité intacte, annoncés aux lecteurs
-        d'écran) mais ne s'affichent pas par-dessus la scène. */}
-    <div className="sr-only">
-      <AnnouncementBanner />
-      <VerifyEmailBanner />
-    </div>
-  </>
-);
+const usePageMode = () => {
+  const { pathname } = useLocation();
+  const design = isDesignRoute(pathname);
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("sanctum-stage", design);
+    root.classList.toggle("sanctum-page", !design);
+  }, [design]);
+  return design;
+};
+
+/** La navbar appartient à la scène sur les cinq pages du design ; les pages
+ *  déliées, elles, gardent l'en-tête du site. */
+const NavbarShim = () => {
+  const { pathname } = useLocation();
+  return isDesignRoute(pathname) ? null : <Navbar />;
+};
+
+/**
+ * Mise en page publique — deux modes.
+ *
+ * Les cinq pages de la maquette (`/`, `/equipe`, `/resultats`, `/boutique`,
+ * `/recrutement`) forment une scène plein écran : `<SanctumStage>` porte la
+ * navbar, la scène 3D, l'overlay du sanctuaire, le rail, le dock et les toasts ;
+ * le contenu de la page vit dans le `main` en `sr-only` (SEO, lecteurs d'écran).
+ *
+ * Les pages historiques du site (actus, calendrier, support, partenaires,
+ * espace joueur, admin…) ne sont plus liées : elles gardent leur route, leur
+ * code et leur propre mise en page, avec le fond 3D en toile de fond.
+ */
+const PublicLayout = () => {
+  const { pathname } = useLocation();
+  return isDesignRoute(pathname) ? <SanctumStage /> : <LegacyLayout />;
+};
+
+const LegacyLayout = () => {
+  const { pathname } = useLocation();
+  return (
+    <>
+      <SceneBackdrop dimmed />
+      <main id="main-content" tabIndex={-1} className="outline-none focus-visible:outline-none relative z-10">
+        <RouteChunkBoundary routeKey={pathname}>
+          <Outlet />
+        </RouteChunkBoundary>
+      </main>
+      <Footer />
+    </>
+  );
+};
 
 const LazyPlayerLayout = () => {
   const { pathname } = useLocation();
@@ -131,6 +163,32 @@ const LazyPlayerLayout = () => {
   );
 };
 
+function PageChrome() {
+  usePageMode();
+  const { pathname } = useLocation();
+  const design = isDesignRoute(pathname);
+  return (
+    <>
+      <SkipLink />
+      <NavbarShim />
+      <GlobalSearch />
+      {/* Sur les cinq pages du design, les bandeaux du site restent montés et
+          annoncés (fonctionnalité intacte) mais ne s'affichent pas sur la scène. */}
+      {design ? (
+        <div className="sr-only">
+          <AnnouncementBanner />
+          <VerifyEmailBanner />
+        </div>
+      ) : (
+        <>
+          <AnnouncementBanner />
+          <VerifyEmailBanner />
+        </>
+      )}
+    </>
+  );
+}
+
 function App() {
   return (
     <LanguageProvider>
@@ -140,9 +198,7 @@ function App() {
             <SEOManager />
             <RedirectGate />
             <PageViewTracker />
-            <SkipLink />
-            <Navbar />
-            <GlobalSearch />
+            <PageChrome />
             <Routes>
               <Route element={<PublicLayout />}>
                 <Route path="/" element={<Home />} />
