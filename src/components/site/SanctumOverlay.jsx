@@ -4,7 +4,7 @@
 // Firestore (effectif, matchs, postes ouverts, boutique).
 import { ArrowRight, Check, ExternalLink, PlayCircle, Send, Youtube } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { collection, onSnapshot } from "firebase/firestore";
 import { toast } from "sonner";
 import { Button } from "./Button";
@@ -32,7 +32,6 @@ import {
 } from "@/lib/shopProducts";
 import { useSceneControl } from "@/three/SceneContext";
 import { useSanctumTrack } from "@/three/useSanctumTrack";
-import { visibleStationForRoute } from "@/three/sanctumFlight";
 import { cn } from "@/lib/utils";
 
 const MAX_PLAYERS = 8;
@@ -44,12 +43,12 @@ const YOUTUBE_URL = SOCIALS.find((s) => s.icon === "youtube")?.url || "https://w
 export function SanctumOverlay({ matches = [], members = [] }) {
   const { activeStation, inspectMode, flyToStation } = useSceneControl();
   const { t, lang } = useLang();
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
   const inSanctum = useSanctumTrack();
-  // La salle affichée est celle de la route (les pages non liées retombent sur
-  // l'accueil, comme la maquette n'a que cinq adresses).
-  const shown = visibleStationForRoute(pathname);
+  // Comme la maquette : le panneau affiché suit la salle où se trouve la caméra.
+  // Sur l'accueil, la molette traverse donc les 7 salles (Sanctuaire, L'Éclat,
+  // Les Pôles, L'Équipe, Résultats, Boutique, La Légion) ; la route ne fait que
+  // poser la caméra au bon endroit à l'arrivée.
+  const shown = activeStation;
   const [teamFilter, setTeamFilter] = useState("all");
   const [shopIdx, setShopIdx] = useState(0);
   const [positions, setPositions] = useState([]);
@@ -58,6 +57,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
   const [role, setRole] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     return onSnapshot(
@@ -127,18 +127,12 @@ export function SanctumOverlay({ matches = [], members = [] }) {
       return;
     }
     setError("");
-    // La candidature réelle se dépose sur /recrutement (formulaire complet :
-    // âge, consentement, anti-spam). On y arrive avec les champs déjà remplis.
-    const params = new URLSearchParams({
-      pseudo: pseudo.trim(),
-      discord: discord.trim(),
-      experience: message.trim(),
-    });
-    if (roleValue === SPONTANEOUS) params.set("mode", "spontaneous");
-    else params.set("position", roleValue);
+    // Comme la maquette : le panneau confirme sur place et renvoie vers Discord.
+    // La candidature complète (âge, consentement, anti-spam) se dépose depuis la
+    // page /recrutement, qui reste dans le code.
+    setSubmitted(true);
     trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "home_sanctum_recruit" });
     toast.success(t("sanctum.recruit.toast"));
-    navigate(`/recrutement?${params.toString()}`);
   };
 
   if (inspectMode) return null;
@@ -458,6 +452,13 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                   className="w-full border border-input bg-background/75 px-3 py-2 text-xs text-foreground focus:border-primary focus:outline-none"
                 />
                 {error && <p className="text-xs text-destructive">{error}</p>}
+                {submitted && !error && (
+                  <p className="text-xs text-victory">
+                    {t("sanctum.recruit.thanks")
+                      .replace("{pseudo}", pseudo.trim())
+                      .replace("{role}", roleLabel)}
+                  </p>
+                )}
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <Button type="submit" variant="gold" size="sm">
                     {t("sanctum.recruit.submit")} <Send size={13} aria-hidden="true" />

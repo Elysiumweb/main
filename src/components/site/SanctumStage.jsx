@@ -12,11 +12,11 @@ import { SanctumRail } from "./SanctumRail";
 import { SceneHudDock } from "./SceneHudDock";
 import { Navbar } from "@/components/Navbar";
 import { useSceneControl } from "@/three/SceneContext";
-import { MAX_FLIGHT_INDEX, isDesignRoute } from "@/three/sanctumFlight";
+import { isDesignRoute } from "@/three/sanctumFlight";
 import { useLang } from "@/lib/i18n";
 
 export function SanctumStage() {
-  const { inspectMode, targetProgressRef, stepStation } = useSceneControl();
+  const { inspectMode, stepStation, scrollFlight } = useSceneControl();
   const { t } = useLang();
   const { pathname } = useLocation();
   const design = isDesignRoute(pathname);
@@ -31,13 +31,11 @@ export function SanctumStage() {
       if (tag === "TEXTAREA" || tag === "SELECT") return;
       e.preventDefault();
       const delta = Math.max(-0.45, Math.min(0.45, e.deltaY * 0.0014));
-      targetProgressRef.current = Math.max(
-        0,
-        Math.min(MAX_FLIGHT_INDEX, targetProgressRef.current + delta)
-      );
+      scrollFlight(delta);
     };
 
     const onKeyDown = (e) => {
+      if (!design) return;
       const tag = e.target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.key === "ArrowDown" || e.key === "PageDown") {
@@ -72,7 +70,7 @@ export function SanctumStage() {
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchend", onTouchEnd);
     };
-  }, [inspectMode, stepStation, targetProgressRef]);
+  }, [design, inspectMode, stepStation, scrollFlight]);
 
   return (
     <>

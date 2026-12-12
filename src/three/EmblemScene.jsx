@@ -150,7 +150,9 @@ function EmblemMonument({
     const velocity = (currentProgressRef.current - prevProg) / Math.max(0.001, dt);
 
     const sample = sampleFlight(currentProgressRef.current, compact);
-    syncActiveStation(sample.activeStation.index);
+    // La salle publiée est la cible du vol (voir SceneContext) : le panneau
+    // bascule dès qu'on lance la navigation, et ne repasse jamais en arrière.
+    syncActiveStation(Math.round(targetProgressRef.current));
 
     const targetX = inspectMode ? sample.camera.x : sample.logoPos.x;
     const targetY = inspectMode ? sample.camera.y + 0.1 : sample.logoPos.y;

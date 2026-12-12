@@ -39,24 +39,64 @@ export function SceneControlProvider({ children }) {
     }
   }, []);
 
-  const flyToStation = useCallback((index) => {
-    const clamped = Math.max(0, Math.min(MAX_FLIGHT_INDEX, index));
-    targetProgressRef.current = clamped;
-    setInspectMode(false);
-    pulseRef.current = 0.7;
-    scrollDriverRef.current?.(clamped);
-  }, []);
+  /* Sans boucle de rendu (pas de WebGL), on garde le vol au moins au niveau de
+     la salle visée : les panneaux ne dépendent pas du GPU. */
 
-  const stepStation = useCallback((delta) => {
-    const next = Math.max(
-      0,
-      Math.min(MAX_FLIGHT_INDEX, Math.round(targetProgressRef.current) + delta)
-    );
-    targetProgressRef.current = next;
-    setInspectMode(false);
-    pulseRef.current = 0.6;
-    scrollDriverRef.current?.(next);
-  }, []);
+  /* La salle courante est publiée immédiatement (et non seulement par la boucle
+     de rendu trois.js) : les panneaux 2D, le rail et le dock doivent suivre même
+     quand la scène n'est pas encore montée, ou pas de WebGL du tout. */
+  const intentStation = useCallback(
+    (index) => {
+      const clamped = Math.max(0, Math.min(MAX_FLIGHT_INDEX, Math.round(index)));
+      if (lastStationRef.current !== clamped) {
+        lastStationRef.current = clamped;
+        setActiveStationIndex(clamped);
+      }
+    },
+    []
+  );
+
+  const flyToStation = useCallback(
+    (index) => {
+      const clamped = Math.max(0, Math.min(MAX_FLIGHT_INDEX, index));
+      targetProgressRef.current = clamped;
+      currentProgressRef.current = Math.round(clamped);
+      intentStation(clamped);
+      setInspectMode(false);
+      pulseRef.current = 0.7;
+      scrollDriverRef.current?.(clamped);
+    },
+    [intentStation]
+  );
+
+  const stepStation = useCallback(
+    (delta) => {
+      const next = Math.max(
+        0,
+        Math.min(MAX_FLIGHT_INDEX, Math.round(targetProgressRef.current) + delta)
+      );
+      targetProgressRef.current = next;
+      intentStation(next);
+      setInspectMode(false);
+      pulseRef.current = 0.6;
+      scrollDriverRef.current?.(next);
+    },
+    [intentStation]
+  );
+
+  /* Molette de la scène : on avance dans le vol, et la salle la plus proche est
+     publiée tout de suite (la 3D, elle, interpole en douceur vers la cible). */
+  const scrollFlight = useCallback(
+    (delta) => {
+      const next = Math.max(
+        0,
+        Math.min(MAX_FLIGHT_INDEX, targetProgressRef.current + delta)
+      );
+      targetProgressRef.current = next;
+      intentStation(Math.round(next));
+    },
+    [intentStation]
+  );
 
   const registerScrollDriver = useCallback((driver) => {
     scrollDriverRef.current = driver;
@@ -82,6 +122,7 @@ export function SceneControlProvider({ children }) {
         syncActiveStation,
         flyToStation,
         stepStation,
+        scrollFlight,
         pulseRef,
         triggerPulse,
         registerScrollDriver,
