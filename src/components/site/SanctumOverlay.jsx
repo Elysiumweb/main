@@ -45,6 +45,7 @@ import {
   CalendarRoom,
   CompetitionsRoom,
   DonateRoom,
+  DonateScreen,
   MediaRoom,
   NewsRoom,
   OpponentsRoom,
@@ -147,6 +148,8 @@ export function SanctumOverlay({ matches: matchesProp = [], members: membersProp
   // Affiche éditoriale de la salle (actus, médias, staff, partenaires…) :
   // même contenu que les monolithes 3D et que la maquette.
   const poster = getPosterCopy(shown.id, lang);
+  // Salle Soutenir : petite affiche à gauche + grand écran de don à droite.
+  const isDonateRoom = shown.id === "soutenir";
   const roleValue = role || positions[0]?.title || SPONTANEOUS;
   const roleLabel = roleValue === SPONTANEOUS ? t("sanctum.recruit.role.spontaneous") : roleValue;
 
@@ -443,8 +446,18 @@ export function SanctumOverlay({ matches: matchesProp = [], members: membersProp
 
         {/* SALLES ÉDITORIALES — l'affiche de chaque salle de la maquette */}
         {poster && shown.id !== "manifeste" && (
-          <div key={shown.id} className="pointer-events-auto max-w-lg">
-            <div className="panel clip-blade p-5 sm:p-7">
+          <div
+            key={shown.id}
+            className={cn(
+              "pointer-events-auto",
+              // La salle Soutenir garde sa petite affiche à gauche et pose
+              // l'écran de don, large, sur la droite.
+              isDonateRoom
+                ? "flex w-full max-h-[calc(100svh-9rem)] flex-col gap-5 overflow-y-auto pr-1 lg:flex-row lg:items-start"
+                : "max-w-lg"
+            )}
+          >
+            <div className={cn("panel clip-blade p-5 sm:p-7", isDonateRoom && "w-full max-w-lg")}>
               <p className="eyebrow">
                 {shown.code} · {poster.eyebrow}
               </p>
@@ -536,6 +549,13 @@ export function SanctumOverlay({ matches: matchesProp = [], members: membersProp
 
               {shown.id === "presse" && <PressRoom files={BRAND_FILES} />}
             </div>
+
+            {/* Écran de don : grand panneau à droite de la petite affiche. */}
+            {isDonateRoom && (
+              <div className="w-full max-w-2xl lg:w-[36rem] lg:max-w-none">
+                <DonateScreen />
+              </div>
+            )}
           </div>
         )}
 

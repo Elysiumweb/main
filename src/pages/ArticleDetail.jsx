@@ -32,6 +32,28 @@ export default function ArticleDetail() {
     </div>
   );
 
+  // Le corps de l'article : `content` (Markdown) et, à défaut, l'accroche.
+  // Certains articles importés n'ont que `excerpt` (ou un contenu en blocs) —
+  // la page affichait alors un grand vide sous le titre.
+  const asMarkdown = (value) => {
+    if (typeof value === "string") return value.trim();
+    if (Array.isArray(value)) {
+      return value
+        .map((block) =>
+          typeof block === "string" ? block : block?.text || block?.content || ""
+        )
+        .filter(Boolean)
+        .join("\n\n")
+        .trim();
+    }
+    return "";
+  };
+  const body =
+    [article.content, article.body, article.text].map(asMarkdown).find(Boolean) ||
+    asMarkdown(article.excerpt);
+  const lead =
+    body && article.excerpt && body !== asMarkdown(article.excerpt) ? article.excerpt : "";
+
   return (
     <div className="min-h-[70vh] bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-6">
@@ -58,9 +80,26 @@ export default function ArticleDetail() {
           </div>
         </div>
       </section>
-      <section className="max-w-4xl mx-auto px-4 sm:px-8 py-12">
-        <div className="text-foreground/85 leading-relaxed text-base sm:text-lg" data-testid="article-content">
-          <Markdown source={article.content} />
+      <section className="max-w-4xl mx-auto px-4 sm:px-8 pb-14 pt-8">
+        {lead ? (
+          <p
+            className="mb-8 border-l-2 border-primary/60 pl-4 text-lg leading-relaxed text-foreground/80 sm:text-xl"
+            data-testid="article-excerpt"
+          >
+            {lead}
+          </p>
+        ) : null}
+        <div
+          className="panel clip-blade-sm bg-background/70 p-6 text-foreground/85 leading-relaxed text-base sm:p-9 sm:text-lg"
+          data-testid="article-content"
+        >
+          {body ? (
+            <Markdown source={body} />
+          ) : (
+            <p className="text-muted-foreground" data-testid="article-empty">
+              {t("news.noContent")}
+            </p>
+          )}
         </div>
         <div className="mt-12 pt-6 border-t border-border/50 flex items-center justify-between gap-4 flex-wrap" data-testid="article-share">
           <ShareButtons

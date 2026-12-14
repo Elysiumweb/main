@@ -5,6 +5,7 @@ import { MemoryRouter } from "react-router-dom";
 
 jest.mock("@/components/DonateButton", () => ({
   DonateBlock: ({ testId }) => <div data-testid={testId} />,
+  DonateSecureNote: ({ testId }) => <p data-testid={testId} />,
 }));
 
 const { LanguageProvider } = require("@/lib/i18n");
@@ -18,6 +19,8 @@ const {
   StaffRoom,
   PartnersRoom,
   PressRoom,
+  DonateRoom,
+  DonateScreen,
 } = require("./SanctumRooms");
 
 const render = async (node) => {
@@ -149,5 +152,54 @@ describe("Petites fenêtres du sanctuaire", () => {
     const link = container.querySelector('[data-testid="sanctum-press-page-link"]');
     expect(link).toBeTruthy();
     expect(link.getAttribute("href")).toBe("/presse?plein=1");
+  });
+  test("compétitions : l'ordre défini dans l'admin est respecté", async () => {
+    const container = await render(
+      <CompetitionsRoom
+        competitions={[
+          { id: "c3", name: "Troisième", season: "2026", order: 2 },
+          { id: "c1", name: "Première", season: "2025", order: 0 },
+          { id: "c2", name: "Deuxième", season: "2024", order: 1 },
+        ]}
+      />
+    );
+    const text = container.textContent;
+    expect(text.indexOf("Première")).toBeLessThan(text.indexOf("Deuxième"));
+    expect(text.indexOf("Deuxième")).toBeLessThan(text.indexOf("Troisième"));
+  });
+
+  test("actualités : l'accroche de l'article est affichée dans la fenêtre", async () => {
+    const container = await render(
+      <NewsRoom
+        articles={[
+          {
+            id: "a1",
+            title: "Nouveau maillot",
+            excerpt: "Le maillot 2026 est disponible.",
+            status: "published",
+            category: "announcement",
+          },
+        ]}
+      />
+    );
+    expect(container.textContent).toContain("Le maillot 2026 est disponible.");
+  });
+
+  test("partenaires : bouton vers les offres de la page 2D", async () => {
+    const container = await render(
+      <PartnersRoom partners={[{ id: "p1", name: "Eliminate", tier: "gold" }]} />
+    );
+    const cta = container.querySelector('[data-testid="sanctum-partners-offers"]');
+    expect(cta).toBeTruthy();
+    expect(cta.getAttribute("href")).toBe("/partenaires?plein=1#offres");
+  });
+  test("soutenir : petite fenêtre (usages) et grand écran de don séparés", async () => {
+    const small = await render(<DonateRoom uses={[{ title: "Matériel" }]} />);
+    expect(small.textContent).toContain("Matériel");
+    expect(small.querySelector('[data-testid="sanctum-donate-screen"]')).toBeNull();
+
+    const screen = await render(<DonateScreen />);
+    expect(screen.querySelector('[data-testid="sanctum-donate-screen"]')).toBeTruthy();
+    expect(screen.querySelector('[data-testid="sanctum-donate-secure-note"]')).toBeTruthy();
   });
 });

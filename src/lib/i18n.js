@@ -487,6 +487,7 @@ const dict = {
     "news.readMore": "Lire",
     "news.back": "Retour aux actus",
     "news.notFound": "Article introuvable.",
+    "news.noContent": "Le texte de cet article n'est pas encore disponible.",
     "news.draftBadge": "Brouillon",
     "news.cat.announcement": "Annonce",
     "news.cat.result": "Résultat",
@@ -973,6 +974,7 @@ const dict = {
     "news.loaded": "affichés sur",
     /* ---- Results pagination ---- */
     "results.loadMore": "Charger plus",
+    "results.allLoaded": "Tous les résultats sont affichés",
     "results.loaded": "affichés sur",
     /* ---- Compétitions ---- */
     "nav.competitions": "Compétitions",
@@ -1402,6 +1404,7 @@ const dict = {
     "sanctum.room.partners": "Nos partenaires",
     "sanctum.room.press": "Ressources de marque",
     "sanctum.room.pressPage": "Ouvrir la page presse",
+    "sanctum.room.partnersOffers": "Tout savoir sur nos offres",
     "sanctum.room.all": "Tout voir",
     "sanctum.room.empty": "Rien à afficher pour le moment.",
     "sanctum.poster.supportCta": "Réponse la plus rapide : Discord",
@@ -1953,6 +1956,7 @@ const dict = {
     "news.readMore": "Read",
     "news.back": "Back to news",
     "news.notFound": "Article not found.",
+    "news.noContent": "This article's text is not available yet.",
     "news.draftBadge": "Draft",
     "news.cat.announcement": "Announcement",
     "news.cat.result": "Result",
@@ -2439,6 +2443,7 @@ const dict = {
     "news.loaded": "shown of",
     /* ---- Results pagination ---- */
     "results.loadMore": "Load more",
+    "results.allLoaded": "All results are displayed",
     "results.loaded": "shown of",
     /* ---- Competitions ---- */
     "nav.competitions": "Competitions",
@@ -2868,6 +2873,7 @@ const dict = {
     "sanctum.room.partners": "Our partners",
     "sanctum.room.press": "Brand resources",
     "sanctum.room.pressPage": "Open the press page",
+    "sanctum.room.partnersOffers": "All about our offers",
     "sanctum.room.all": "See all",
     "sanctum.room.empty": "Nothing to show yet.",
     "sanctum.poster.supportCta": "Fastest answer: Discord",

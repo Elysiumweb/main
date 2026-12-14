@@ -5,10 +5,11 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import { fmtDate } from "@/lib/formatters";
+import { markdownToText } from "@/lib/markdown";
 import { getEffectiveMatchStatus } from "@/lib/matchStatus";
 import { getElysiumTeamName, getGameShortLabel, isRemovedGame } from "@/lib/constants";
 import { partnerFichePath, partnerLogoSrc, partnerTier, visiblePartners } from "@/lib/partners";
-import { DonateBlock } from "@/components/DonateButton";
+import { DonateBlock, DonateSecureNote } from "@/components/DonateButton";
 import { useLang } from "@/lib/i18n";
 
 const MAX_ROWS = 4;
@@ -67,6 +68,10 @@ const SeeAll = ({ to, label }) => (
 const blockTitle = "mt-4 border-t border-border/50 pt-3 font-label text-[0.62rem] uppercase tracking-[0.22em] text-muted-foreground";
 
 /* ---------------------------------------------------------------- Actualités */
+/** Accroche d'un article : `excerpt`, sinon les 140 premiers caractères du corps. */
+const newsPreview = (article) =>
+  (article.excerpt || "").trim() || markdownToText(article.content).slice(0, 140);
+
 export const NewsRoom = ({ articles = [] }) => {
   const { t, lang } = useLang();
   const list = articles
@@ -89,6 +94,14 @@ export const NewsRoom = ({ articles = [] }) => {
               <div className="min-w-0">
                 <Label>{a.category ? t(`news.cat.${a.category}`) : t("sanctum.station.actus")}</Label>
                 <Title>{a.title}</Title>
+                {/* Le texte de l'article : la fenêtre annonce de quoi il parle
+                    avant d'ouvrir la fiche complète (accroche, sinon début du
+                    corps markdown). */}
+                {newsPreview(a) ? (
+                  <p className="mt-1 line-clamp-2 text-[0.68rem] leading-snug text-muted-foreground">
+                    {newsPreview(a)}
+                  </p>
+                ) : null}
               </div>
               <span className="shrink-0 font-label text-[0.62rem] font-bold uppercase tracking-[0.2em] text-primary">
                 {fmtDate(asDate(a.publishedAt || a.createdAt), lang, { year: undefined })}
@@ -208,10 +221,14 @@ export const OpponentsRoom = ({ matches = [], opponents = [] }) => {
 /* --------------------------------------------------------------- Compétitions */
 export const CompetitionsRoom = ({ competitions = [] }) => {
   const { t } = useLang();
+  // L'ordre est celui défini dans l'admin (champ `order`, réordonnable dans
+  // l'onglet Compétitions) ; les compétitions sans ordre passent à la fin.
+  const orderOf = (c) => (typeof c.order === "number" ? c.order : Number.MAX_SAFE_INTEGER);
   const list = competitions
     .slice()
     .sort(
       (a, b) =>
+        orderOf(a) - orderOf(b) ||
         (Number(b.season) || 0) - (Number(a.season) || 0) ||
         String(a.name || "").localeCompare(String(b.name || ""))
     )
@@ -404,17 +421,24 @@ export const PartnersRoom = ({ partners = [], max = 6 }) => {
           })}
         </div>
       )}
+      <Link
+        to="/partenaires?plein=1#offres"
+        data-testid="sanctum-partners-offers"
+        className="mt-3 flex w-full items-center justify-center gap-2 clip-blade-sm bg-gold px-4 py-2 font-display text-xs font-bold uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-90"
+      >
+        {t("sanctum.room.partnersOffers")} <ArrowRight size={12} aria-hidden="true" />
+      </Link>
       <SeeAll to="/partenaires?plein=1" label={t("sanctum.room.all")} />
     </div>
   );
 };
 
 /* ------------------------------------------------------------------ Soutenir */
+/** Petite fenêtre : ce que financent les dons (l'écran de don est à côté). */
 export const DonateRoom = ({ uses = [] }) => {
   const { t } = useLang();
   return (
     <div className="mt-4 space-y-3">
-      <DonateBlock testId="sanctum-donate-block" hideMoreLink />
       {uses.length > 0 && (
         <ul className="grid grid-cols-2 gap-2">
           {uses.map((use) => (
@@ -432,6 +456,14 @@ export const DonateRoom = ({ uses = [] }) => {
     </div>
   );
 };
+
+/** Grand écran de don, posé à droite de la petite fenêtre. */
+export const DonateScreen = ({ testId = "sanctum-donate-screen" }) => (
+  <div data-testid="sanctum-donate-block">
+    <DonateBlock testId={testId} hideMoreLink />
+    <DonateSecureNote testId="sanctum-donate-secure-note" />
+  </div>
+);
 
 /* -------------------------------------------------------------------- Presse */
 export const PressRoom = ({ files = [] }) => {

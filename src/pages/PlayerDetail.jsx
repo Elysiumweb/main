@@ -84,12 +84,12 @@ export default function PlayerDetail() {
     <div className="min-h-[70vh] bg-transparent">
       <section className="relative overflow-hidden pt-6 sm:pt-10">
         <div className="pattern-overlay" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 pb-6 pt-16 relative">
           <PageBreadcrumb className="opacity-80" items={[{ label: t("team.title"), to: "/equipe" }, { label: player.pseudo }]} />
           <Link to="/equipe" className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-foreground/50 hover:text-primary transition-colors mb-6" data-testid="player-back-link">
             <ArrowLeft size={14} /> {t("team.title")}
           </Link>
-          <div className="flex flex-col sm:flex-row gap-10 items-start">
+          <div className="flex flex-col gap-6 sm:flex-row sm:gap-8 sm:items-start">
             <PlayerPhoto src={player.photo} alt={player.pseudo} className="w-44 h-44 border border-primary/30" />
             <div className="flex-1">
               <span className="text-xs font-display tracking-[0.3em] uppercase text-primary border border-primary/40 px-2 py-0.5">{t(`team.status.${player.status || "player"}`)}</span>
@@ -133,7 +133,7 @@ export default function PlayerDetail() {
           </div>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-16" data-testid="player-statistics">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pt-6" data-testid="player-statistics">
         <div className="flex items-center gap-3 mb-6">
           <BarChart3 size={16} className="text-primary" />
           <h2 className="eyebrow">{t("playerpage.stats")}</h2>
@@ -211,7 +211,7 @@ export default function PlayerDetail() {
         )}
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-16">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-10">
         <div className="flex items-center gap-3 mb-6">
           <History size={16} className="text-primary" />
           <h2 className="eyebrow">{t("playerpage.history")}</h2>
@@ -227,7 +227,7 @@ export default function PlayerDetail() {
 
       {/* Palmarès personnel / Équipement / Carrière */}
       {(palmares.length > 0 || equipment.length > 0 || career.length > 0 || player.arrivalDate) && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-16 grid lg:grid-cols-12 gap-12">
+        <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-14 grid gap-8 lg:grid-cols-12 lg:gap-10">
           {palmares.length > 0 && (
             <div className="lg:col-span-4">
               <div className="flex items-center gap-3 mb-6">
