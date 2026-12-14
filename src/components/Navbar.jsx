@@ -7,6 +7,7 @@ import { NotificationsBell } from "./NotificationsBell";
 import { ANALYTICS_EVENTS, trackEvent } from "../lib/analytics";
 import { cn } from "../lib/utils";
 import { useSceneControlOptional } from "../three/SceneContext";
+import { MAX_FLIGHT_INDEX, routeForStation, stationIndexForId } from "../three/sanctumFlight";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
@@ -72,6 +73,7 @@ export const Navbar = () => {
   const { user, profile, hasPlayerAccess, isOfficial, role, displayName, logout } = useAuth();
   const { t, lang, toggle } = useLang();
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
   const navigate = useNavigate();
@@ -80,18 +82,43 @@ export const Navbar = () => {
 
   const photoUrl = profile?.photoURL || user?.photoURL || "";
 
+  // La maquette enrichie : cinq salles en tête de nav, le reste dans
+  // « Découvrir ». Chaque entrée fait voler la caméra puis pose l'URL.
   const principalLinks = [
-    { index: 0, to: "/", label: t("sanctum.station.sanctuaire") },
-    { index: 2, to: "/", label: t("sanctum.nav.poles") },
-    { index: 3, to: "/equipe", label: t("sanctum.nav.equipe") },
-    { index: 4, to: "/resultats", label: t("sanctum.nav.resultats") },
-    { index: 5, to: "/boutique", label: t("sanctum.nav.boutique") },
-  ];
+    { id: "sanctuaire", key: "sanctum.nav.accueil" },
+    { id: "equipe", key: "sanctum.nav.equipe" },
+    { id: "resultats", key: "sanctum.nav.resultats" },
+    { id: "actus", key: "sanctum.nav.actus" },
+    { id: "calendrier", key: "sanctum.nav.calendrier" },
+  ].map(({ id, key }) => {
+    const index = stationIndexForId(id);
+    return { id, index, to: routeForStation(index), label: t(key), testId: id === "sanctuaire" ? "home" : id };
+  });
+
+  const discoverLinks = [
+    { id: "medias", key: "sanctum.nav.medias" },
+    { id: "boutique", key: "sanctum.nav.boutique" },
+    { id: "competitions", key: "sanctum.nav.competitions" },
+    { id: "statistiques", key: "sanctum.nav.statistiques" },
+    { id: "adversaires", key: "sanctum.nav.adversaires" },
+    { id: "staff", key: "sanctum.nav.staff" },
+    { id: "a-propos", key: "sanctum.nav.apropos" },
+    { id: "presse", key: "sanctum.nav.presse" },
+    { id: "partenaires", key: "sanctum.nav.partenaires" },
+    { id: "support", key: "sanctum.nav.support" },
+    { id: "soutenir", key: "sanctum.nav.soutenir" },
+  ].map(({ id, key }) => {
+    const index = stationIndexForId(id);
+    return { id, index, to: routeForStation(index), label: t(key) };
+  });
+
+  const recruitIndex = stationIndexForId("recrutement");
 
   /* Vol vers la salle puis navigation, comme la maquette. */
   const goToStation = (index, to) => {
     scene?.flyToStation?.(index);
     setOpen(false);
+    setMoreOpen(false);
     navigate(to);
   };
 
@@ -128,7 +155,9 @@ export const Navbar = () => {
 
   const activeStationIndex = scene?.activeStationIndex ?? null;
   const inspectMode = !!scene?.inspectMode;
-  const progress = activeStationIndex === null ? 0 : (activeStationIndex / 6) * 100;
+  const progress =
+    activeStationIndex === null ? 0 : (activeStationIndex / Math.max(1, MAX_FLIGHT_INDEX)) * 100;
+  const discoverActive = discoverLinks.some((l) => l.index === activeStationIndex);
 
   return (
     <header
@@ -152,31 +181,55 @@ export const Navbar = () => {
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigation principale">
-          <NavLink to="/" end className={navLinkCls} data-testid="nav-link-home">
-            {principalLinks[0].label}
-            <span aria-hidden="true" className="nav-underline" />
-          </NavLink>
-          {/* « Pôles » est une salle de l'accueil : un bouton, pas une route. */}
-          <button
-            type="button"
-            onClick={() => goToStation(2, "/")}
-            className={cn(navLinkCls({ isActive: false }))}
-            data-testid="nav-link-poles"
-          >
-            {principalLinks[1].label}
-            <span aria-hidden="true" className="nav-underline" />
-          </button>
-          {principalLinks.slice(2).map((l) => (
+          {principalLinks.map((l) => (
             <NavLink
-              key={l.to}
+              key={l.id}
               to={l.to}
+              end={l.to === "/"}
               className={navLinkCls}
-              data-testid={`nav-link-${l.to.slice(1)}`}
+              data-testid={`nav-link-${l.testId}`}
+              onClick={() => scene?.flyToStation?.(l.index)}
             >
               {l.label}
               <span aria-hidden="true" className="nav-underline" />
             </NavLink>
           ))}
+          {/* « Découvrir » : les salles secondaires de la maquette. */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setMoreOpen((v) => !v)}
+              aria-expanded={moreOpen}
+              data-testid="nav-link-decouvrir"
+              className={cn(
+                "py-2 font-label text-xs font-semibold uppercase tracking-[0.24em] transition-colors min-h-[44px]",
+                discoverActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {t("sanctum.nav.decouvrir")} ▾
+            </button>
+            {moreOpen && (
+              <div
+                className="panel clip-blade-sm absolute right-0 top-full mt-3 grid w-72 grid-cols-2 gap-1 p-3"
+                data-testid="nav-discover-menu"
+              >
+                {discoverLinks.map((l) => (
+                  <button
+                    key={l.id}
+                    type="button"
+                    onClick={() => goToStation(l.index, l.to)}
+                    data-testid={`nav-link-${l.id}`}
+                    className={cn(
+                      "px-2 py-2 text-left font-label text-[0.68rem] font-semibold uppercase tracking-[0.18em] hover:text-primary",
+                      activeStationIndex === l.index ? "text-primary" : "text-foreground/85"
+                    )}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           {hasPlayerAccess && (
             <NavLink to="/espace-joueur" className={navLinkCls} data-testid="nav-link-player-space">
               <span className="inline-flex items-center gap-1.5"><Gamepad2 size={14} aria-hidden="true" />{t("nav.playerSpace")}</span>
@@ -196,7 +249,7 @@ export const Navbar = () => {
             to="/recrutement"
             data-testid="nav-cta-join"
             onClick={() => {
-              scene?.flyToStation?.(6);
+              scene?.flyToStation?.(recruitIndex);
               trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "navbar" });
             }}
             className={cn(goldBtnCls, "hidden sm:inline-flex")}
@@ -320,15 +373,15 @@ export const Navbar = () => {
           )}
 
           <div className="flex flex-col">
-            {principalLinks.map((l, i) => (
+            {[...principalLinks, ...discoverLinks].map((l) => (
               <button
-                key={`${l.to}-${l.index}`}
+                key={l.id}
                 type="button"
                 onClick={() => goToStation(l.index, l.to)}
                 className={cn(mobileLinkCls({ isActive: false }), "text-left")}
-                data-testid={`nav-mobile-link-${l.to === "/" ? (i === 0 ? "home" : "poles") : l.to.slice(1)}`}
+                data-testid={`nav-mobile-link-${l.testId ?? l.id}`}
               >
-                <span className="font-label text-xs text-primary/70">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-label text-xs text-primary/70">{String(l.index + 1).padStart(2, "0")}</span>
                 {l.label}
               </button>
             ))}
@@ -340,7 +393,7 @@ export const Navbar = () => {
               className={cn(goldBtnCls, "w-full")}
               onClick={() => {
                 setOpen(false);
-                scene?.flyToStation?.(6);
+                scene?.flyToStation?.(recruitIndex);
                 trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "mobile_navbar" });
               }}
               data-testid="nav-mobile-link-recrutement"

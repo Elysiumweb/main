@@ -385,30 +385,31 @@ export default function EmblemScene({ pathname, content }) {
     >
       <Canvas
         dpr={[1, 1.75]}
-        camera={{ position: [-0.35, 0.45, 9.6], fov: 38, near: 0.1, far: 120 }}
+        camera={{ position: [-0.35, 0.45, 9.6], fov: 38, near: 0.1, far: 140 }}
         gl={{
           antialias: true,
           powerPreference: "high-performance",
           alpha: false,
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.14,
+          toneMappingExposure: 1.0,
         }}
       >
         <color attach="background" args={[BG]} />
         <fog attach="fog" args={[BG, 14, 54]} />
-        <ambientLight intensity={0.5} color="#fff5dc" />
+        <ambientLight intensity={0.38} color="#fff5dc" />
         <hemisphereLight args={["#fff2cf", "#241b0c", 0.65]} />
         <directionalLight position={[6, 10, 8]} intensity={2.3} color="#fff2d1" />
         <directionalLight position={[-6, 4, -8]} intensity={0.95} color={BRONZE} />
-        <pointLight position={[0, 4, -48]} intensity={18} distance={28} decay={2} color={GOLD} />
-        <pointLight position={[0, 4, -96]} intensity={18} distance={28} decay={2} color={GOLD} />
-        <pointLight
-          position={[0, 4, -144]}
-          intensity={20}
-          distance={30}
-          decay={2}
-          color={GOLD_BRIGHT}
-        />
+        {[48, 120, 192, 264, 336, 408].map((z) => (
+          <pointLight
+            key={z}
+            position={[0, 4, -z]}
+            intensity={16}
+            distance={30}
+            decay={2}
+            color={GOLD}
+          />
+        ))}
 
         <Environment resolution={256} frames={1}>
           <Lightformer intensity={2.8} position={[0, 5.5, 2]} scale={[12, 3, 1]} color="#fff5d9" />
@@ -458,9 +459,9 @@ export default function EmblemScene({ pathname, content }) {
         />
         <SanctumArchitecture reduced={reduced} content={content} />
         <Sparkles
-          count={260}
-          position={[0, 1.5, -72]}
-          scale={[18, 10, 165]}
+          count={420}
+          position={[0, 1.5, -216]}
+          scale={[18, 10, 450]}
           size={2.3}
           speed={0.28}
           opacity={0.72}

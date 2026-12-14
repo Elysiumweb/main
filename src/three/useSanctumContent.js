@@ -2,11 +2,13 @@
 // Les monolithes de 3d-experience-studio portent des textes de démonstration ;
 // ici ils affichent les données Firestore du site dès qu'elles sont disponibles
 // et retombent sinon sur le contenu de la maquette (voir SanctumArchitecture).
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { getElysiumTeamName, getGameShortLabel, isRemovedGame } from "../lib/constants";
 import { getEffectiveMatchStatus } from "../lib/matchStatus";
+import { getSanctumPosters } from "../data/sanctumContent";
+import { useLang } from "../lib/i18n";
 
 const GOLD = "#dbb965";
 const EMBER = "#f06a38";
@@ -63,6 +65,9 @@ const buildResults = (matches) => {
 /** `null` tant que Firestore n'a rien renvoyé : la scène garde alors la maquette. */
 export function useSanctumContent() {
   const [content, setContent] = useState(null);
+  const { lang } = useLang();
+  // Les affiches 3D suivent la langue du site (textes de la maquette en FR).
+  const posters = useMemo(() => getSanctumPosters(lang), [lang]);
 
   useEffect(() => {
     let members = null;
@@ -103,5 +108,5 @@ export function useSanctumContent() {
     };
   }, []);
 
-  return content;
+  return useMemo(() => ({ ...(content || {}), posters }), [content, posters]);
 }

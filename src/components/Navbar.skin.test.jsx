@@ -60,7 +60,8 @@ describe("Navbar active states", () => {
     expect(menu.querySelector('[data-testid="nav-mobile-link-home"]')).toBeTruthy();
     expect(menu.querySelector('[data-testid="nav-mobile-link-equipe"]')).toBeTruthy();
     expect(menu.querySelector('[data-testid="nav-mobile-link-recrutement"]')).toBeTruthy();
-    // La maquette n'a pas d'entrée « Soutenir » : la page reste, mais déliée.
+    // La maquette enrichie lie toutes ses salles, « Soutenir » compris.
+    expect(menu.querySelector('[data-testid="nav-mobile-link-soutenir"]')).toBeTruthy();
     expect(menu.querySelector('[data-testid="nav-mobile-donate-link"]')).toBeNull();
   });
 });

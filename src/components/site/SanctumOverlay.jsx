@@ -2,7 +2,7 @@
 // (src/components/site/SanctumOverlay.tsx). Mêmes panneaux, mêmes positions,
 // mêmes classes ; les textes viennent de l'i18n du site et les données de
 // Firestore (effectif, matchs, postes ouverts, boutique).
-import { ArrowRight, Check, ExternalLink, PlayCircle, Send, Youtube } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, ExternalLink, PlayCircle, Send, Youtube } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { collection, onSnapshot } from "firebase/firestore";
@@ -31,12 +31,21 @@ import {
   WARMERS_URL,
 } from "@/lib/shopProducts";
 import { useSceneControl } from "@/three/SceneContext";
+import { stationIndexForId } from "@/three/sanctumFlight";
 import { useSanctumTrack } from "@/three/useSanctumTrack";
+import {
+  ABOUT_VALUES,
+  BRAND_FILES,
+  DONATION_USES,
+  getPosterCopy,
+  PARTNER_TIERS,
+} from "@/data/sanctumContent";
 import { cn } from "@/lib/utils";
 
 const MAX_PLAYERS = 8;
 const MAX_MATCH_ROWS = 4;
 const SPONTANEOUS = "__spontaneous__";
+const RECRUIT_INDEX = stationIndexForId("recrutement");
 const TWITCH_URL = SOCIALS.find((s) => s.icon === "twitch")?.url || "https://www.twitch.tv/elysiumxeva";
 const YOUTUBE_URL = SOCIALS.find((s) => s.icon === "youtube")?.url || "https://www.youtube.com/@elysiumfr";
 
@@ -117,6 +126,9 @@ export function SanctumOverlay({ matches = [], members = [] }) {
     [t]
   );
   const item = shopItems[shopIdx] ?? shopItems[0];
+  // Affiche éditoriale de la salle (actus, médias, staff, partenaires…) :
+  // même contenu que les monolithes 3D et que la maquette.
+  const poster = getPosterCopy(shown.id, lang);
   const roleValue = role || positions[0]?.title || SPONTANEOUS;
   const roleLabel = roleValue === SPONTANEOUS ? t("sanctum.recruit.role.spontaneous") : roleValue;
 
@@ -159,7 +171,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
               {t("home.tagline")}
             </p>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {t("home.heroSub")}
+              {t("sanctum.hero.sub")}
             </p>
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               {/* Accueil de la maquette : « Explorer l'univers 3D » fait voler la
@@ -170,14 +182,14 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                 data-testid="home-cta-explore"
                 onClick={() => flyToStation(1)}
               >
-                {t("sanctum.hero.explore")} <ArrowRight size={15} aria-hidden="true" />
+                {t("sanctum.hero.explore")} <ArrowDown size={15} aria-hidden="true" />
               </Button>
               <Button
                 variant="frame"
                 size="md"
                 data-testid="home-cta-join"
                 onClick={() => {
-                  flyToStation(6);
+                  flyToStation(RECRUIT_INDEX);
                   trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "home_hero" });
                 }}
               >
@@ -217,7 +229,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                   EVA · {t("home.games.eva.short")} &amp; Rocket League
                 </p>
               </div>
-              <Button variant="gold" size="sm" onClick={() => flyToStation(3)}>
+              <Button variant="gold" size="sm" onClick={() => flyToStation(stationIndexForId("equipe"))}>
                 {t("sanctum.poles.cta")} <ArrowRight size={14} aria-hidden="true" />
               </Button>
             </div>
@@ -399,6 +411,101 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                 </Button>
                 <span className="text-[0.7rem] text-muted-foreground">{t("sanctum.shop.partner")}</span>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* SALLES ÉDITORIALES — l'affiche de chaque salle de la maquette */}
+        {poster && shown.id !== "manifeste" && (
+          <div key={shown.id} className="pointer-events-auto max-w-lg">
+            <div className="panel clip-blade p-5 sm:p-7">
+              <p className="eyebrow">
+                {shown.code} · {poster.eyebrow}
+              </p>
+              <h2 className="mt-2 font-display text-xl font-black uppercase text-foreground sm:text-3xl">
+                {t(`sanctum.station.${shown.id}`)}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {poster.subline}
+              </p>
+
+              {shown.id === "partenaires" && (
+                <div className="mt-4 grid grid-cols-3 gap-2">
+                  {PARTNER_TIERS.map((tier) => (
+                    <div key={tier.id} className="border border-border/70 bg-background/60 p-2.5">
+                      <p className="font-label text-[0.6rem] uppercase tracking-[0.22em] text-primary">
+                        {tier.label}
+                      </p>
+                      <p className="font-display text-xs font-bold text-foreground sm:text-sm">
+                        {tier.price}
+                      </p>
+                      <p className="text-[0.65rem] text-muted-foreground">
+                        {lang === "en" ? tier.en.engagement : tier.engagement}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {shown.id === "a-propos" && (
+                <ul className="mt-4 space-y-2">
+                  {ABOUT_VALUES.map((value) => (
+                    <li
+                      key={value.title}
+                      className="border-l border-primary/50 pl-3 text-xs text-muted-foreground"
+                    >
+                      <span className="font-display font-bold uppercase text-foreground">
+                        {value.title}
+                      </span>{" "}
+                      — {lang === "en" ? value.en : value.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {shown.id === "soutenir" && (
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                  {DONATION_USES.map((use) => (
+                    <div key={use.title} className="border border-border/70 bg-background/60 p-2.5">
+                      <p className="font-display text-[0.7rem] font-bold uppercase text-foreground">
+                        {use.title}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {shown.id === "support" && (
+                <div className="mt-5">
+                  <Button variant="discord" size="sm" asChild>
+                    <a
+                      href={DISCORD_INVITE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent(ANALYTICS_EVENTS.DISCORD_CLICK, { source: "sanctum_support" })
+                      }
+                    >
+                      {t("sanctum.poster.supportCta")} <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  </Button>
+                </div>
+              )}
+
+              {shown.id === "presse" && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {BRAND_FILES.map((file) => (
+                    <a
+                      key={file}
+                      href={`/brand/${file}`}
+                      download
+                      className="clip-blade-sm border border-border px-2.5 py-1 font-label text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground hover:text-primary"
+                    >
+                      {file.replace(".png", "")}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}
