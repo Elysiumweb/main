@@ -40,6 +40,19 @@ import {
   getPosterCopy,
   PARTNER_TIERS,
 } from "@/data/sanctumContent";
+import { useSanctumRoom } from "@/hooks/useSanctumRoom";
+import {
+  CalendarRoom,
+  CompetitionsRoom,
+  DonateRoom,
+  MediaRoom,
+  NewsRoom,
+  OpponentsRoom,
+  PartnersRoom,
+  PressRoom,
+  StaffRoom,
+  StatsRoom,
+} from "./SanctumRooms";
 import { cn } from "@/lib/utils";
 
 const MAX_PLAYERS = 8;
@@ -49,9 +62,14 @@ const RECRUIT_INDEX = stationIndexForId("recrutement");
 const TWITCH_URL = SOCIALS.find((s) => s.icon === "twitch")?.url || "https://www.twitch.tv/elysiumxeva";
 const YOUTUBE_URL = SOCIALS.find((s) => s.icon === "youtube")?.url || "https://www.youtube.com/@elysiumfr";
 
-export function SanctumOverlay({ matches = [], members = [] }) {
+export function SanctumOverlay({ matches: matchesProp = [], members: membersProp = [] }) {
   const { activeStation, inspectMode, flyToStation } = useSceneControl();
   const { t, lang } = useLang();
+  // Les petites fenêtres affichent les données réelles du site : effectif et
+  // matchs pour tout le sanctuaire, plus la collection de la salle courante.
+  const room = useSanctumRoom(activeStation.id);
+  const matches = room.matches || matchesProp;
+  const members = room.roster || membersProp;
   const inSanctum = useSanctumTrack();
   // Comme la maquette : le panneau affiché suit la salle où se trouve la caméra.
   // Sur l'accueil, la molette traverse donc les 7 salles (Sanctuaire, L'Éclat,
@@ -269,9 +287,11 @@ export function SanctumOverlay({ matches = [], members = [] }) {
               ) : (
                 <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {players.slice(0, MAX_PLAYERS).map((p) => (
-                    <div
+                    <Link
                       key={p.id}
+                      to={`/equipe/${p.id}`}
                       className="border border-border/70 bg-background/60 p-3 transition-colors hover:border-primary/60"
+                      data-testid={`sanctum-player-${p.id}`}
                     >
                       <p className="font-label text-[0.6rem] uppercase tracking-[0.22em] text-primary">
                         {getGameShortLabel(p.game)}
@@ -280,18 +300,16 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                         {p.pseudo}
                       </p>
                       <p className="text-xs text-muted-foreground">{p.ingameRole || "—"}</p>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               )}
-              {players.length > MAX_PLAYERS && (
-                <Link
-                  to="/equipe"
-                  className="mt-4 inline-flex items-center gap-1.5 font-label text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-primary hover:underline"
-                >
-                  {t("home.proof.viewTeam")} <ArrowRight size={12} aria-hidden="true" />
-                </Link>
-              )}
+              <Link
+                to="/equipe?plein=1"
+                className="mt-4 inline-flex items-center gap-1.5 font-label text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-primary hover:underline"
+              >
+                {t("sanctum.room.all")} <ArrowRight size={12} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         )}
@@ -324,9 +342,11 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                   {matchRows.map((m) => {
                     const finished = getEffectiveMatchStatus(m) === "finished";
                     return (
-                      <div
+                      <Link
                         key={m.id}
+                        to={`/resultats/${m.id}`}
                         className="flex items-center justify-between gap-3 border border-border/60 bg-background/65 px-3.5 py-2.5 transition-colors hover:border-primary/60"
+                        data-testid={`sanctum-match-${m.id}`}
                       >
                         <div className="min-w-0">
                           <p className="font-label text-[0.6rem] uppercase tracking-[0.22em] text-primary">
@@ -345,11 +365,17 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                             {fmtDate(m.date, lang)}
                           </span>
                         )}
-                      </div>
+                      </Link>
                     );
                   })}
                 </div>
               )}
+              <Link
+                to="/resultats?plein=1"
+                className="mt-3 inline-flex items-center gap-1.5 font-label text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-primary hover:underline"
+              >
+                {t("sanctum.room.all")} <ArrowRight size={12} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         )}
@@ -429,6 +455,22 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                 {poster.subline}
               </p>
 
+              {/* Chaque salle montre ses informations réelles, cliquables vers
+                  la page 2D correspondante (fiche ou page complète). */}
+              {shown.id === "actus" && <NewsRoom articles={room.articles || []} />}
+              {shown.id === "medias" && <MediaRoom media={room.media || []} />}
+              {shown.id === "staff" && <StaffRoom roster={members} max={6} />}
+              {shown.id === "adversaires" && (
+                <OpponentsRoom matches={matches} opponents={room.opponents || []} />
+              )}
+              {shown.id === "competitions" && (
+                <CompetitionsRoom competitions={room.competitions || []} />
+              )}
+              {shown.id === "statistiques" && <StatsRoom matches={matches} />}
+              {shown.id === "calendrier" && (
+                <CalendarRoom events={room.communityEvents || []} matches={matches} />
+              )}
+
               {shown.id === "partenaires" && (
                 <div className="mt-4 grid grid-cols-3 gap-2">
                   {PARTNER_TIERS.map((tier) => (
@@ -447,6 +489,10 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                 </div>
               )}
 
+              {shown.id === "partenaires" && (
+                <PartnersRoom partners={room.partners || []} max={4} />
+              )}
+
               {shown.id === "a-propos" && (
                 <ul className="mt-4 space-y-2">
                   {ABOUT_VALUES.map((value) => (
@@ -463,17 +509,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                 </ul>
               )}
 
-              {shown.id === "soutenir" && (
-                <div className="mt-4 grid grid-cols-2 gap-2">
-                  {DONATION_USES.map((use) => (
-                    <div key={use.title} className="border border-border/70 bg-background/60 p-2.5">
-                      <p className="font-display text-[0.7rem] font-bold uppercase text-foreground">
-                        {use.title}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
+              {shown.id === "soutenir" && <DonateRoom uses={DONATION_USES} />}
 
               {shown.id === "support" && (
                 <div className="mt-5">
@@ -489,23 +525,16 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                       {t("sanctum.poster.supportCta")} <ExternalLink size={12} aria-hidden="true" />
                     </a>
                   </Button>
+                  <Link
+                    to="/support?plein=1"
+                    className="mt-3 inline-flex items-center gap-1.5 font-label text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-primary hover:underline"
+                  >
+                    {t("sanctum.room.all")} <ArrowRight size={12} aria-hidden="true" />
+                  </Link>
                 </div>
               )}
 
-              {shown.id === "presse" && (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {BRAND_FILES.map((file) => (
-                    <a
-                      key={file}
-                      href={`/brand/${file}`}
-                      download
-                      className="clip-blade-sm border border-border px-2.5 py-1 font-label text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground hover:text-primary"
-                    >
-                      {file.replace(".png", "")}
-                    </a>
-                  ))}
-                </div>
-              )}
+              {shown.id === "presse" && <PressRoom files={BRAND_FILES} />}
             </div>
           </div>
         )}

@@ -104,9 +104,21 @@ const SkipLink = () => (
  * pas. Les pages historiques du site, elles, retrouvent leur défilement.
  * (Classes posées sur `<html>`, voir src/index.css.)
  */
+/**
+ * Mode d'affichage : scène 3D (`true`) ou page 2D classique (`false`).
+ *
+ * Les salles du sanctuaire ont aussi leur page 2D d'origine : le paramètre
+ * `?plein=1` la rouvre telle qu'elle était avant la maquette (c'est ce que
+ * font les liens « voir la page complète » des petites fenêtres).
+ */
+const useStageMode = () => {
+  const { pathname, search } = useLocation();
+  const fullPage = new URLSearchParams(search).get("plein") === "1";
+  return isDesignRoute(pathname) && !fullPage;
+};
+
 const usePageMode = () => {
-  const { pathname } = useLocation();
-  const design = isDesignRoute(pathname);
+  const design = useStageMode();
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("sanctum-stage", design);
@@ -117,10 +129,7 @@ const usePageMode = () => {
 
 /** La navbar appartient à la scène sur les cinq pages du design ; les pages
  *  déliées, elles, gardent l'en-tête du site. */
-const NavbarShim = () => {
-  const { pathname } = useLocation();
-  return isDesignRoute(pathname) ? null : <Navbar />;
-};
+const NavbarShim = () => (useStageMode() ? null : <Navbar />);
 
 /**
  * Mise en page publique — deux modes.
@@ -134,10 +143,7 @@ const NavbarShim = () => {
  * espace joueur, admin…) ne sont plus liées : elles gardent leur route, leur
  * code et leur propre mise en page, avec le fond 3D en toile de fond.
  */
-const PublicLayout = () => {
-  const { pathname } = useLocation();
-  return isDesignRoute(pathname) ? <SanctumStage /> : <LegacyLayout />;
-};
+const PublicLayout = () => (useStageMode() ? <SanctumStage /> : <LegacyLayout />);
 
 const LegacyLayout = () => {
   const { pathname } = useLocation();
@@ -164,9 +170,7 @@ const LazyPlayerLayout = () => {
 };
 
 function PageChrome() {
-  usePageMode();
-  const { pathname } = useLocation();
-  const design = isDesignRoute(pathname);
+  const design = usePageMode();
   return (
     <>
       <SkipLink />
