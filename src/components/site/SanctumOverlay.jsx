@@ -4,7 +4,7 @@
 // Firestore (effectif, matchs, postes ouverts, boutique).
 import { ArrowRight, Check, ExternalLink, PlayCircle, Send, Youtube } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { collection, onSnapshot } from "firebase/firestore";
 import { toast } from "sonner";
 import { Button } from "./Button";
@@ -43,8 +43,12 @@ const YOUTUBE_URL = SOCIALS.find((s) => s.icon === "youtube")?.url || "https://w
 export function SanctumOverlay({ matches = [], members = [] }) {
   const { activeStation, inspectMode, flyToStation } = useSceneControl();
   const { t, lang } = useLang();
-  const navigate = useNavigate();
   const inSanctum = useSanctumTrack();
+  // Comme la maquette : le panneau affiché suit la salle où se trouve la caméra.
+  // Sur l'accueil, la molette traverse donc les 7 salles (Sanctuaire, L'Éclat,
+  // Les Pôles, L'Équipe, Résultats, Boutique, La Légion) ; la route ne fait que
+  // poser la caméra au bon endroit à l'arrivée.
+  const shown = activeStation;
   const [teamFilter, setTeamFilter] = useState("all");
   const [shopIdx, setShopIdx] = useState(0);
   const [positions, setPositions] = useState([]);
@@ -53,6 +57,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
   const [role, setRole] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     return onSnapshot(
@@ -122,18 +127,12 @@ export function SanctumOverlay({ matches = [], members = [] }) {
       return;
     }
     setError("");
-    // La candidature réelle se dépose sur /recrutement (formulaire complet :
-    // âge, consentement, anti-spam). On y arrive avec les champs déjà remplis.
-    const params = new URLSearchParams({
-      pseudo: pseudo.trim(),
-      discord: discord.trim(),
-      experience: message.trim(),
-    });
-    if (roleValue === SPONTANEOUS) params.set("mode", "spontaneous");
-    else params.set("position", roleValue);
+    // Comme la maquette : le panneau confirme sur place et renvoie vers Discord.
+    // La candidature complète (âge, consentement, anti-spam) se dépose depuis la
+    // page /recrutement, qui reste dans le code.
+    setSubmitted(true);
     trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "home_sanctum_recruit" });
     toast.success(t("sanctum.recruit.toast"));
-    navigate(`/recrutement?${params.toString()}`);
   };
 
   if (inspectMode) return null;
@@ -142,12 +141,12 @@ export function SanctumOverlay({ matches = [], members = [] }) {
     <div
       className={cn(
         "pointer-events-none fixed inset-0 z-20 flex flex-col justify-end px-4 pb-16 pt-20 transition-opacity duration-300 sm:px-8 sm:pb-20 md:justify-center",
-        inSanctum ? "opacity-100" : "invisible opacity-0"
+        inSanctum ? "opacity-100" : "pointer-events-none invisible opacity-0"
       )}
     >
       <div className="mx-auto w-full max-w-7xl">
         {/* 01 · SANCTUAIRE */}
-        {activeStation.id === "sanctuaire" && (
+        {shown.id === "sanctuaire" && (
           <div key="sanctuaire" className="pointer-events-auto max-w-xl" data-testid="home-hero">
             <p className="eyebrow mb-3 sm:mb-4">{t("sanctum.eyebrow")}</p>
             <h1 className="whitespace-nowrap font-display text-[clamp(2.6rem,6.4vw,5.5rem)] font-black uppercase leading-[0.88]">
@@ -163,26 +162,33 @@ export function SanctumOverlay({ matches = [], members = [] }) {
               {t("home.heroSub")}
             </p>
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
-              <Button variant="gold" size="md" asChild>
-                <Link
-                  to="/recrutement"
-                  data-testid="home-cta-join"
-                  onClick={() => trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "home_hero" })}
-                >
-                  {t("home.cta.join")} <ArrowRight size={15} aria-hidden="true" />
-                </Link>
+              {/* Accueil de la maquette : « Explorer l'univers 3D » fait voler la
+                  caméra, « Nous rejoindre » saute à la salle recrutement. */}
+              <Button
+                variant="gold"
+                size="md"
+                data-testid="home-cta-explore"
+                onClick={() => flyToStation(1)}
+              >
+                {t("sanctum.hero.explore")} <ArrowRight size={15} aria-hidden="true" />
               </Button>
-              <Button variant="frame" size="md" asChild>
-                <Link to="/resultats" data-testid="home-cta-results">
-                  {t("home.cta.results")}
-                </Link>
+              <Button
+                variant="frame"
+                size="md"
+                data-testid="home-cta-join"
+                onClick={() => {
+                  flyToStation(6);
+                  trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "home_hero" });
+                }}
+              >
+                {t("home.cta.join")}
               </Button>
             </div>
           </div>
         )}
 
         {/* 02 · L'ÉCLAT (MANIFESTE) */}
-        {activeStation.id === "manifeste" && (
+        {shown.id === "manifeste" && (
           <div key="manifeste" className="pointer-events-auto ml-auto max-w-lg">
             <div className="panel clip-blade p-6 sm:p-8">
               <p className="eyebrow mb-2">02 · {t("home.manifesto.title")}</p>
@@ -202,7 +208,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
         )}
 
         {/* 03 · LES PÔLES */}
-        {activeStation.id === "poles" && (
+        {shown.id === "poles" && (
           <div key="poles" className="pointer-events-auto mx-auto mt-auto max-w-2xl md:mt-64">
             <div className="panel clip-blade-sm flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center">
               <div>
@@ -219,7 +225,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
         )}
 
         {/* 04 · L'ÉQUIPE */}
-        {activeStation.id === "equipe" && (
+        {shown.id === "equipe" && (
           <div key="equipe" className="pointer-events-auto max-w-2xl md:mt-52">
             <div className="panel clip-blade p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -251,9 +257,8 @@ export function SanctumOverlay({ matches = [], members = [] }) {
               ) : (
                 <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {players.slice(0, MAX_PLAYERS).map((p) => (
-                    <Link
+                    <div
                       key={p.id}
-                      to={`/equipe/${p.id}`}
                       className="border border-border/70 bg-background/60 p-3 transition-colors hover:border-primary/60"
                     >
                       <p className="font-label text-[0.6rem] uppercase tracking-[0.22em] text-primary">
@@ -263,7 +268,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                         {p.pseudo}
                       </p>
                       <p className="text-xs text-muted-foreground">{p.ingameRole || "—"}</p>
-                    </Link>
+                    </div>
                   ))}
                 </div>
               )}
@@ -280,7 +285,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
         )}
 
         {/* 05 · RÉSULTATS */}
-        {activeStation.id === "resultats" && (
+        {shown.id === "resultats" && (
           <div key="resultats" className="pointer-events-auto max-w-lg">
             <div className="panel clip-blade p-5 sm:p-6">
               <div className="flex items-center justify-between">
@@ -307,9 +312,8 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                   {matchRows.map((m) => {
                     const finished = getEffectiveMatchStatus(m) === "finished";
                     return (
-                      <Link
+                      <div
                         key={m.id}
-                        to={`/resultats/${m.id}`}
                         className="flex items-center justify-between gap-3 border border-border/60 bg-background/65 px-3.5 py-2.5 transition-colors hover:border-primary/60"
                       >
                         <div className="min-w-0">
@@ -329,7 +333,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                             {fmtDate(m.date, lang)}
                           </span>
                         )}
-                      </Link>
+                      </div>
                     );
                   })}
                 </div>
@@ -339,7 +343,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
         )}
 
         {/* 06 · BOUTIQUE */}
-        {activeStation.id === "boutique" && (
+        {shown.id === "boutique" && (
           <div key="boutique" className="pointer-events-auto ml-auto max-w-lg">
             <div className="panel clip-blade p-5 sm:p-7">
               <div className="flex items-center justify-between gap-2">
@@ -400,7 +404,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
         )}
 
         {/* 07 · LA LÉGION (RECRUTEMENT & COMMUNAUTÉ) */}
-        {activeStation.id === "recrutement" && (
+        {shown.id === "recrutement" && (
           <div key="recrutement" className="pointer-events-auto max-w-lg">
             <div className="panel clip-blade p-5 sm:p-6">
               <p className="eyebrow">07 · {t("sanctum.recruit.eyebrow")}</p>
@@ -448,6 +452,13 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                   className="w-full border border-input bg-background/75 px-3 py-2 text-xs text-foreground focus:border-primary focus:outline-none"
                 />
                 {error && <p className="text-xs text-destructive">{error}</p>}
+                {submitted && !error && (
+                  <p className="text-xs text-victory">
+                    {t("sanctum.recruit.thanks")
+                      .replace("{pseudo}", pseudo.trim())
+                      .replace("{role}", roleLabel)}
+                  </p>
+                )}
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <Button type="submit" variant="gold" size="sm">
                     {t("sanctum.recruit.submit")} <Send size={13} aria-hidden="true" />

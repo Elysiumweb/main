@@ -127,6 +127,29 @@ export const SANCTUM_STATIONS = [
 
 export const MAX_FLIGHT_INDEX = SANCTUM_STATIONS.length - 1;
 
+/**
+ * Salles visibles sur le site — exactement celles de la maquette :
+ * 01 Sanctuaire, 02 L'Éclat, 03 Les Pôles, 04 L'Équipe, 05 Résultats,
+ * 06 Boutique, 07 La Légion. Les autres pages du site restent dans le code
+ * (routes, back-office, espace joueur) mais ne sont plus liées ni affichées.
+ */
+export const VISIBLE_STATIONS = SANCTUM_STATIONS;
+
+/** Les cinq adresses de la maquette : accueil, équipe, résultats, boutique,
+ *  recrutement. Toute autre page garde sa route mais reste déliée. */
+export const DESIGN_ROUTES = ["/", "/equipe", "/resultats", "/boutique", "/recrutement"];
+
+export function isDesignRoute(pathname) {
+  const clean = pathname && pathname.length > 1 ? pathname.replace(/\/+$/, "") : "/";
+  return DESIGN_ROUTES.includes(clean);
+}
+
+/** Salle affichée pour une URL : les pages non liées retombent sur l'accueil. */
+export function visibleStationForRoute(pathname) {
+  const index = stationIndexForRoute(pathname);
+  return SANCTUM_STATIONS[index] ?? SANCTUM_STATIONS[0];
+}
+
 export function stationIndexForRoute(pathname) {
   const clean = pathname && pathname.length > 1 ? pathname.replace(/\/+$/, "") : "/";
   if (clean === "/equipe") return 3;

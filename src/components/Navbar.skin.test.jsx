@@ -58,7 +58,9 @@ describe("Navbar active states", () => {
     const menu = container.querySelector('[data-testid="nav-mobile-menu"]');
     expect(menu).toBeTruthy();
     expect(menu.querySelector('[data-testid="nav-mobile-link-home"]')).toBeTruthy();
-    expect(menu.querySelector('[data-testid="nav-mobile-donate-link"]')).toBeTruthy();
+    expect(menu.querySelector('[data-testid="nav-mobile-link-equipe"]')).toBeTruthy();
     expect(menu.querySelector('[data-testid="nav-mobile-link-recrutement"]')).toBeTruthy();
+    // La maquette n'a pas d'entrée « Soutenir » : la page reste, mais déliée.
+    expect(menu.querySelector('[data-testid="nav-mobile-donate-link"]')).toBeNull();
   });
 });

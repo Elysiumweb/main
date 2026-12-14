@@ -1,16 +1,14 @@
 import "@/App.css";
 import { lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
-import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/react";
 import { LanguageProvider } from "@/lib/i18n";
 import { AuthProvider } from "@/context/AuthContext";
 import { Navbar } from "@/components/Navbar";
-import { SceneControlProvider } from "@/three/SceneContext";
-import { useSanctumTrack } from "@/three/useSanctumTrack";
 import { SceneBackdrop } from "@/components/site/SceneBackdrop";
-import { SanctumRail } from "@/components/site/SanctumRail";
-import { SceneHudDock } from "@/components/site/SceneHudDock";
+import { isDesignRoute } from "@/three/sanctumFlight";
+import { SceneControlProvider } from "@/three/SceneContext";
+import { SanctumStage } from "@/components/site/SanctumStage";
 import { Footer } from "@/components/Footer";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { PushConsent } from "@/components/PushConsent";
@@ -101,30 +99,57 @@ const SkipLink = () => (
   </a>
 );
 
+/**
+ * Les cinq pages du design sont des scènes plein écran : le document ne défile
+ * pas. Les pages historiques du site, elles, retrouvent leur défilement.
+ * (Classes posées sur `<html>`, voir src/index.css.)
+ */
+const usePageMode = () => {
+  const { pathname } = useLocation();
+  const design = isDesignRoute(pathname);
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("sanctum-stage", design);
+    root.classList.toggle("sanctum-page", !design);
+  }, [design]);
+  return design;
+};
+
+/** La navbar appartient à la scène sur les cinq pages du design ; les pages
+ *  déliées, elles, gardent l'en-tête du site. */
+const NavbarShim = () => {
+  const { pathname } = useLocation();
+  return isDesignRoute(pathname) ? null : <Navbar />;
+};
+
+/**
+ * Mise en page publique — deux modes.
+ *
+ * Les cinq pages de la maquette (`/`, `/equipe`, `/resultats`, `/boutique`,
+ * `/recrutement`) forment une scène plein écran : `<SanctumStage>` porte la
+ * navbar, la scène 3D, l'overlay du sanctuaire, le rail, le dock et les toasts ;
+ * le contenu de la page vit dans le `main` en `sr-only` (SEO, lecteurs d'écran).
+ *
+ * Les pages historiques du site (actus, calendrier, support, partenaires,
+ * espace joueur, admin…) ne sont plus liées : elles gardent leur route, leur
+ * code et leur propre mise en page, avec le fond 3D en toile de fond.
+ */
 const PublicLayout = () => {
+  const { pathname } = useLocation();
+  return isDesignRoute(pathname) ? <SanctumStage /> : <LegacyLayout />;
+};
+
+const LegacyLayout = () => {
   const { pathname } = useLocation();
   return (
     <>
-      <SceneBackdrop />
+      <SceneBackdrop dimmed />
       <main id="main-content" tabIndex={-1} className="outline-none focus-visible:outline-none relative z-10">
         <RouteChunkBoundary routeKey={pathname}>
           <Outlet />
         </RouteChunkBoundary>
       </main>
       <Footer />
-    </>
-  );
-};
-
-/** Rail des salles 3D + dock 360° : uniquement pendant le sanctuaire de l'accueil. */
-const SanctumChrome = () => {
-  const { pathname } = useLocation();
-  const inSanctum = useSanctumTrack();
-  if (pathname !== "/" || !inSanctum) return null;
-  return (
-    <>
-      <SanctumRail />
-      <SceneHudDock />
     </>
   );
 };
@@ -138,6 +163,32 @@ const LazyPlayerLayout = () => {
   );
 };
 
+function PageChrome() {
+  usePageMode();
+  const { pathname } = useLocation();
+  const design = isDesignRoute(pathname);
+  return (
+    <>
+      <SkipLink />
+      <NavbarShim />
+      <GlobalSearch />
+      {/* Sur les cinq pages du design, les bandeaux du site restent montés et
+          annoncés (fonctionnalité intacte) mais ne s'affichent pas sur la scène. */}
+      {design ? (
+        <div className="sr-only">
+          <AnnouncementBanner />
+          <VerifyEmailBanner />
+        </div>
+      ) : (
+        <>
+          <AnnouncementBanner />
+          <VerifyEmailBanner />
+        </>
+      )}
+    </>
+  );
+}
+
 function App() {
   return (
     <LanguageProvider>
@@ -147,11 +198,7 @@ function App() {
             <SEOManager />
             <RedirectGate />
             <PageViewTracker />
-            <SkipLink />
-            <Navbar />
-            <AnnouncementBanner />
-            <VerifyEmailBanner />
-            <GlobalSearch />
+            <PageChrome />
             <Routes>
               <Route element={<PublicLayout />}>
                 <Route path="/" element={<Home />} />
@@ -199,11 +246,9 @@ function App() {
                 <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>
-            <SanctumChrome />
             <UpdatePrompt />
             <PushConsent />
             <CookieConsent />
-            <Toaster theme="dark" position="bottom-left" toastOptions={{ className: "panel clip-blade-sm text-foreground font-sans", style: { background: "oklch(0.145 0.008 85 / 96%)", border: "1px solid oklch(0.83 0.125 90 / 24%)", color: "oklch(0.955 0.012 95)", borderRadius: 0 } }} />
             <Analytics />
           </SceneControlProvider>
         </BrowserRouter>

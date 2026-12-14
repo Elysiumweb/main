@@ -1,28 +1,47 @@
-// Visibilité de la piste du sanctuaire (accueil) : le rail, le dock et l'overlay
-// n'accompagnent que les 7 stations ; ils s'effacent dès que l'on passe aux
-// sections de contenu qui suivent.
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { isDesignRoute, stationIndexForRoute } from "@/three/sanctumFlight";
+import { useSceneControl } from "@/three/SceneContext";
 
+/** Adresse de chaque salle — la maquette en a cinq, la scène sept. */
+const ROUTE_BY_STATION = ["/", "/", "/", "/equipe", "/resultats", "/boutique", "/recrutement"];
+
+/**
+ * Indique si la scène 3D doit être visible pour la route courante.
+ *
+ * La maquette n'affiche le sanctuaire que sur ses cinq pages ; les pages
+ * historiques du site gardent leurs routes mais restent déliées, sans scène.
+ *
+ * Elle garde aussi l'URL et la salle synchronisées : à l'arrivée sur une page,
+ * la caméra vole vers la salle correspondante ; quand la molette, les flèches
+ * ou un glissement font changer de salle, l'URL suit (sans empiler d'historique).
+ */
 export function useSanctumTrack() {
-  const [visible, setVisible] = useState(true);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { inspectMode, activeStationIndex, flyToStation } = useSceneControl();
+  const routeStation = stationIndexForRoute(pathname);
+  const onStation = isDesignRoute(pathname);
+  const lastRouteRef = useRef(null);
 
+  // Route → caméra : uniquement quand l'URL change, pour ne pas ramener la
+  // caméra en arrière quand l'URL suit la salle (effet suivant).
   useEffect(() => {
-    const update = () => {
-      const track = document.getElementById("sanctum-track");
-      if (!track) {
-        setVisible(false);
-        return;
-      }
-      setVisible(track.getBoundingClientRect().bottom > window.innerHeight);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
+    if (!onStation) return;
+    if (lastRouteRef.current === pathname) return;
+    lastRouteRef.current = pathname;
+    flyToStation(routeStation);
+  }, [onStation, pathname, routeStation, flyToStation]);
 
-  return visible;
+  // Caméra → route : la barre d'adresse reflète la salle courante, comme dans
+  // la maquette (chaque salle a son adresse).
+  useEffect(() => {
+    if (!onStation) return;
+    const target = ROUTE_BY_STATION[activeStationIndex];
+    if (!target || target === pathname) return;
+    lastRouteRef.current = target;
+    navigate(target, { replace: true });
+  }, [activeStationIndex, onStation, pathname, navigate]);
+
+  return onStation && !inspectMode;
 }
