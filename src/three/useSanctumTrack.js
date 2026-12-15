@@ -1,16 +1,17 @@
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { isDesignRoute, stationIndexForRoute } from "@/three/sanctumFlight";
+import { isDesignRoute, SANCTUM_STATIONS, stationIndexForRoute } from "@/three/sanctumFlight";
 import { useSceneControl } from "@/three/SceneContext";
 
-/** Adresse de chaque salle — la maquette en a cinq, la scène sept. */
-const ROUTE_BY_STATION = ["/", "/", "/", "/equipe", "/resultats", "/boutique", "/recrutement"];
+/** Adresse de chaque salle, dans l'ordre de la maquette (19 salles). */
+const ROUTE_BY_STATION = SANCTUM_STATIONS.map((station) => station.route);
 
 /**
  * Indique si la scène 3D doit être visible pour la route courante.
  *
- * La maquette n'affiche le sanctuaire que sur ses cinq pages ; les pages
- * historiques du site gardent leurs routes mais restent déliées, sans scène.
+ * La maquette enrichie donne une salle à chaque page publique ; les pages
+ * hors maquette (fiches, espace joueur, admin, mentions légales…) gardent
+ * leurs routes et leur mise en page habituelle, sans scène.
  *
  * Elle garde aussi l'URL et la salle synchronisées : à l'arrivée sur une page,
  * la caméra vole vers la salle correspondante ; quand la molette, les flèches

@@ -2,7 +2,7 @@
 // (src/components/site/SanctumOverlay.tsx). Mêmes panneaux, mêmes positions,
 // mêmes classes ; les textes viennent de l'i18n du site et les données de
 // Firestore (effectif, matchs, postes ouverts, boutique).
-import { ArrowRight, Check, ExternalLink, PlayCircle, Send, Youtube } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, ExternalLink, PlayCircle, Send, Youtube } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { collection, onSnapshot } from "firebase/firestore";
@@ -31,18 +31,46 @@ import {
   WARMERS_URL,
 } from "@/lib/shopProducts";
 import { useSceneControl } from "@/three/SceneContext";
+import { stationIndexForId } from "@/three/sanctumFlight";
 import { useSanctumTrack } from "@/three/useSanctumTrack";
+import {
+  ABOUT_VALUES,
+  BRAND_FILES,
+  DONATION_USES,
+  getPosterCopy,
+  PARTNER_TIERS,
+} from "@/data/sanctumContent";
+import { useSanctumRoom } from "@/hooks/useSanctumRoom";
+import {
+  CalendarRoom,
+  CompetitionsRoom,
+  DonateRoom,
+  DonateScreen,
+  MediaRoom,
+  NewsRoom,
+  OpponentsRoom,
+  PartnersRoom,
+  PressRoom,
+  StaffRoom,
+  StatsRoom,
+} from "./SanctumRooms";
 import { cn } from "@/lib/utils";
 
 const MAX_PLAYERS = 8;
 const MAX_MATCH_ROWS = 4;
 const SPONTANEOUS = "__spontaneous__";
+const RECRUIT_INDEX = stationIndexForId("recrutement");
 const TWITCH_URL = SOCIALS.find((s) => s.icon === "twitch")?.url || "https://www.twitch.tv/elysiumxeva";
 const YOUTUBE_URL = SOCIALS.find((s) => s.icon === "youtube")?.url || "https://www.youtube.com/@elysiumfr";
 
-export function SanctumOverlay({ matches = [], members = [] }) {
+export function SanctumOverlay({ matches: matchesProp = [], members: membersProp = [] }) {
   const { activeStation, inspectMode, flyToStation } = useSceneControl();
   const { t, lang } = useLang();
+  // Les petites fenêtres affichent les données réelles du site : effectif et
+  // matchs pour tout le sanctuaire, plus la collection de la salle courante.
+  const room = useSanctumRoom(activeStation.id);
+  const matches = room.matches || matchesProp;
+  const members = room.roster || membersProp;
   const inSanctum = useSanctumTrack();
   // Comme la maquette : le panneau affiché suit la salle où se trouve la caméra.
   // Sur l'accueil, la molette traverse donc les 7 salles (Sanctuaire, L'Éclat,
@@ -117,6 +145,11 @@ export function SanctumOverlay({ matches = [], members = [] }) {
     [t]
   );
   const item = shopItems[shopIdx] ?? shopItems[0];
+  // Affiche éditoriale de la salle (actus, médias, staff, partenaires…) :
+  // même contenu que les monolithes 3D et que la maquette.
+  const poster = getPosterCopy(shown.id, lang);
+  // Salle Soutenir : petite affiche à gauche + grand écran de don à droite.
+  const isDonateRoom = shown.id === "soutenir";
   const roleValue = role || positions[0]?.title || SPONTANEOUS;
   const roleLabel = roleValue === SPONTANEOUS ? t("sanctum.recruit.role.spontaneous") : roleValue;
 
@@ -159,7 +192,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
               {t("home.tagline")}
             </p>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {t("home.heroSub")}
+              {t("sanctum.hero.sub")}
             </p>
             <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               {/* Accueil de la maquette : « Explorer l'univers 3D » fait voler la
@@ -170,14 +203,14 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                 data-testid="home-cta-explore"
                 onClick={() => flyToStation(1)}
               >
-                {t("sanctum.hero.explore")} <ArrowRight size={15} aria-hidden="true" />
+                {t("sanctum.hero.explore")} <ArrowDown size={15} aria-hidden="true" />
               </Button>
               <Button
                 variant="frame"
                 size="md"
                 data-testid="home-cta-join"
                 onClick={() => {
-                  flyToStation(6);
+                  flyToStation(RECRUIT_INDEX);
                   trackEvent(ANALYTICS_EVENTS.RECRUIT_CLICK, { source: "home_hero" });
                 }}
               >
@@ -217,7 +250,7 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                   EVA · {t("home.games.eva.short")} &amp; Rocket League
                 </p>
               </div>
-              <Button variant="gold" size="sm" onClick={() => flyToStation(3)}>
+              <Button variant="gold" size="sm" onClick={() => flyToStation(stationIndexForId("equipe"))}>
                 {t("sanctum.poles.cta")} <ArrowRight size={14} aria-hidden="true" />
               </Button>
             </div>
@@ -257,9 +290,11 @@ export function SanctumOverlay({ matches = [], members = [] }) {
               ) : (
                 <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {players.slice(0, MAX_PLAYERS).map((p) => (
-                    <div
+                    <Link
                       key={p.id}
+                      to={`/equipe/${p.id}`}
                       className="border border-border/70 bg-background/60 p-3 transition-colors hover:border-primary/60"
+                      data-testid={`sanctum-player-${p.id}`}
                     >
                       <p className="font-label text-[0.6rem] uppercase tracking-[0.22em] text-primary">
                         {getGameShortLabel(p.game)}
@@ -268,18 +303,16 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                         {p.pseudo}
                       </p>
                       <p className="text-xs text-muted-foreground">{p.ingameRole || "—"}</p>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               )}
-              {players.length > MAX_PLAYERS && (
-                <Link
-                  to="/equipe"
-                  className="mt-4 inline-flex items-center gap-1.5 font-label text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-primary hover:underline"
-                >
-                  {t("home.proof.viewTeam")} <ArrowRight size={12} aria-hidden="true" />
-                </Link>
-              )}
+              <Link
+                to="/equipe?plein=1"
+                className="mt-4 inline-flex items-center gap-1.5 font-label text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-primary hover:underline"
+              >
+                {t("sanctum.room.all")} <ArrowRight size={12} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         )}
@@ -312,9 +345,11 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                   {matchRows.map((m) => {
                     const finished = getEffectiveMatchStatus(m) === "finished";
                     return (
-                      <div
+                      <Link
                         key={m.id}
+                        to={`/resultats/${m.id}`}
                         className="flex items-center justify-between gap-3 border border-border/60 bg-background/65 px-3.5 py-2.5 transition-colors hover:border-primary/60"
+                        data-testid={`sanctum-match-${m.id}`}
                       >
                         <div className="min-w-0">
                           <p className="font-label text-[0.6rem] uppercase tracking-[0.22em] text-primary">
@@ -333,11 +368,17 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                             {fmtDate(m.date, lang)}
                           </span>
                         )}
-                      </div>
+                      </Link>
                     );
                   })}
                 </div>
               )}
+              <Link
+                to="/resultats?plein=1"
+                className="mt-3 inline-flex items-center gap-1.5 font-label text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-primary hover:underline"
+              >
+                {t("sanctum.room.all")} <ArrowRight size={12} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         )}
@@ -400,6 +441,122 @@ export function SanctumOverlay({ matches = [], members = [] }) {
                 <span className="text-[0.7rem] text-muted-foreground">{t("sanctum.shop.partner")}</span>
               </div>
             </div>
+          </div>
+        )}
+
+        {/* SALLES ÉDITORIALES — l'affiche de chaque salle de la maquette */}
+        {poster && shown.id !== "manifeste" && (
+          <div
+            key={shown.id}
+            className={cn(
+              "pointer-events-auto",
+              // La salle Soutenir garde sa petite affiche à gauche et pose
+              // l'écran de don, large, sur la droite.
+              isDonateRoom
+                ? "flex w-full max-h-[calc(100svh-9rem)] flex-col gap-5 overflow-y-auto pr-1 lg:flex-row lg:items-start"
+                : "max-w-lg"
+            )}
+          >
+            <div className={cn("panel clip-blade p-5 sm:p-7", isDonateRoom && "w-full max-w-lg")}>
+              <p className="eyebrow">
+                {shown.code} · {poster.eyebrow}
+              </p>
+              <h2 className="mt-2 font-display text-xl font-black uppercase text-foreground sm:text-3xl">
+                {t(`sanctum.station.${shown.id}`)}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {poster.subline}
+              </p>
+
+              {/* Chaque salle montre ses informations réelles, cliquables vers
+                  la page 2D correspondante (fiche ou page complète). */}
+              {shown.id === "actus" && <NewsRoom articles={room.articles || []} />}
+              {shown.id === "medias" && <MediaRoom media={room.media || []} />}
+              {shown.id === "staff" && <StaffRoom roster={members} max={6} />}
+              {shown.id === "adversaires" && (
+                <OpponentsRoom matches={matches} opponents={room.opponents || []} />
+              )}
+              {shown.id === "competitions" && (
+                <CompetitionsRoom competitions={room.competitions || []} />
+              )}
+              {shown.id === "statistiques" && <StatsRoom matches={matches} />}
+              {shown.id === "calendrier" && (
+                <CalendarRoom events={room.communityEvents || []} matches={matches} />
+              )}
+
+              {shown.id === "partenaires" && (
+                <div className="mt-4 grid grid-cols-3 gap-2">
+                  {PARTNER_TIERS.map((tier) => (
+                    <div key={tier.id} className="border border-border/70 bg-background/60 p-2.5">
+                      <p className="font-label text-[0.6rem] uppercase tracking-[0.22em] text-primary">
+                        {tier.label}
+                      </p>
+                      <p className="font-display text-xs font-bold text-foreground sm:text-sm">
+                        {tier.price}
+                      </p>
+                      <p className="text-[0.65rem] text-muted-foreground">
+                        {lang === "en" ? tier.en.engagement : tier.engagement}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {shown.id === "partenaires" && (
+                <PartnersRoom partners={room.partners || []} max={4} />
+              )}
+
+              {shown.id === "a-propos" && (
+                <ul className="mt-4 space-y-2">
+                  {ABOUT_VALUES.map((value) => (
+                    <li
+                      key={value.title}
+                      className="border-l border-primary/50 pl-3 text-xs text-muted-foreground"
+                    >
+                      <span className="font-display font-bold uppercase text-foreground">
+                        {value.title}
+                      </span>{" "}
+                      — {lang === "en" ? value.en : value.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {shown.id === "soutenir" && <DonateRoom uses={DONATION_USES} />}
+
+              {shown.id === "support" && (
+                <div className="mt-5">
+                  <Button variant="discord" size="sm" asChild>
+                    <a
+                      href={DISCORD_INVITE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent(ANALYTICS_EVENTS.DISCORD_CLICK, { source: "sanctum_support" })
+                      }
+                    >
+                      {t("sanctum.poster.supportCta")} <ExternalLink size={12} aria-hidden="true" />
+                    </a>
+                  </Button>
+                  <Link
+                    to="/support?plein=1"
+                    className="mt-3 inline-flex items-center gap-1.5 font-label text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-primary hover:underline"
+                  >
+                    {t("sanctum.room.all")} <ArrowRight size={12} aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+
+              {shown.id === "presse" && <PressRoom files={BRAND_FILES} />}
+            </div>
+
+            {/* Écran de don : grand panneau à droite de la petite affiche — il
+                prend toute la largeur restante de l'overlay (max-w-7xl). */}
+            {isDonateRoom && (
+              <div className="w-full lg:min-w-0 lg:flex-1">
+                <DonateScreen />
+              </div>
+            )}
           </div>
         )}
 

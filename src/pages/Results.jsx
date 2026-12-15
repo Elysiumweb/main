@@ -15,7 +15,7 @@ import { PageBreadcrumb } from "../components/PageBreadcrumb";
 import { SITE_URL, useSEO } from "../lib/useSEO";
 
 const selectCls = "bg-card border border-border/70 px-3 py-2 text-sm text-foreground focus:outline-none focus:border-primary";
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 6;
 
 const getPeriodDates = (preset) => {
   const now = new Date();
@@ -165,7 +165,7 @@ export default function Results() {
     <div className="min-h-[70vh] bg-transparent">
       <section className="relative overflow-hidden pt-6 sm:pt-10">
         <div className="pattern-overlay" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 pb-6 pt-16 relative">
           <PageBreadcrumb className="opacity-80" items={[{ label: t("results.title") }]} />
           <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl uppercase leading-[0.95] text-gold" data-testid="results-title">{t("results.title")}</h1>
           <p className="text-muted-foreground mt-4 tracking-wide">{t("results.sub")}</p>
@@ -179,7 +179,27 @@ export default function Results() {
           )}
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-12 pt-2">
+        <div
+          className="flex gap-1 border-b border-border/50 mb-4"
+          data-testid="results-tabs"
+          role="tablist"
+          aria-label={t("results.title")}
+        >
+          {[[ "finished", Trophy], ["upcoming", CalendarClock], ...(hasCancelledMatches || tab === "cancelled" ? [["cancelled", Ban]] : [])].map(([k, Icon]) => (
+            <button
+              key={k}
+              onClick={() => setTab(k)}
+              data-testid={`results-tab-${k}`}
+              role="tab"
+              aria-selected={tab === k}
+              className={`flex items-center gap-2 px-5 py-3 text-xs uppercase tracking-[0.25em] border-b-2 -mb-px transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none ${tab === k ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+            >
+              <Icon size={14} aria-hidden="true" /> {t(`results.tab.${k}`)}
+            </button>
+          ))}
+        </div>
+
         {nextMatch && (
           <div className="border border-primary/30 bg-primary/5 px-5 py-4 mb-8 flex items-center flex-wrap gap-4" data-testid="results-next-countdown">
             <p className="eyebrow">
@@ -204,33 +224,6 @@ export default function Results() {
           </div>
         )}
 
-        {matches && matches.length > 0 && (
-          <div className="mb-8" data-testid="results-h2h">
-            <HeadToHeadPanel matches={matches} testId="results-h2h-panel" />
-            <Link to="/adversaires" className="mt-3 inline-flex text-xs uppercase tracking-widest text-primary hover:underline">Toutes les fiches adversaires →</Link>
-          </div>
-        )}
-
-        <div
-          className="flex gap-1 border-b border-border/50 mb-8"
-          data-testid="results-tabs"
-          role="tablist"
-          aria-label={t("results.title")}
-        >
-          {[[ "finished", Trophy], ["upcoming", CalendarClock], ...(hasCancelledMatches || tab === "cancelled" ? [["cancelled", Ban]] : [])].map(([k, Icon]) => (
-            <button
-              key={k}
-              onClick={() => setTab(k)}
-              data-testid={`results-tab-${k}`}
-              role="tab"
-              aria-selected={tab === k}
-              className={`flex items-center gap-2 px-5 py-3 text-xs uppercase tracking-[0.25em] border-b-2 -mb-px transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary motion-reduce:transition-none ${tab === k ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}
-            >
-              <Icon size={14} aria-hidden="true" /> {t(`results.tab.${k}`)}
-            </button>
-          ))}
-        </div>
-
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4" data-testid="results-filter-bar">
           <p className="text-xs text-muted-foreground" data-testid="results-count">
             {filtered.length} résultat{filtered.length !== 1 ? "s" : ""} {game!=="all" || competition!=="all" || from || to ? "· filtres actifs" : ""}
@@ -252,7 +245,7 @@ export default function Results() {
         )}
 
         {/* Presets */}
-        <div className="flex flex-wrap gap-2 mb-6" data-testid="results-presets">
+        <div className="flex flex-wrap gap-2 mb-3" data-testid="results-presets">
           <span className="text-xs uppercase tracking-widest text-muted-foreground/60 mr-2 py-1">Raccourcis :</span>
           {[
             ["season2026","Saison 2026"],
@@ -266,7 +259,7 @@ export default function Results() {
           {preset && <button onClick={()=> setPeriodPreset("")} className="text-xs text-primary hover:underline">Effacer preset ✕</button>}
         </div>
 
-        <div className="flex flex-wrap items-end gap-4 mb-10 overflow-x-auto pb-2 scrollbar-thin" data-testid="results-filters" style={{scrollbarWidth:"thin"}}>
+        <div className="flex flex-wrap items-end gap-4 mb-5 overflow-x-auto pb-2 scrollbar-thin" data-testid="results-filters" style={{scrollbarWidth:"thin"}}>
           <span className="hidden sm:inline text-xs text-muted-foreground/50 mr-2">← faire défiler →</span>
           <div>
             <label htmlFor="filter-game" className="text-xs uppercase tracking-[0.25em] text-muted-foreground block mb-1.5">{t("common.game")}</label>
@@ -337,23 +330,39 @@ export default function Results() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="results-grid">
               {filtered.slice(0, visibleCount).map((m) => <MatchCard key={m.id} match={m} nowMs={nowMs} initialOpen={m.id===matchParam} />)}
             </div>
-            {filtered.length > visibleCount && (
-              <div className="mt-10 flex flex-col items-center gap-3" data-testid="results-load-more">
-                <button
-                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                  data-testid="results-load-more-btn"
-                  className="border border-primary/50 text-primary text-xs font-display font-bold uppercase tracking-widest px-8 py-3 flex items-center gap-2 hover:bg-primary/10 transition-colors focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-                >
-                  <ChevronDown size={14} aria-hidden="true" /> {t("results.loadMore")}
-                </button>
-                <p className="text-xs text-muted-foreground">
-                  {Math.min(visibleCount, filtered.length)} {t("results.loaded")} {filtered.length}
+            {/* Pagination : bouton « Afficher plus » toujours en pied de liste */}
+            <div className="mt-8 flex flex-col items-center gap-3" data-testid="results-load-more">
+              <button
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                data-testid="results-load-more-btn"
+                disabled={filtered.length <= visibleCount}
+                aria-disabled={filtered.length <= visibleCount}
+                className="flex items-center gap-2 border border-primary/50 px-8 py-3 font-display text-xs font-bold uppercase tracking-widest text-primary transition-colors hover:bg-primary/10 disabled:cursor-default disabled:border-border/50 disabled:text-muted-foreground/60 disabled:hover:bg-transparent focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <ChevronDown size={14} aria-hidden="true" /> {t("results.loadMore")}
+              </button>
+              <p className="text-xs text-muted-foreground">
+                {Math.min(visibleCount, filtered.length)} {t("results.loaded")} {filtered.length}
+              </p>
+              {filtered.length <= visibleCount && (
+                <p className="font-display text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground/70" data-testid="results-all-loaded">
+                  {t("results.allLoaded")}
                 </p>
-              </div>
-            )}
+              )}
+            </div>
           </>
         )}
       </section>
+
+      {/* Face-à-face et fiches adversaires : sous la liste, la grille reste haute */}
+      {matches && matches.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-16" data-testid="results-h2h-section">
+          <div data-testid="results-h2h">
+            <HeadToHeadPanel matches={matches} testId="results-h2h-panel" />
+            <Link to="/adversaires" className="mt-3 inline-flex text-xs uppercase tracking-widest text-primary hover:underline">Toutes les fiches adversaires →</Link>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -199,7 +199,7 @@ export const DonateLink = ({ testId = "donate-link", compact = false, className 
  * Bloc de don complet, réutilisable (accueil, partenaires…).
  * Carte sombre à angles vifs, filets dorés, bouton PayPal intégré.
  */
-export const DonateBlock = ({ testId = "donate-block" }) => {
+export const DonateBlock = ({ testId = "donate-block", hideMoreLink = false }) => {
   const { t } = useLang();
   return (
     <div
@@ -221,13 +221,15 @@ export const DonateBlock = ({ testId = "donate-block" }) => {
             {t("donate.block.title")}
           </h3>
           <p className="text-muted-foreground mt-4 leading-relaxed max-w-xl">{t("donate.block.text")}</p>
-          <Link
-            to="/soutenir"
-            data-testid="donate-block-more-link"
-            className="mt-5 inline-flex items-center gap-2 text-xs font-display uppercase tracking-[0.25em] text-primary hover:underline focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-          >
-            {t("donate.block.more")}
-          </Link>
+          {!hideMoreLink && (
+            <Link
+              to="/soutenir"
+              data-testid="donate-block-more-link"
+              className="mt-5 inline-flex items-center gap-2 text-xs font-display uppercase tracking-[0.25em] text-primary hover:underline focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              {t("donate.block.more")}
+            </Link>
+          )}
         </div>
         <div className="lg:col-span-5">
           <DonateButton testId="donate-block-paypal" />

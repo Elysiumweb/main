@@ -188,6 +188,15 @@ export default function Partners() {
     return () => u();
   }, [retryKey]);
 
+  // Lien profond `#offres` (bouton « Tout savoir sur nos offres » du sanctuaire).
+  useEffect(() => {
+    if (window.location.hash !== "#offres") return;
+    const timer = setTimeout(() => {
+      document.getElementById("offres")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+    return () => clearTimeout(timer);
+  }, []);
+
   const grouped = partners ? tiersOrder.map((tier) => ({
     tier,
     list: visiblePartners(partners).filter((p) => partnerTier(p) === tier),
@@ -310,7 +319,7 @@ export default function Partners() {
       </section>
 
       {/* OFFRES PARTENAIRE - GRILLE COMMERCIALE ELYWALK */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 py-16" data-testid="partners-offers">
+      <section id="offres" className="max-w-7xl mx-auto px-4 sm:px-8 py-16 scroll-mt-24" data-testid="partners-offers">
         <div className="flex items-center gap-4 mb-10">
           <h2 className="eyebrow">{t("partners.offers.title")}</h2>
           <div className="flex-1 gold-line opacity-50" />
