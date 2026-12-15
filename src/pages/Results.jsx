@@ -181,7 +181,7 @@ export default function Results() {
       </section>
       <section className="max-w-7xl mx-auto px-4 sm:px-8 pb-12 pt-2">
         <div
-          className="flex gap-1 border-b border-border/50 mb-8"
+          className="flex gap-1 border-b border-border/50 mb-4"
           data-testid="results-tabs"
           role="tablist"
           aria-label={t("results.title")}
@@ -245,7 +245,7 @@ export default function Results() {
         )}
 
         {/* Presets */}
-        <div className="flex flex-wrap gap-2 mb-4" data-testid="results-presets">
+        <div className="flex flex-wrap gap-2 mb-3" data-testid="results-presets">
           <span className="text-xs uppercase tracking-widest text-muted-foreground/60 mr-2 py-1">Raccourcis :</span>
           {[
             ["season2026","Saison 2026"],
@@ -259,7 +259,7 @@ export default function Results() {
           {preset && <button onClick={()=> setPeriodPreset("")} className="text-xs text-primary hover:underline">Effacer preset ✕</button>}
         </div>
 
-        <div className="flex flex-wrap items-end gap-4 mb-6 overflow-x-auto pb-2 scrollbar-thin" data-testid="results-filters" style={{scrollbarWidth:"thin"}}>
+        <div className="flex flex-wrap items-end gap-4 mb-5 overflow-x-auto pb-2 scrollbar-thin" data-testid="results-filters" style={{scrollbarWidth:"thin"}}>
           <span className="hidden sm:inline text-xs text-muted-foreground/50 mr-2">← faire défiler →</span>
           <div>
             <label htmlFor="filter-game" className="text-xs uppercase tracking-[0.25em] text-muted-foreground block mb-1.5">{t("common.game")}</label>
@@ -330,25 +330,25 @@ export default function Results() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="results-grid">
               {filtered.slice(0, visibleCount).map((m) => <MatchCard key={m.id} match={m} nowMs={nowMs} initialOpen={m.id===matchParam} />)}
             </div>
-            {/* Pagination : « Charger plus » tant qu'il reste des matchs, puis
-                la mention de fin de liste (le pied de liste reste visible). */}
+            {/* Pagination : bouton « Afficher plus » toujours en pied de liste */}
             <div className="mt-8 flex flex-col items-center gap-3" data-testid="results-load-more">
-              {filtered.length > visibleCount ? (
-                <button
-                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                  data-testid="results-load-more-btn"
-                  className="flex items-center gap-2 border border-primary/50 px-8 py-3 font-display text-xs font-bold uppercase tracking-widest text-primary transition-colors hover:bg-primary/10 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-                >
-                  <ChevronDown size={14} aria-hidden="true" /> {t("results.loadMore")}
-                </button>
-              ) : (
+              <button
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                data-testid="results-load-more-btn"
+                disabled={filtered.length <= visibleCount}
+                aria-disabled={filtered.length <= visibleCount}
+                className="flex items-center gap-2 border border-primary/50 px-8 py-3 font-display text-xs font-bold uppercase tracking-widest text-primary transition-colors hover:bg-primary/10 disabled:cursor-default disabled:border-border/50 disabled:text-muted-foreground/60 disabled:hover:bg-transparent focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                <ChevronDown size={14} aria-hidden="true" /> {t("results.loadMore")}
+              </button>
+              <p className="text-xs text-muted-foreground">
+                {Math.min(visibleCount, filtered.length)} {t("results.loaded")} {filtered.length}
+              </p>
+              {filtered.length <= visibleCount && (
                 <p className="font-display text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground/70" data-testid="results-all-loaded">
                   {t("results.allLoaded")}
                 </p>
               )}
-              <p className="text-xs text-muted-foreground">
-                {Math.min(visibleCount, filtered.length)} {t("results.loaded")} {filtered.length}
-              </p>
             </div>
           </>
         )}

@@ -550,9 +550,10 @@ export function SanctumOverlay({ matches: matchesProp = [], members: membersProp
               {shown.id === "presse" && <PressRoom files={BRAND_FILES} />}
             </div>
 
-            {/* Écran de don : grand panneau à droite de la petite affiche. */}
+            {/* Écran de don : grand panneau à droite de la petite affiche — il
+                prend toute la largeur restante de l'overlay (max-w-7xl). */}
             {isDonateRoom && (
-              <div className="w-full max-w-2xl lg:w-[36rem] lg:max-w-none">
+              <div className="w-full lg:min-w-0 lg:flex-1">
                 <DonateScreen />
               </div>
             )}

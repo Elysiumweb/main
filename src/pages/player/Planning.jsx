@@ -1689,7 +1689,7 @@ export default function Planning(){
     // À partir de sm : hauteur fixée, défilement interne (colonne calendrier / sidebar).
     <div className="flex flex-col bg-background sm:h-full overflow-hidden" data-testid="planning-page">
       {/* top toolbar - google calendar style */}
-      <div className="min-h-[56px] sm:min-h-[64px] border-b border-border/50 bg-background/70 flex items-center px-3 sm:px-4 gap-2 sm:gap-4 shrink-0 flex-wrap py-2">
+      <div className="min-h-[56px] sm:min-h-[64px] border-b border-border/50 bg-background/70 flex items-center px-3 sm:px-4 gap-2 sm:gap-4 shrink-0 flex-wrap overflow-x-auto py-2">
         <div className="flex items-center gap-2">
           <button onClick={goToday} data-testid="planning-today"
             className="border border-border/70 text-foreground text-xs uppercase tracking-[0.2em] px-4 py-2 hover:border-primary hover:text-primary u-micro">

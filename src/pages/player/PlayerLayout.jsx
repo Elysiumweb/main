@@ -26,8 +26,10 @@ export default function PlayerLayout() {
     { to: "activite", label: t("player.activity"), icon: Activity },
   ];
 
+  // La navbar est fixe (64 px, 72 px dès sm) : l'espace joueur se cale dessous,
+  // sinon ses barres d'outils passent sous l'en-tête.
   return (
-    <div className="flex h-[calc(100vh-4rem)] sm:h-[calc(100vh-4rem)] bg-background/95 pb-16 sm:pb-0" data-testid="player-space">
+    <div className="mt-16 flex h-[calc(100vh-4rem)] bg-background/95 pb-16 sm:mt-[4.5rem] sm:h-[calc(100vh-4.5rem)] sm:pb-0" data-testid="player-space">
       {/* Sidebar desktop — hidden on mobile (D-07) */}
       <aside className="hidden sm:flex w-56 border-r border-border/50 bg-background/70 flex-col shrink-0" aria-label={t("nav.playerSpace")}>
         <div className="p-4 border-b border-border/50">
@@ -49,7 +51,7 @@ export default function PlayerLayout() {
       </aside>
       <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 min-h-0 overflow-hidden outline-none focus-visible:outline-none flex flex-col">
         <AbsentTodayBar />
-        <div className="flex-1 min-h-0 overflow-hidden overflow-y-auto sm:overflow-hidden">
+        <div className="flex-1 min-h-0 overflow-x-auto overflow-y-auto sm:overflow-y-hidden">
           <RouteChunkBoundary routeKey={location.pathname}>
             <Outlet />
           </RouteChunkBoundary>

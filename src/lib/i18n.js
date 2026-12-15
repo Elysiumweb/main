@@ -973,7 +973,7 @@ const dict = {
     "news.loadMore": "Charger plus",
     "news.loaded": "affichés sur",
     /* ---- Results pagination ---- */
-    "results.loadMore": "Charger plus",
+    "results.loadMore": "Afficher plus",
     "results.allLoaded": "Tous les résultats sont affichés",
     "results.loaded": "affichés sur",
     /* ---- Compétitions ---- */
@@ -2442,7 +2442,7 @@ const dict = {
     "news.loadMore": "Load more",
     "news.loaded": "shown of",
     /* ---- Results pagination ---- */
-    "results.loadMore": "Load more",
+    "results.loadMore": "Show more",
     "results.allLoaded": "All results are displayed",
     "results.loaded": "shown of",
     /* ---- Competitions ---- */

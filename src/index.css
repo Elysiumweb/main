@@ -546,8 +546,12 @@ html.sanctum-page #root {
     height: auto;
 }
 
+/* Attention : `position` doit rester `relative` (avec `z-index`) — sinon les
+   blocs statiques de la page passent SOUS le fond 3D fixe (`z-0`, opaque) et
+   seuls les éléments positionnés (panneaux, cartes) restent visibles. */
 html.sanctum-page main#main-content {
-    position: static;
+    position: relative;
+    z-index: 10;
     width: auto;
     height: auto;
     margin: 0;
@@ -556,6 +560,12 @@ html.sanctum-page main#main-content {
     clip: auto;
     white-space: normal;
     border: 0;
+}
+
+/* Le pied de page vit au même niveau que le contenu, au-dessus du fond 3D. */
+html.sanctum-page footer {
+    position: relative;
+    z-index: 10;
 }
 
 /* ---------------------------------------------------------------------
